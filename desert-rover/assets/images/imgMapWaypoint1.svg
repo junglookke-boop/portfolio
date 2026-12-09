@@ -1,0 +1,30 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="54" height="54" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Map waypoint" filter="url(#filter0_d_0_423)">
+<g clip-path="url(#clip0_0_423)">
+<circle id="Marker halo" cx="27" cy="27" r="14.1" fill="#FF6C13" fill-opacity="0.333333" stroke-width="1.8" stroke="#FF8A32"/>
+<circle id="Marker ring" cx="27" cy="27" r="10" fill="#FFF9E7"/>
+<g id="Waypoint mountain">
+<path d="M21 33L26 21L29 28L31 25L33 33H21Z" fill="#FF6A13"/>
+<mask id="stroke0_0_423" fill="white">
+<path d="M21 33L26 21L29 28L31 25L33 33H21Z"/>
+</mask>
+<path d="M21 21M33 33M33 33V33.5H33.6404L33.4851 32.8787L33 33ZM21 33L20.5385 32.8077L20.25 33.5H21V33ZM26 21L26.4596 20.803L25.9935 19.7156L25.5385 20.8077L26 21ZM29 28L28.5404 28.197L28.904 29.0454L29.416 28.2773L29 28ZM31 25L31.4851 24.8787L31.2109 23.7822L30.584 24.7226L31 25ZM21 33L21.4615 33.1923L26.4615 21.1923L26 21L25.5385 20.8077L20.5385 32.8077L21 33ZM26 21L25.5404 21.197L28.5404 28.197L29 28L29.4596 27.803L26.4596 20.803L26 21ZM29 28L29.416 28.2773L31.416 25.2773L31 25L30.584 24.7226L28.584 27.7227L29 28ZM31 25L30.5149 25.1213L32.5149 33.1213L33 33L33.4851 32.8787L31.4851 24.8787L31 25ZM33 33V32.5H21V33V33.5H33V33Z" fill="#FF6A13" mask="url(#stroke0_0_423)"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_423" x="0" y="0" width="54" height="54" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="6"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 0.411765 0 0 0 0 0 0 0 0 0.866667 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_423"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_423" result="shape"/>
+</filter>
+<clipPath id="clip0_0_423">
+<rect width="30" height="30" fill="white" transform="translate(12 12)"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="191.584" height="103.868" viewBox="0 0 191.584 103.868" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Route halo" opacity="0.6" filter="url(#filter0_f_0_398)">
+<path d="M3.08107 99.4262C14.3746 97.0896 19.0477 93.1953 23.7209 86.575C30.7306 75.6709 40.4664 82.2912 48.255 80.7335C55.6542 74.1132 61.8851 79.1758 68.8949 69.44C77.4623 56.1994 87.977 46.8531 98.4916 50.7474C111.732 55.0311 118.742 57.7571 129.646 53.4734C143.666 48.0213 136.266 32.0547 149.507 23.8767C158.464 14.9197 169.368 21.1506 177.935 12.9726L187.671 4.01569" stroke-width="3.50488" stroke="#FF6A00"/>
+</g>
+<defs>
+<filter id="filter0_f_0_398" x="5.96046e-08" y="-1.19209e-07" width="191.584" height="103.868" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="1.36301" result="effect1_foregroundBlur_0_398"/>
+</filter>
+</defs>
+</svg>

@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Map waypoint" clip-path="url(#clip0_0_353)">
+<circle id="Marker halo" cx="15" cy="15" r="14.1" fill="#BEB3A6" fill-opacity="0.2" stroke-width="1.8" stroke="#FFF3E2"/>
+<circle id="Marker ring" cx="15" cy="15" r="10" fill="#F5E8D3"/>
+<g id="Waypoint mountain">
+<path d="M9 21L14 9L17 16L19 13L21 21H9Z" fill="#75634C"/>
+<mask id="stroke0_0_353" fill="white">
+<path d="M9 21L14 9L17 16L19 13L21 21H9Z"/>
+</mask>
+<path d="M9 9M21 21M21 21V21.5H21.6404L21.4851 20.8787L21 21ZM9 21L8.53846 20.8077L8.25 21.5H9V21ZM14 9L14.4596 8.80304L13.9935 7.71557L13.5385 8.80769L14 9ZM17 16L16.5404 16.197L16.904 17.0454L17.416 16.2773L17 16ZM19 13L19.4851 12.8787L19.2109 11.7822L18.584 12.7226L19 13ZM9 21L9.46154 21.1923L14.4615 9.19231L14 9L13.5385 8.80769L8.53846 20.8077L9 21ZM14 9L13.5404 9.19696L16.5404 16.197L17 16L17.4596 15.803L14.4596 8.80304L14 9ZM17 16L17.416 16.2773L19.416 13.2773L19 13L18.584 12.7226L16.584 15.7227L17 16ZM19 13L18.5149 13.1213L20.5149 21.1213L21 21L21.4851 20.8787L19.4851 12.8787L19 13ZM21 21V20.5H9V21V21.5H21V21Z" fill="#75634C" mask="url(#stroke0_0_353)"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_353">
+<rect width="30" height="30" fill="white"/>
+</clipPath>
+</defs>
+</svg>
