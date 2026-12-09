@@ -1,0 +1,63 @@
+/* DESERT ROVER — base
+   Figma 원본 프레임(1920 × 32264)을 그대로 아트보드로 두고, 화면 폭에 맞춰 비율 그대로 축소/확대한다.
+   레이아웃 값은 index.html(Figma에서 생성)에 있으며 여기서 바꾸지 않는다. */
+
+:root {
+  --artboard-w: 1920;
+  --artboard-h: 32264;
+  --s: 1; /* js/stage.js 가 화면 폭 / 1920 으로 갱신 */
+  --bg: #0c0c0c;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--bg); }
+
+/* 스크롤바 숨김: 스크롤바 폭만큼 화면이 좁아져 1920 비율이 바뀌는 것을 막는다.
+   마우스 휠 / 트랙패드 / 키보드 / 터치 스크롤은 그대로 동작. */
+html, body { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
+body {
+  background: var(--bg);
+  color: #f4f4f4;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+img, video, svg { display: block; vertical-align: middle; }
+p { margin: 0; }
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: calc(var(--artboard-h) * 1px * var(--s));
+  overflow: hidden;
+  overflow: clip;   /* hidden은 스크롤로 밀릴 수 있음 → Figma 프레임처럼 잘라내기만 (푸터 사막이 아래로 삐져나와 있음) */
+  background: var(--bg);
+}
+.artboard {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--artboard-w) * 1px);
+  height: calc(var(--artboard-h) * 1px);
+  background-color: var(--bg);
+  transform: scale(var(--s));
+  transform-origin: 0 0;
+}
+
+/* ── 영상 슬롯 ─────────────────────────────────────────────
+   이미지(.vslot-fallback)는 항상 아래에 깔려 있고, 같은 자리·같은 크기의 <video>가
+   파일을 정상적으로 불러오면 그 위로 서서히 나타난다. */
+.vslot {
+  opacity: 0;
+  transition: opacity 900ms ease;
+  pointer-events: none;
+  background: transparent;
+}
+[data-video-slot].is-video-ready > .vslot,
+[data-video-slot].is-video-ready .vslot { opacity: 1; }
+[data-video-slot].is-video-missing .vslot { display: none; }
+/* 영상이 반투명(예: 배경 22%)일 때 아래 이미지와 겹쳐 밝아지지 않도록, 영상이 준비되면 이미지는 서서히 숨김 */
+[data-video-slot] > .vslot-fallback { transition: opacity 900ms ease; }
+[data-video-slot].is-video-ready > .vslot-fallback { opacity: 0 !important; }
