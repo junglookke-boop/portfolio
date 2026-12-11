@@ -1,31 +1,1466 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Joung Dahyeon · Coming soon</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between;
-      padding: clamp(24px, 6vw, 96px);
-      background: #ebebeb; color: #111;
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    .label { font-size: 14px; letter-spacing: .04em; text-transform: uppercase; }
-    h1 { font-size: clamp(52px, 8.4vw, 124px); line-height: 1; font-weight: 600; letter-spacing: -.02em; }
-    .sub { color: #5e5e5e; font-size: 14px; margin-top: 16px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joung Dahyeon — Portfolio 2026</title>
+<meta name="description" content="비주얼 디자이너 정다현의 포트폴리오 — Adapt with Flexibility, Design with Identity.">
+<meta property="og:title" content="Joung Dahyeon — Portfolio 2026">
+<meta property="og:description" content="비주얼 디자이너 정다현의 포트폴리오">
+<meta property="og:url" content="https://joungdahyeon.com/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,300;144,400&family=Inter+Tight:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
+<style>
+    :root { --bg:#f6f6f6; --fg:#121212; --sub:#8c8c8c; --line:#dedede; --ph:#e3e3e3; }
+  html, body { margin:0; background:var(--bg); cursor:none; }
+  a, button { cursor:none !important; }
+  body { overflow-x:hidden; }
+  /* 메인: 1920 × 1200 무대를 화면 너비에 맞춰 축소·확대 */
+  #hero { position:relative; width:100%; aspect-ratio:1920 / 1200; overflow:hidden; }
+  #stage { position:absolute; left:0; top:0; width:1920px; height:1200px; transform-origin:0 0; cursor:none; }
+  #type { position:absolute; left:0; top:0; width:1920px; height:1200px; display:block; overflow:visible; }
+  #type text { fill:var(--fg); font-family:"Fraunces", serif; font-weight:300; }
+  #gl { position:absolute; left:0; top:0; width:1920px; height:1200px; display:block; }
+  /* ---------- 아래 섹션들: 메인과 같은 그리드 (무대 1920 기준 px × --s) ----------
+     기준선  96 | 528 | 960(가운데) | 1392 | 1824   (양옆 여백 96) */
+  :root { --s:1; --gro:"Inter Tight", Pretendard, -apple-system, sans-serif; }
+  /* 영어: 대문자 그로테스크, 촘촘하게 / 한글: Pretendard 그대로 */
+  .en { font-family:var(--gro); text-transform:uppercase; letter-spacing:0; line-height:1.15; }
+  .sec { position:relative; padding:calc(var(--s) * 220px) calc(var(--s) * 96px) 0;
+         font-family:Pretendard, -apple-system, sans-serif; color:var(--fg); -webkit-font-smoothing:antialiased;
+         font-size:calc(var(--s) * 17px); line-height:1.6; letter-spacing:-0.005em; }
+  .sec .lbl, .sec .gray { color:var(--sub); }
+  /* Concept: 글자만 — 제목이 5:5를 가로지른다 (첫 줄 왼쪽, 둘째 줄 오른쪽 절반) */
+  /* Concept만 한 톤 낮은 연회색 — 경계선 없이 위아래로 길게 번진다 */
+  #concept { padding-top:calc(var(--s) * 520px); padding-bottom:calc(var(--s) * 320px);
+             background:linear-gradient(to bottom, var(--bg) 0, var(--tone) calc(var(--s) * 380px), var(--tone) calc(100% - var(--s) * 220px), var(--bg) 100%); }
+  :root { --tone:#e9e9e9; }
+  #concept .tag { font-family:"Fraunces", serif; font-weight:400; font-size:calc(var(--s) * 88px);
+                  line-height:1.08; letter-spacing:0.005em; word-spacing:0.04em; margin:0; }
+  #concept .tag span { display:block; will-change:transform; }
+  /* 제목을 누르면 설명 속 단어가 커지며 옆 글자를 밀어냈다가, 글자가 돌아올 때 같이 줄어든다 */
+  #concept .txt .em { font-size:1em; transition:font-size .6s cubic-bezier(.2,.8,.2,1), color .4s; }
+  #concept .txt .em.big { font-size:2.1em; color:var(--fg); font-weight:500; letter-spacing:-0.02em; }
+  /* (CLICK) 안내 */
+  #concept .tag .l1, #concept .tag .l2 { position:relative; }
+  #concept .tag .ck { position:absolute; left:0; top:calc(var(--s) * -18px); font-family:var(--gro); font-style:normal; text-transform:uppercase;
+                      font-size:calc(var(--s) * 16px); line-height:1; letter-spacing:0; color:var(--fg); pointer-events:none; transition:opacity .5s, color .3s; }   /* (CONCEPT)과 같은 크기·색 */
+  #concept .tag .l2 .ck { left:calc(var(--s) * 864px); }
+  #concept .tag .ck.done { opacity:0; }
+  #concept .tag .ck.nudge { animation:ckNudge .7s ease; color:var(--fg); }
+  @keyframes ckNudge { 0%,100% { transform:none; } 25% { transform:translateY(calc(var(--s) * -6px)); } 55% { transform:translateY(calc(var(--s) * 2px)); } }
+  #concept .tag i { display:inline-block; font-style:normal; will-change:transform; }   /* 한 글자씩 */
+  #concept .tag { cursor:none; user-select:none; -webkit-user-select:none; }
+  #concept .tag .l2 { padding-left:calc(var(--s) * 864px); }   /* 둘째 줄은 가운데(960)부터 */
+  #concept .tag { position:relative; }
+  /* 둘째 줄 오른쪽 끝(1824)에 맞춘 작은 라벨 — 남는 자리의 끝선을 잡아 준다 */
+  #concept .tag .lab { position:absolute; right:0; bottom:calc(var(--s) * 13.5px);   /* 제목 글자 밑선(baseline)에 맞춤 */
+                       font-family:var(--gro); font-style:normal; text-transform:uppercase;
+                       font-size:calc(var(--s) * 16px); line-height:1; letter-spacing:0; color:var(--fg); pointer-events:none; }   /* 둘째 줄은 가운데(960)부터 */
+  #concept .g2 { display:grid; grid-template-columns:calc(var(--s) * 864px) 1fr; margin-top:calc(var(--s) * 72px); }
+  #concept .txt { margin:0; max-width:calc(var(--s) * 440px); font-size:calc(var(--s) * 16px); font-weight:400; line-height:1.85; letter-spacing:-0.005em; color:#555; word-break:keep-all; }   /* 작고 가볍게: 제목을 받쳐 주는 정도 */
+  /* 테마에 맞는 거품 이미지만 보이게 */
+  .bimg { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; transition:opacity .7s ease; }
+  .bimg.d { display:none; }
+  /* About: 4칸 그리드 (96 · 528 | 960 · 1392)
+     왼쪽 절반 = 사진(96) + 인사·기본정보·다운로드(528) / 오른쪽 절반 = 이력 두 단(960, 1392) */
+  #about { padding-top:calc(var(--s) * 400px); padding-bottom:0; }
+  #about .g { display:grid; grid-template-columns:repeat(4, calc(var(--s) * 384px)); column-gap:calc(var(--s) * 48px); align-items:start; }
+  #about .photo { margin:0; aspect-ratio:4 / 5; overflow:hidden; background:var(--ph); }
+  #about .photo img { width:100%; height:100%; object-fit:cover; display:block; }
+  #about .hello { margin:0; font-size:calc(var(--s) * 24px); font-weight:500; line-height:1.6; letter-spacing:-0.01em; word-break:keep-all; }
+  #about .info { margin:calc(var(--s) * 40px) 0 0; border-bottom:1px solid var(--line); }
+  #about .info div { display:grid; grid-template-columns:calc(var(--s) * 112px) 1fr; padding:calc(var(--s) * 12px) 0; border-top:1px solid var(--line); }
+  #about .info dt { font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 14px); color:var(--sub); padding-top:calc(var(--s) * 2px); }
+  #about .info dd { margin:0; font-size:calc(var(--s) * 16px); }
+  #about .info a { color:inherit; text-decoration:none; } #about .info a:hover { text-decoration:underline; text-underline-offset:3px; }
+  /* PDF 다운로드: 테두리 박스, 올리면 채워진다 */
+  #about .dl { display:grid; grid-template-columns:1fr 1fr; gap:calc(var(--s) * 12px); margin-top:calc(var(--s) * 24px); }
+  #about .dl a { display:flex; justify-content:space-between; align-items:center; height:calc(var(--s) * 60px); padding:0 calc(var(--s) * 18px);
+                 border:1px solid var(--fg); color:var(--fg); text-decoration:none; font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 14px);
+                 transition:background-color .35s, color .35s; }
+  #about .dl a small { display:block; font-family:Pretendard, sans-serif; text-transform:none; font-size:calc(var(--s) * 13px); color:var(--sub); margin-top:calc(var(--s) * 2px); transition:color .35s; }
+  #about .dl a:hover { background:var(--fg); color:var(--bg); } #about .dl a:hover small { color:rgba(246,246,246,.6); }
+  #about .dl a i { font-style:normal; font-size:calc(var(--s) * 18px); }
+  /* 이력 */
+  #about .cv h3 { margin:0; font-family:var(--gro); font-weight:400; text-transform:uppercase; font-size:calc(var(--s) * 14px); color:var(--sub);
+                  padding-bottom:calc(var(--s) * 12px); border-bottom:1px solid var(--line); }
+  #about .cv h3 + ul { margin-bottom:calc(var(--s) * 56px); }
+  #about .cv ul { list-style:none; margin:0; padding:0; }
+  #about .cv li { display:grid; grid-template-columns:calc(var(--s) * 96px) 1fr; padding:calc(var(--s) * 13px) 0; border-bottom:1px solid var(--line); font-size:calc(var(--s) * 16px); line-height:1.5; word-break:keep-all; }
+  #about .cv li .d { font-family:var(--gro); font-size:calc(var(--s) * 14px); color:var(--sub); padding-top:calc(var(--s) * 2px); }
+  /* 스킬: 누르면 이력서에 쓴 설명이 아래로 부드럽게 펼쳐진다 */
+  #about .cv .sk li { display:block; padding:0; border-bottom:1px solid var(--line); }
+  #about .cv .sk .sh { all:unset; box-sizing:border-box; width:100%; cursor:none; display:grid; grid-template-columns:1fr auto calc(var(--s) * 28px); align-items:baseline;
+                       padding:calc(var(--s) * 13px) 0; }
+  #about .cv .sk b { font-family:var(--gro); font-weight:400; text-transform:uppercase; font-size:calc(var(--s) * 15px); transition:padding-left .45s cubic-bezier(.2,.7,.2,1); }
+  #about .cv .sk em { font-style:normal; font-size:calc(var(--s) * 14px); color:var(--sub); text-align:right; }
+  /* 툴 이름 앞 작은 흑백 아이콘 — 평소엔 회색, 펼치면 검정 */
+  #about .cv .sk em { display:flex; flex-wrap:wrap; justify-content:flex-end; column-gap:calc(var(--s) * 10px); row-gap:calc(var(--s) * 6px); transition:color .35s; }
+  #about .cv .sk b { white-space:nowrap; }   /* 기술 이름은 한 줄로 */
+  #about .cv .sk em { padding-left:calc(var(--s) * 16px); }
+  #about .cv .sk li:last-child em { max-width:calc(var(--s) * 180px); margin-left:auto; }   /* 툴 4개: 2개씩 두 줄로 고르게 */
+  #about .cv .sk .tl { display:inline-flex; align-items:center; gap:calc(var(--s) * 5px); white-space:nowrap; }
+  #about .cv .sk .ic { width:calc(var(--s) * 13px); height:calc(var(--s) * 13px); fill:currentColor; flex:none; }
+  #about .cv .sk li.open em { color:var(--fg); }
+  #about .cv .sk i { position:relative; justify-self:end; width:calc(var(--s) * 11px); height:calc(var(--s) * 11px); transition:transform .45s cubic-bezier(.2,.7,.2,1); }
+  #about .cv .sk i::before, #about .cv .sk i::after { content:''; position:absolute; background:var(--fg); }
+  #about .cv .sk i::before { left:0; right:0; top:50%; height:1px; }
+  #about .cv .sk i::after { top:0; bottom:0; left:50%; width:1px; }
+  #about .cv .sk .sh:hover b, #about .cv .sk li.open b { padding-left:calc(var(--s) * 10px); }
+  #about .cv .sk li.open i { transform:rotate(45deg); }
+  #about .cv .sk .sd { display:grid; grid-template-rows:0fr; transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1); }
+  #about .cv .sk .sd p { overflow:hidden; margin:0; font-size:calc(var(--s) * 19px); line-height:1.6; color:var(--fg); letter-spacing:-0.01em; word-break:keep-all; opacity:0; transform:translateY(-6px);
+                         transition:opacity .4s, transform .5s cubic-bezier(.2,.7,.2,1); }
+  #about .cv .sk li.open .sd { grid-template-rows:1fr; }
+  #about .cv .sk li.open .sd p { opacity:1; transform:none; padding:calc(var(--s) * 8px) 0 calc(var(--s) * 26px) calc(var(--s) * 10px); transition-delay:.08s; }   /* 칸 끝까지 넓게, 위아래 여유 더 */
+  /* ---------- Work: 레퍼런스처럼 3열 정사각 카드 ---------- */
+  #work { padding-top:calc(var(--s) * 600px); }   /* About과 Work 사이는 특히 넉넉하게 */
+  #work .head { display:grid; grid-template-columns:1fr 1fr; column-gap:calc(var(--s) * 20px); align-items:start;
+                margin-bottom:calc(var(--s) * 72px); }
+  #work .tabs button { all:unset; cursor:pointer; font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 16px);
+                       color:var(--sub); padding-bottom:calc(var(--s) * 4px); margin-right:calc(var(--s) * 28px); border-bottom:1px solid transparent; transition:color .3s; }
+  #work .tabs button:hover { color:var(--fg); }
+  #work .tabs button.on { color:var(--fg); border-bottom-color:var(--fg); }
+  #work .cats { list-style:none; margin:0; padding:0; font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 16px); line-height:1.45; }
+  #work .cats b { display:inline-block; width:calc(var(--s) * 28px); font-weight:400; color:var(--sub); }
+  #work .rt { display:grid; grid-template-columns:1fr auto; align-items:start; }
+  #work .note { margin:0; font-size:calc(var(--s) * 16px); line-height:1.65; text-align:right; word-break:keep-all; }
+  #work .grid { display:grid; grid-template-columns:repeat(2, 1fr); column-gap:calc(var(--s) * 20px); row-gap:calc(var(--s) * 64px); }   /* 두 칸 사이를 좁게 */
+  .card { display:block; color:inherit; text-decoration:none; }
+  .card .img { position:relative; aspect-ratio:4 / 3; overflow:hidden; background:#ddd; }
+  .card .img > i { position:absolute; inset:0; filter:grayscale(1); transition:transform 1.2s cubic-bezier(.2,.7,.2,1), filter .6s ease; background-size:cover; background-position:center; background-repeat:no-repeat; }
+  .card:hover .img > i { transform:scale(1.04); }
+  .card .plus { position:absolute; left:calc(var(--s) * 22px); top:calc(var(--s) * 22px); width:calc(var(--s) * 22px); height:calc(var(--s) * 22px); z-index:1; transition:transform .6s cubic-bezier(.2,.7,.2,1); }
+  .card .plus::before, .card .plus::after { content:''; position:absolute; background:#fff; }
+  .card .plus::before { left:0; right:0; top:50%; height:2px; margin-top:-1px; }
+  .card .plus::after { top:0; bottom:0; left:50%; width:2px; margin-left:-1px; }
+  .card:hover .plus { transform:rotate(90deg); }
+  .card .t1, .card .t2 { position:absolute; z-index:1; color:rgba(255,255,255,.85); font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 14px); }
+  .card .t1 { right:calc(var(--s) * 22px); top:calc(var(--s) * 22px); }
+  .card .t2 { left:calc(var(--s) * 22px); bottom:calc(var(--s) * 20px); }
+  .card.lt .plus::before, .card.lt .plus::after { background:var(--fg); }
+  .card.lt .t1, .card.lt .t2 { color:rgba(18,18,18,.7); }
+  .card .cap { display:grid; grid-template-columns:1fr auto; padding-top:calc(var(--s) * 18px); font-size:calc(var(--s) * 17px); }
+  .card .cap .n { font-family:var(--gro); text-transform:uppercase; }
+  .card .cap .y { color:var(--sub); font-family:var(--gro); }
+  .card .cap .d { grid-column:1 / -1; color:var(--sub); margin-top:calc(var(--s) * 4px); }
+  .card.hide { display:none; }
+  /* 썸네일: 처음엔 흑백, 올리면 컬러. Color 토글을 켜면 전부 컬러 */
+  .card:hover .img > i, #work.color .card .img > i { filter:none; }
+  #work .hl { position:relative; }
+  /* 토글 묶음은 메뉴의 [ Work 와 같은 선(744)에서 시작, 글자와 스위치가 각각 세로로 줄 맞춤 */
+  #work .tgs { position:absolute; top:0; left:calc(var(--s) * 648px); display:flex; flex-direction:column; align-items:flex-start; gap:calc(var(--s) * 10px); }
+  #work .tg { all:unset; cursor:none; display:grid; grid-template-columns:calc(var(--s) * 62px) auto; align-items:center; font-family:var(--gro); text-transform:uppercase;
+          font-size:calc(var(--s) * 14px); color:var(--sub); transition:color .3s; }
+  #work .tg:hover, #work .tg[aria-pressed="true"] { color:var(--fg); }
+  #work .tg .sw { position:relative; width:calc(var(--s) * 30px); height:calc(var(--s) * 16px); border:1px solid currentColor; border-radius:99px; box-sizing:border-box; }
+  #work .tg .sw i { position:absolute; top:50%; left:calc(var(--s) * 3px); width:calc(var(--s) * 8px); height:calc(var(--s) * 8px); margin-top:calc(var(--s) * -4px);
+                border-radius:50%; background:currentColor; transition:left .35s cubic-bezier(.3,1.4,.5,1), background-color .35s; }
+  #work .tg[aria-pressed="true"] .sw { border-color:var(--fg); background:var(--fg); }   /* 켜면 검정 바탕 + 흰 점 */
+  #work .tg[aria-pressed="true"] .sw i { left:calc(var(--s) * 18px); background:#fff; }
+
+  /* 작업 이미지가 오기 전 자리: 메인 거품을 그대로 렌더한 이미지 */
+  .wb { background-size:contain !important; }
+  .wd { background-color:#111; } .wl { background-color:#e9e9e9; }
+  /* ---------- Footer: 선 하나와 작은 글자 두 줄 ---------- */
+  #contact { margin-top:calc(var(--s) * 320px); padding-top:0; padding-bottom:calc(var(--s) * 44px); }
+  #contact .row { display:grid; grid-template-columns:calc(var(--s) * 432px) calc(var(--s) * 432px) calc(var(--s) * 432px) 1fr; align-items:start;
+                  border-top:1px solid var(--line); padding-top:calc(var(--s) * 28px); font-size:calc(var(--s) * 16px); line-height:1.6; }
+  #contact .k { font-family:var(--gro); text-transform:uppercase; }
+  #contact a { color:inherit; text-decoration:none; } #contact a:hover { text-decoration:underline; text-underline-offset:3px; }
+  #contact .r { text-align:right; }
+  #contact .foot { display:grid; grid-template-columns:1fr auto; margin-top:calc(var(--s) * 96px);
+                   font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 13px); color:var(--sub); }
+  /* 스크롤 안내: 가운데 아래, 물방울이 선을 타고 내려간다 */
+  #cue { position:fixed; left:50%; bottom:32px; margin-left:-44px; width:88px; height:88px; border-radius:50%; z-index:40; pointer-events:none;
+         background:rgba(255,255,255,.62); -webkit-backdrop-filter:blur(14px) saturate(1.4); backdrop-filter:blur(14px) saturate(1.4);
+         border:1px solid rgba(0,0,0,.08); box-shadow:0 6px 24px rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.9);
+         display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; color:#121212;
+         font-family:var(--gro); font-size:11px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase;
+         transition:opacity .6s ease, transform .6s ease; -webkit-font-smoothing:antialiased; }
+  #cue.off { opacity:0; transform:translateY(10px); }
+  #cue .ln { position:relative; width:1px; height:22px; background:rgba(18,18,18,.22); }
+  #cue .dr { position:absolute; left:50%; top:0; width:6px; height:6px; margin-left:-3px; border-radius:50%; background:#121212;
+             animation:cueDrop 2s cubic-bezier(.55,0,.35,1) infinite; }
+  @keyframes cueDrop { 0% { transform:translateY(-3px) scale(.4); opacity:0; } 15% { opacity:1; transform:translateY(0) scale(1); }
+                       75% { transform:translateY(17px) scale(1, 1.25); opacity:1; } 100% { transform:translateY(22px) scale(1.6, .4); opacity:0; } }
+  /* 스크롤하면 아래에서 살짝 떠오르며 등장 (한 번만) */
+  /* 등장: 물방울에 맺히듯 — 흐릿하게 살짝 커진 상태에서 초점이 맞으며 자리 잡는다 */
+  .rise { opacity:0; transform:translateY(calc(var(--s) * 24px)) scale(1.015); filter:blur(10px);
+          transition:opacity 1.2s cubic-bezier(.2,.7,.2,1), transform 1.3s cubic-bezier(.2,.7,.2,1), filter 1.3s cubic-bezier(.2,.7,.2,1); }
+  .rise.in { opacity:1; transform:none; filter:blur(0); }
+  /* ---------- 작은 글자 레이어 (5:5 그리드, 4칸: 48 / 528 / 1008 / 1488) ---------- */
+  /* 메뉴 뒤 흰 바: 메인을 벗어나면 나타나 아래 내용과 겹치지 않게 한다 (메뉴 글자는 difference로 그대로 검정) */
+  #bar { position:fixed; left:0; right:0; top:0; height:calc(var(--s) * 120px); z-index:44; pointer-events:none; background:var(--bg);
+         opacity:0; transition:opacity .45s ease; }
+  #bar.on { opacity:1; }
+  #nav { position:fixed; left:0; top:0; width:1920px; height:120px; transform-origin:0 0; z-index:45; pointer-events:none; mix-blend-mode:difference; }
+  #ui { position:absolute; inset:0; pointer-events:none; color:#fff; font-family:var(--gro);
+        font-size:16px; line-height:1.15; letter-spacing:0; text-transform:uppercase; -webkit-font-smoothing:antialiased; }
+  #ui .c { position:absolute; }
+  #ui a { color:inherit; text-decoration:none; pointer-events:auto; cursor:pointer; }
+  #ui a.hot, #ui a:hover { text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+  #ui .sub { color:var(--sub); }
+  #ui .list { list-style:none; margin:0; padding:0; }
+  #ui .ser { font-family:var(--serif); font-style:italic; font-size:17px; }
+  /* 커서: 메인 아래에서는 작은 점 (어느 바탕에서도 보이게 반전), 링크 위에선 커진다
+     (메인 위에서는 거품 장면 속 작은 물방울이 커서 역할) */
+  #dot { position:fixed; left:0; top:0; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%; background:#fff; mix-blend-mode:difference;
+         pointer-events:none; opacity:0; z-index:60; transition:opacity .25s, width .35s cubic-bezier(.2,.7,.2,1), height .35s cubic-bezier(.2,.7,.2,1), margin .35s cubic-bezier(.2,.7,.2,1); }
+  #dot.big { width:44px; height:44px; margin:-22px 0 0 -22px; }
+</style>
 </head>
 <body>
-  <p class="label">Visual Designer — Joung Dahyeon</p>
-  <div>
-    <h1>COMING SOON</h1>
-    <p class="sub">포트폴리오를 준비하고 있습니다.</p>
+<!-- 툴 아이콘: Simple Icons (CC0) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ic-ai" viewBox="0 0 24 24"><path d="M10.53 10.73c-.1-.31-.19-.61-.29-.92-.1-.31-.19-.6-.27-.89-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.14.51-.29.98-.44 1.4h2.54c-.06-.211-.14-.46-.23-.721-.09-.269-.18-.559-.27-.859zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zM14.7 16.83h-2.091c-.069.01-.139-.04-.159-.11l-.82-2.38H7.91l-.76 2.35c-.02.09-.1.15-.19.141H5.08c-.11 0-.14-.061-.11-.18L8.19 7.38c.03-.1.06-.21.1-.33.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.08 0 .12.03.13.08l3.65 10.3c.03.109 0 .16-.1.16zm3.4-.15c0 .11-.039.16-.129.16H16.01c-.1 0-.15-.061-.15-.16v-7.7c0-.1.041-.14.131-.14h1.98c.09 0 .129.05.129.14v7.7zm-.209-9.03c-.231.24-.571.37-.911.35-.33.01-.65-.12-.891-.35-.23-.25-.35-.58-.34-.92-.01-.34.12-.66.359-.89.242-.23.562-.35.892-.35.391 0 .689.12.91.35.22.24.34.56.33.89.01.34-.11.67-.349.92z"/></symbol><symbol id="ic-ps" viewBox="0 0 24 24"><path d="M9.85 8.42c-.37-.15-.77-.21-1.18-.2-.26 0-.49 0-.68.01-.2-.01-.34 0-.41.01v3.36c.14.01.27.02.39.02h.53c.39 0 .78-.06 1.15-.18.32-.09.6-.28.82-.53.21-.25.31-.59.31-1.03.01-.31-.07-.62-.23-.89-.17-.26-.41-.46-.7-.57zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.899c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.391 11.65c-.399.56-.959.98-1.609 1.22-.68.25-1.43.34-2.25.34-.24 0-.4 0-.5-.01s-.24-.01-.43-.01v3.209c.01.07-.04.131-.11.141H5.52c-.08 0-.12-.041-.12-.131V6.42c0-.07.03-.11.1-.11.17 0 .33 0 .56-.01.24-.01.49-.01.76-.02s.56-.01.87-.02c.31-.01.61-.01.91-.01.82 0 1.5.1 2.06.31.5.17.96.45 1.34.82.32.32.57.71.73 1.14.149.42.229.85.229 1.3.001.86-.199 1.57-.6 2.13zm7.091 3.89c-.28.4-.671.709-1.12.891-.49.209-1.09.318-1.811.318-.459 0-.91-.039-1.359-.129-.35-.061-.7-.17-1.02-.32-.07-.039-.121-.109-.111-.189v-1.74c0-.029.011-.07.041-.09.029-.02.06-.01.09.01.39.23.8.391 1.24.49.379.1.779.15 1.18.15.38 0 .65-.051.83-.141.16-.07.27-.24.27-.42 0-.141-.08-.27-.24-.4-.16-.129-.489-.279-.979-.471-.51-.18-.979-.42-1.42-.719-.31-.221-.569-.51-.761-.85-.159-.32-.239-.67-.229-1.021 0-.43.12-.84.341-1.21.25-.4.619-.72 1.049-.92.469-.239 1.059-.349 1.769-.349.41 0 .83.03 1.24.09.3.04.59.12.86.23.039.01.08.05.1.09.01.04.02.08.02.12v1.63c0 .04-.02.08-.05.1-.09.02-.14.02-.18 0-.3-.16-.62-.27-.96-.34-.37-.08-.74-.13-1.12-.13-.2-.01-.41.02-.601.07-.129.03-.24.1-.31.2-.05.08-.08.18-.08.27s.04.18.101.26c.09.11.209.2.34.27.229.12.47.23.709.33.541.18 1.061.43 1.541.73.33.209.6.49.789.83.16.318.24.67.23 1.029.011.471-.129.94-.389 1.331z"/></symbol><symbol id="ic-ae" viewBox="0 0 24 24"><path d="M8.54 10.73c-.1-.31-.19-.61-.29-.92s-.19-.6-.27-.89c-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.13.51-.29.98-.44 1.4h2.54c-.06-.21-.14-.46-.23-.72-.09-.27-.18-.56-.27-.86zm8.58-.29c-.55-.03-1.07.26-1.33.76-.12.23-.19.47-.22.72h2.109c.26 0 .45 0 .57-.01.08-.01.16-.03.23-.08v-.1c0-.13-.021-.25-.061-.37-.178-.56-.708-.94-1.298-.92zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.04 16.511h-2.09c-.07.01-.14-.041-.16-.11l-.82-2.4H5.92l-.76 2.36c-.02.09-.1.15-.19.14H3.09c-.11 0-.14-.06-.11-.18L6.2 7.39c.03-.1.06-.19.1-.31.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.07 0 .12.03.13.08l3.65 10.25c.03.11.001.161-.1.161zm7.851-3.991c-.021.189-.031.33-.041.42-.01.07-.069.13-.14.13-.06 0-.17.01-.33.021-.159.02-.35.029-.579.029-.23 0-.471-.04-.73-.04h-3.17c.039.31.14.62.31.89.181.271.431.48.729.601.4.17.841.26 1.281.25.35-.011.699-.04 1.039-.11.311-.039.61-.119.891-.23.05-.039.08-.02.08.08v1.531c0 .039-.01.08-.021.119-.021.03-.04.051-.069.07-.32.14-.65.24-1 .3-.471.09-.94.13-1.42.12-.761 0-1.4-.12-1.92-.35-.49-.211-.921-.541-1.261-.95-.319-.39-.55-.83-.69-1.31-.14-.471-.209-.961-.209-1.461 0-.539.08-1.07.25-1.59.16-.5.41-.96.75-1.37.33-.4.739-.72 1.209-.95.471-.23 1.03-.31 1.67-.31.531-.01 1.06.09 1.55.31.41.18.77.45 1.05.8.26.34.47.72.601 1.14.129.4.189.81.189 1.22 0 .24-.01.45-.019.64z"/></symbol><symbol id="ic-pr" viewBox="0 0 24 24"><path d="M10.15 8.42a2.93 2.93 0 00-1.18-.2 13.9 13.9 0 00-1.09.02v3.36l.39.02h.53c.39 0 .78-.06 1.15-.18.32-.09.6-.28.82-.53.21-.25.31-.59.31-1.03a1.45 1.45 0 00-.93-1.46zM19.75.3H4.25A4.25 4.25 0 000 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.09 11.65c-.4.56-.96.98-1.61 1.22-.68.25-1.43.34-2.25.34l-.5-.01-.43-.01v3.21a.12.12 0 01-.11.14H5.82c-.08 0-.12-.04-.12-.13V6.42c0-.07.03-.11.1-.11l.56-.01.76-.02.87-.02.91-.01c.82 0 1.5.1 2.06.31.5.17.96.45 1.34.82.32.32.57.71.73 1.14.15.42.23.85.23 1.3 0 .86-.2 1.57-.6 2.13zm6.82-3.15v1.95c0 .08-.05.11-.16.11a4.35 4.35 0 00-1.92.37c-.19.09-.37.21-.51.37v5.1c0 .1-.04.14-.13.14h-1.97a.14.14 0 01-.16-.12v-5.58l-.01-.75-.02-.78c0-.23-.02-.45-.04-.68a.1.1 0 01.07-.11h1.78c.1 0 .18.07.2.16a3.03 3.03 0 01.13.92c.3-.35.67-.64 1.08-.86a3.1 3.1 0 011.52-.39c.07-.01.13.04.14.11v.04z"/></symbol><symbol id="ic-fg" viewBox="0 0 24 24"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></symbol><symbol id="ic-bl" viewBox="0 0 24 24"><path d="M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626"/></symbol><symbol id="ic-un" viewBox="0 0 24 24"><path d="m12.9288 4.2939 3.7997 2.1929c.1366.077.1415.2905 0 .3675l-4.515 2.6076a.4192.4192 0 0 1-.4246 0L7.274 6.8543c-.139-.0745-.1415-.293 0-.3675l3.7972-2.193V0L1.3758 5.5977V16.793l3.7177-2.1456v-4.3858c-.0025-.1565.1813-.2682.318-.1838l4.5148 2.6076a.4252.4252 0 0 1 .2136.3676v5.2127c.0025.1565-.1813.2682-.3179.1838l-3.7996-2.1929-3.7178 2.1457L12 24l9.6954-5.5977-3.7178-2.1457-3.7996 2.1929c-.1341.082-.3229-.0248-.3179-.1838V13.053c0-.1565.087-.2956.2136-.3676l4.5149-2.6076c.134-.082.3228.0224.3179.1838v4.3858l3.7177 2.1456V5.5977L12.9288 0Z"/></symbol><symbol id="ic-gpt" viewBox="0 0 24 24"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></symbol><symbol id="ic-cl" viewBox="0 0 24 24"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></symbol><symbol id="ic-gm" viewBox="0 0 24 24"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></symbol></svg>
+<section id="hero">
+<div id="stage">
+  <!-- 바탕의 큰 글자: 화면 해상도 그대로 선명하게 -->
+  <svg id="type" viewBox="0 0 1920 1200" aria-hidden="false"><text id="flex">Flexible</text></svg>
+  <!-- 거품 (거품이 없는 곳은 투명, 그림자만) — 거품 속에 비친 글자는 여기서 휘어져 그려진다 -->
+  <canvas id="gl"></canvas>
+</div>
+</section>
+<!-- ② Concept -->
+<section id="concept" class="sec">
+  <p class="tag rise"><span class="l1">Adapt with Flexibility,</span><span class="l2">Design with Identity</span><em class="lab">(Concept)</em></p>
+  <div class="g2">
+    <div></div>
+    <p class="txt rise">형태는 언제나 <span class="em" data-k="1">고정되어 있지</span> 않습니다. 주변의 환경과 만나는 방식에 따라 달라집니다.
+      정해진 <span class="em" data-k="2">형태에 머무르기보다</span> 상황과 목적에 맞는 형태를 찾아갑니다.
+      관찰하고, 유연하게 조정하고, 시각적으로 표현합니다.</p>
   </div>
-  <p class="sub">© 2026 Joung Dahyeon</p>
+</section>
+
+<!-- ③ About -->
+<section id="about" class="sec">
+  <div class="g">
+    <figure class="photo rise"><img src="img/profile.jpg" alt="정다현 프로필 사진"></figure>
+    <div class="rise">
+      <p class="hello">안녕하세요.<br>유연하게 적응하고 나만의 시각적 감각으로 표현하는 디자이너 정다현입니다.</p>
+      <dl class="info">
+        <div><dt>Name</dt><dd>정다현 Joung Dahyeon</dd></div>
+        <div><dt>Birth</dt><dd>2005. 04. 10</dd></div>
+        <div><dt>Based in</dt><dd>경기도 의왕시</dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:junglookke@gmail.com?subject=%5B%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%5D%20%EB%AC%B8%EC%9D%98" class="mail" title="메일 보내기">junglookke@gmail.com</a></dd></div>
+      </dl>
+      <div class="dl">
+        <a href="files/JoungDahyeon_Resume.pdf" target="_blank" rel="noopener"><span>Resume<small>이력서 PDF</small></span><i>↗</i></a>
+        <a href="files/JoungDahyeon_CoverLetter.pdf" target="_blank" rel="noopener"><span>Cover Letter<small>자기소개서 PDF</small></span><i>↗</i></a>
+      </div>
+    </div>
+    <div class="cv rise">
+      <h3>Skills</h3>
+      <ul class="sk">
+        <li><button class="sh" aria-expanded="false"><b>Visual Design</b><em><span class="tl"><svg class="ic" aria-hidden="true"><use href="#ic-ai"/></svg>Illustrator</span><span class="tl"><svg class="ic" aria-hidden="true"><use href="#ic-ps"/></svg>Photoshop</span></em><i></i></button><div class="sd"><p>브랜드 아이덴티티, 그래픽 디자인, 편집 및 인쇄물 제작</p></div></li>
+        <li><button class="sh" aria-expanded="false"><b>UX/UI Design</b><em><span class="tl"><svg class="ic" aria-hidden="true"><use href="#ic-fg"/></svg>Figma</span></em><i></i></button><div class="sd"><p>사용자 경험을 고려한 인터페이스 설계 및 프로토타입 제작</p></div></li>
+        <li><button class="sh" aria-expanded="false"><b>Motion &amp; Media</b><em><span class="tl"><svg class="ic" aria-hidden="true"><use href="#ic-ae"/></svg>After Effects</span><span class="tl"><svg class="ic" aria-hidden="true"><use href="#ic-pr"/></svg>Premiere Pro</span></em><i></i></button><div class="sd"><p>모션 그래픽, 영상 편집 및 시각적 콘텐츠 연출</p></div></li>
+        <li><button class="sh" aria-expanded="false"><b>3D &amp; Interaction</b><em><span class="tl"><svg class="ic" aria-hidden="true"><use href="#ic-bl"/></svg>Blender</span><span class="tl"><svg class="ic" aria-hidden="true"><use href="#ic-un"/></svg>Unity</span></em><i></i></button><div class="sd"><p>3D 모델링, 리깅 및 애니메이션, 인터랙션 콘텐츠 제작</p></div></li>
+        <li><button class="sh" aria-expanded="false"><b>Generative AI</b><em><span class="tl"><svg class="ic" aria-hidden="true"><use href="#ic-gpt"/></svg>ChatGPT</span><span class="tl"><svg class="ic" aria-hidden="true"><use href="#ic-cl"/></svg>Claude</span><span class="tl"><svg class="ic" aria-hidden="true"><use href="#ic-gm"/></svg>Gemini</span><span class="tl">Runway</span></em><i></i></button><div class="sd"><p>생성형 AI를 활용한 디자인 기획, 콘셉트 구체화, 이미지·영상 제작</p></div></li>
+      </ul>
+    </div>
+    <div class="cv rise">
+      <h3>Awards</h3>
+      <ul>
+        <li><span class="d">2026.11</span><span>계원예술대학교 졸업작품 &lt;공명체&gt; 우수상</span></li>
+        <li><span class="d">2026.10</span><span>강원디자인진흥원 공모전 특선 1건 · 입선 2건</span></li>
+        <li><span class="d">2024.12</span><span>학과 3D 부문 우수작 선정</span></li>
+        <li><span class="d">2024.03</span><span>계원예술대학교 수시 입학 장학생</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ④ Work -->
+<section id="work" class="sec">
+  <div class="head">
+    <div class="hl"><div class="tabs rise"><button class="on" data-f="all">All</button><button data-f="brand">Branding</button><button data-f="ux">UX/UI</button><button data-f="visual">Visual</button></div>
+      <div class="tgs rise"><button id="colr" class="tg" aria-pressed="false">Color<span class="sw"><i></i></span></button>
+        <button id="date" class="tg" aria-pressed="false">Date<span class="sw"><i></i></span></button></div></div>
+    <div class="rt">
+      <ul class="cats rise"><li><b>01</b>Selected works</li><li><b>02</b>2025 — 2026</li><li><b>03</b>06 Projects</li></ul>
+      <p class="note rise">형태에 머무르지 않고,<br>상황과 목적에 맞게 바꿔 온 작업들입니다.</p>
+    </div>
+  </div>
+  <div class="grid">
+      <a class="card rise" href="work/desert-rover/index.html" data-cat="ux" data-rank="1" data-date="2026.12">
+        <div class="img"><i style="background-image:url(img/work-5.jpg)"></i><span class="plus"></span><span class="t1">01</span><span class="t2">UX/UI</span></div>
+        <div class="cap"><span class="n">Desert Rover</span><span class="y">2026</span><span class="d">사막 탐험 차량의 HUD·내비게이션 UX/UI</span></div>
+      </a>
+      <a class="card rise lt" href="work/varsity/index.html" data-cat="brand" data-rank="2" data-date="2025.02">
+        <div class="img"><i style="background-image:url(img/work-3.jpg)"></i><span class="plus"></span><span class="t1">02</span><span class="t2">Branding</span></div>
+        <div class="cap"><span class="n">DMD Varsity</span><span class="y">2025</span><span class="d">계원예술대학교 디지털미디어디자인학과 과잠 · 브랜딩 · 어패럴 디자인</span></div>
+      </a>
+      <a class="card rise" href="work/gangwon/index.html" data-cat="visual" data-rank="3" data-date="2026.10">
+        <div class="img"><i style="background-image:url(img/work-4.jpg)"></i><span class="plus"></span><span class="t1">03</span><span class="t2">Visual</span></div>
+        <div class="cap"><span class="n">10 Storytelling</span><span class="y">2026</span><span class="d">일러스트 포스터 · MZ의 시각으로 새롭게 바라본 강원의 멋 · 강원디자인진흥원 수상</span></div>
+      </a>
+      <a class="card rise" href="work/gongmyeong/index.html" data-cat="visual" data-rank="4" data-date="2026.11">
+        <div class="img"><i style="background-image:url(img/work-6.jpg)"></i><span class="plus"></span><span class="t1">04</span><span class="t2">Visual</span></div>
+        <div class="cap"><span class="n">공명체 共鳴體</span><span class="y">2026</span><span class="d">지구 온난화로 위기에 놓인 산호를 되살려 바다를 살리는 뉴미디어 인터랙티브 · 졸업작품 우수상</span></div>
+      </a>
+      <a class="card rise" href="work/solito/index.html" data-cat="ux" data-rank="5" data-date="2025.06">
+        <div class="img"><i style="background-image:url(img/work-2.jpg)"></i><span class="plus"></span><span class="t1">05</span><span class="t2">UX/UI</span></div>
+        <div class="cap"><span class="n">Solito</span><span class="y">2025</span><span class="d">감각적인 후원 경험을 담은 앱 UX/UI</span></div>
+      </a>
+      <a class="card rise lt" href="work/climate/index.html" data-cat="ux" data-rank="6" data-date="2025.06">
+        <div class="img"><i style="background-image:url(img/work-1.jpg)"></i><span class="plus"></span><span class="t1">06</span><span class="t2">UX/UI</span></div>
+        <div class="cap"><span class="n">기후행동기회소득 리디자인</span><span class="y">2025</span><span class="d">일상의 기후 실천을 보상으로 잇는 앱 UX/UI 리디자인</span></div>
+      </a>
+  </div>
+</section>
+
+<!-- ⑤ Contact -->
+<footer id="contact" class="sec">
+  <div class="row">
+    <div class="k">Joung Dahyeon<br><span class="gray">Visual Designer</span></div>
+    <div><a href="mailto:junglookke@gmail.com?subject=%5B%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%5D%20%EB%AC%B8%EC%9D%98" class="mail" title="메일 보내기">junglookke@gmail.com</a></div>
+    <div><a href="#">Instagram</a><br><a href="#">Behance</a></div>
+    <div class="r k"><a href="#hero">Back to top ↑</a></div>
+  </div>
+  <div class="foot"><div>©2026 Joung Dahyeon</div><div>Portfolio</div></div>
+</footer>
+<div id="cue"><span>Scroll</span><span class="ln"><i class="dr"></i></span></div>
+<div id="bar"></div>
+<div id="nav">
+<div id="ui">
+    <div class="c" style="left:96px; top:44px"><a href="#hero" id="home">Joung<br>Dahyeon</a></div>
+    <div class="c" style="left:528px; top:44px"><a href="#about">[ About</a></div>
+    <div class="c" style="left:744px; top:44px"><a href="#work">[ Work</a></div>
+    <div class="c" style="left:1392px; top:44px">Visual<br>Designer ]</div>
+    <div class="c" style="left:1608px; top:44px"><a id="snd" role="button" tabindex="0" aria-pressed="false">Sound<br><span>Off</span></a></div>
+    <div class="c" style="right:96px; top:44px; text-align:right">Portfolio<br>©2026</div>
+</div>
+</div>
+<div id="dot"></div>
+
+<script>
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   // 새로고침하면 항상 맨 위(메인)부터
+window.scrollTo(0, 0);
+/* =============================================================
+   FLEXIBLE — 메인 (1920 × 1200)
+
+   투명한 유리·물 덩어리가 스스로 모양을 바꾼다.
+     유기적인 덩어리 → 흩어진 물방울 → 맞붙은 거품 → 다시 덩어리 …
+   재질: 두께 있는 굴절(들어갈 때·나올 때 두 번 꺾임), 내부 전반사,
+         네모난 스튜디오 반사광, 가장자리 프레넬 반사
+
+   인터랙션
+     커서       작은 물방울이 따라다니며 덩어리에 붙었다 떨어진다.
+                주변 거품은 살짝 비켜서며 자리를 내준다.
+     끌기       거품을 잡아 끌어내면 늘어나다 떨어져 나온다. 놓으면 던져진다.
+     빈 곳 클릭  다음 모양으로 바뀐다.
+   ============================================================= */
+(function(){
+  var stage = document.getElementById('stage');
+  var canvas = document.getElementById('gl');
+  var dot = document.getElementById('dot');
+  var gl = canvas.getContext('webgl', { antialias:false, alpha:true, premultipliedAlpha:true });
+  if (!gl) { document.body.textContent = 'WebGL을 지원하지 않는 브라우저입니다.'; return; }
+
+  var N = 11;
+
+  var vs = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  var fs = `
+precision highp float;
+#define N ${N}
+uniform vec2 uRes;
+uniform vec4 uB[N];      // 중심 xyz, 반지름
+uniform vec4 uV[N];      // 속도 (늘어남)
+uniform float uK;        // 합쳐지는 정도
+uniform float uWarp;     // 흐르는 정도
+uniform float uTime;
+uniform mat3 uRot;
+uniform vec4 uBound;
+uniform float uSeed;
+uniform sampler2D uInk;   // 뒤 벽에 쓰인 큰 글자 (흰색 = 잉크)
+uniform float uAsp;
+uniform float uDark;     // 0 라이트 ~ 1 다크
+uniform float uBg;       // 바탕 밝기
+#define M 30
+uniform vec4 uM[M];     // 안쪽 작은 기포: 위치, 반지름
+
+const float FL = 2.4;
+const float CZ = 6.0;
+const float IOR = 1.33;  // 물
+
+float smin(float a, float b, float k){
+  float h = max(k - abs(a-b), 0.0) / k;
+  return min(a,b) - h*h*k*0.25;
+}
+vec3 warpP(vec3 p){
+  float t = uTime;
+  vec3 w = uWarp * 0.16 * vec3(
+    sin(p.y*1.9 + t*0.70) + 0.45*sin(p.z*3.3 - t*1.10),
+    sin(p.z*1.7 + t*0.60) + 0.45*sin(p.x*3.1 + t*0.90),
+    sin(p.x*1.8 - t*0.50) + 0.45*sin(p.y*2.9 + t*0.80));
+  p += w;
+  // 두 번째 겹: 더 잘게 흐르는 결
+  return p + uWarp * 0.05 * vec3(
+    sin(p.y*4.7 - t*1.3), sin(p.z*4.3 + t*1.1), sin(p.x*4.9 + t*0.9));
+}
+float map(vec3 p){
+  vec3 w = warpP(p);
+  float d = 1e5;
+  for (int i=0; i<N; i++){
+    vec4 b = uB[i];
+    if (b.w < 0.002) continue;
+    vec3 q = w - b.xyz;
+    vec3 v = uV[i].xyz;
+    float sp = length(v);
+    if (sp > 0.02){
+      // 움직이는 방향으로 길게 늘어난다
+      vec3 vd = v / sp;
+      float s = min(sp * 0.12, 0.38);
+      float qp = dot(q, vd);
+      q += vd * qp * (1.0/(1.0+s) - 1.0);
+      q *= 1.0 + s*0.22;
+    }
+    d = smin(d, length(q) - b.w, uK);
+  }
+  return d;
+}
+vec3 calcN(vec3 p){
+  vec2 e = vec2(0.0012, -0.0012);
+  vec3 g = e.xyy*map(p+e.xyy) + e.yyx*map(p+e.yyx) + e.yxy*map(p+e.yxy) + e.xxx*map(p+e.xxx);
+  return g / max(length(g), 1e-6);
+}
+
+// 둥근 모서리의 부드러운 조명판 (창살 없음)
+float softbox(vec3 d, vec3 ax, vec2 sz, float rr, float soft){
+  float a = dot(d, ax);
+  if (a <= 0.0) return 0.0;
+  vec3 r = normalize(cross(ax, vec3(0.0,1.0,0.001)));
+  vec3 u = cross(r, ax);
+  vec2 uv = vec2(dot(d,r), dot(d,u)) / a;
+  float q = length(max(abs(uv) - sz + rr, 0.0)) - rr;
+  return smoothstep(soft, -soft, q);
+}
+// 맑고 밝은 스튜디오
+//  · 대부분 방향은 순백에 가깝다 → 안이 맑게 비치고 회색 면이 생기지 않는다
+//  · 정면에서 32~40° 벗어난 좁은 띠만 거의 검다 → 가장자리에 얇고 진한 윤곽선
+//  · 그 바깥쪽은 다시 하얗다 → 윤곽선 바로 안쪽에 밝은 띠 (레퍼런스의 두께감)
+//  · 왼쪽 위에 길쭉한 부드러운 빛 하나
+float envBase(vec3 d){
+  float y = d.y;
+  float c = uBg;                                                     // 바탕과 같은 밝기 (라이트 0.965 / 다크 0.055)
+  c = mix(c, min(uBg + 0.035, 1.0), smoothstep(0.25, 0.65, y));     // 위는 밝게 → 물방울 아래쪽이 환하다 (렌즈는 뒤집혀 보임)
+  c = mix(c, uBg * mix(0.746, 0.35, uDark), smoothstep(-0.22, -0.65, y));   // 바닥은 어둡게 → 물방울 위쪽이 살짝 어둡다
+  c *= mix(1.0, 0.86, smoothstep(0.2, 0.95, d.z));
+  c += softbox(d, normalize(vec3(-0.50, 0.62, 0.60)), vec2(0.16, 0.42), 0.16, 0.08) * mix(1.2, 0.9, uDark);
+  return c;
+}
+// 겉면 반사용 (살짝 메탈릭):
+//  · 맨 바깥 실루엣에 아주 가는 검정 헤어라인
+//  · 그 안쪽에 밝은 띠, 다시 얇고 진한 검정 윤곽선
+//  · 아래쪽 반사는 바닥을 비춰 짙게 → 아래 테두리가 금속처럼 무게감 있게
+vec3 env(vec3 d){
+  float m = -d.z;
+  float hair = smoothstep(0.988, 0.975, m) * smoothstep(0.945, 0.962, m);
+  float line = smoothstep(0.865, 0.845, m) * smoothstep(0.755, 0.79, m);
+  float soft = smoothstep(0.90, 0.86, m) * smoothstep(0.70, 0.76, m);
+  float lk = 1.0 - uDark;   // 라이트: 검은 윤곽선 / 다크: 밝은 윤곽선
+  float c = envBase(d) * (1.0 - (0.97 * line + 0.22 * soft + 0.85 * hair) * lk) + uDark * (0.62 * line + 0.12 * soft + 0.45 * hair);
+  c *= mix(1.0, 0.45, smoothstep(-0.25, -0.7, d.y) * smoothstep(0.5, 0.0, m));
+  return vec3(c);
+}
+// 굴절(안쪽)용: 윤곽선 띠 없이 맑게, 가장자리로 갈수록 아주 살짝만 회색
+vec3 envR(vec3 d){
+  float m = -d.z;
+  // 아주 크게 꺾인 빛(맨 가장자리 안쪽)만 짙게 → 좁고 진한 안쪽 테두리
+  float deep = smoothstep(0.30, 0.12, m);
+  return vec3(envBase(d) * (1.0 - 0.10 * smoothstep(0.97, 0.55, m)) * (1.0 - 0.55 * deep));
+}
+
+// 뒤 벽(z = ZB)에 쓰인 글자: 광선이 벽에 닿는 자리의 잉크 양
+const float ZB = -1.4;
+float ink(vec3 o0, vec3 d0){
+  // 시점이 살짝 돌아도 글자는 화면에 딱 고정되게: 카메라 기준 좌표로 되돌려서 찾는다
+  vec3 o = vec3(dot(uRot[0], o0), dot(uRot[1], o0), dot(uRot[2], o0));
+  vec3 d = vec3(dot(uRot[0], d0), dot(uRot[1], d0), dot(uRot[2], d0));
+  if (d.z > -0.05) return 0.0;
+  float t = (ZB - o.z) / d.z;
+  vec3 hp = o + d * t;
+  vec2 sc = hp.xy * FL / (CZ - ZB);
+  vec2 tc = vec2(sc.x / uAsp + 0.5, sc.y + 0.5);
+  if (tc.x < 0.0 || tc.x > 1.0 || tc.y < 0.0 || tc.y > 1.0) return 0.0;
+  return texture2D(uInk, tc).r;
+}
+#define INK vec3(mix(0.07, 0.92, uDark))   // 비친 글자 색 = 바탕 글자 색
+
+float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)) + uSeed) * 43758.5453); }
+
+float gEdge = 0.0;   // 이 픽셀이 경계(실루엣·얇은 목·기포 링)인지
+
+vec4 render(vec2 frag){
+  vec2 uv = (frag - 0.5*uRes) / uRes.y;
+  vec3 ro = uRot * vec3(0.0, 0.0, CZ);
+  vec3 rd = uRot * normalize(vec3(uv, -FL));
+
+  // 바탕과 큰 글자는 아래 캔버스가 선명하게 그린다 → 여기선 거품과 그림자만
+  vec3 col = vec3(0.0);
+  float dark = 0.0, lite = 0.0; bool any = false;
+
+  // 뒤 벽의 아주 옅은 그림자 (빛은 왼쪽 위에서)
+  vec2 wp = uv * (CZ / FL);
+  float wr = length(wp - uBound.xy);
+  if (wr < uBound.w + 0.9){
+    float sd = map(vec3(wp + vec2(-0.16, 0.30), -0.4));
+    float wf = smoothstep(uBound.w + 0.9, uBound.w + 0.3, wr);   // 그림자 끝이 원 모양으로 뚝 끊기지 않게
+    dark = 0.075 * smoothstep(0.50, -0.30, sd) * wf;
+    lite = 0.06 * smoothstep(-0.12, -0.42, sd) * wf;          // 물방울을 통과해 모인 빛
+  }
+
+  // 경계 구 안에서만 레이마칭
+  vec3 oc = ro - uBound.xyz;
+  float bb = dot(oc, rd);
+  float cc = dot(oc, oc) - uBound.w*uBound.w;
+  float h = bb*bb - cc;
+  float pw = (CZ / FL) / uRes.y;
+  if (h > 0.0){
+    h = sqrt(h);
+    float t = max(-bb - h, 0.0), tEnd = -bb + h;
+    float md = 1e5; bool hit = false;
+    for (int i=0; i<160; i++){
+      vec3 p = ro + rd*t;
+      float d = map(p);
+      md = min(md, d);
+      if (d < 0.0004) { hit = true; break; }
+      t += d * 0.6;
+      if (t > tEnd) break;
+    }
+    if (!hit && md < pw * 3.0) gEdge = 1.0;
+    if (hit){
+      any = true;
+      vec3 p = ro + rd*t;
+      vec3 n = calcN(p);
+      float ndv = clamp(dot(n, -rd), 0.0, 1.0);
+      if (ndv < 0.32) gEdge = 1.0;
+      float F = 0.04 + 0.96 * pow(1.0 - ndv, 4.0);
+
+      vec3 refl = env(reflect(rd, n));
+
+      // 안으로 들어가며 꺾이고
+      vec3 r1 = refract(rd, n, 1.0/IOR);
+      vec3 q = p - n*0.004;
+      float ti = 0.0;
+      for (int j=0; j<96; j++){
+        float d = -map(q + r1*ti);
+        if (d < 0.0005 && ti > 0.006) break;
+        ti += max(d * 0.7, 0.0022);
+      }
+      vec3 pe = q + r1*ti;
+      vec3 ne = calcN(pe);
+      // 나올 때 한 번 더 꺾인다 (각이 크면 안에서 반사)
+      vec3 r2 = refract(r1, -ne, IOR);
+      vec3 refr;
+      if (dot(r2, r2) < 0.001){
+        vec3 r3 = reflect(r1, -ne);
+        refr = mix(envR(r3) * 0.92, INK, ink(p, normalize(rd + (r3 - rd) * 0.08)) * 0.85);
+      } else {
+        float Fi = 0.04 + 0.96 * pow(1.0 - clamp(dot(ne, r1), 0.0, 1.0), 5.0);
+        vec3 rl = normalize(mix(rd, r2, 0.14));   // 글자는 덜 꺾어 비춰서 형태가 읽히게 (볼록렌즈처럼 살짝 커지고 휨)
+        refr = mix(mix(envR(r2), envR(reflect(r1, -ne)) * 0.92, Fi * 0.6), INK, ink(p, rl) * 0.94);   // 비친 글자는 안쪽 반사에 묻히지 않게 맨 위에
+      }
+      refr *= exp(-ti * vec3(0.012, 0.010, 0.009)); // 거의 없는 두께감 (맑게)
+
+      // 안쪽에 떠 있는 작은 공기 방울 (가는 링 + 밝은 속)
+      float bs = 1e5; vec3 bn = vec3(0.0); float br = 0.0;
+      for (int k=0; k<M; k++){
+        vec4 mb = uM[k];
+        if (mb.w < 0.001) continue;
+        vec3 oc2 = q - mb.xyz;
+        float b2 = dot(oc2, r1);
+        float c2 = dot(oc2, oc2) - mb.w*mb.w;
+        float h2 = b2*b2 - c2;
+        if (h2 > 0.0){
+          float s2 = -b2 - sqrt(h2);
+          if (s2 > 0.0 && s2 < ti && s2 < bs){ bs = s2; bn = (q + r1*s2 - mb.xyz) / mb.w; br = mb.w; }
+        }
+      }
+      if (bs < 1e4){
+        gEdge = 1.0;
+        float nd = clamp(dot(bn, -r1), 0.0, 1.0);
+        float rim = smoothstep(0.80, 0.12, nd);
+        float edge = smoothstep(0.0, 0.06, nd);          // 바깥 끝은 가늘게 밝아지며 사라짐
+        vec3 inside = mix(envR(rd) * 1.02, INK, ink(ro, rd) * 0.9);
+        vec3 bc = mix(inside, vec3(mix(0.22, 0.75, uDark)), rim * 0.9 * edge);
+        bc += pow(max(dot(bn, normalize(vec3(-0.45, 0.6, 0.65))), 0.0), 18.0) * 0.55;
+        refr = mix(refr, bc, 0.95);
+      }
+
+      col = mix(refr, refl, F);
+      // 물방울 아래쪽 안으로 모여 나오는 빛 (입체감)
+      col += 0.16 * pow(max(dot(n, normalize(vec3(0.30, -0.78, 0.55))), 0.0), 2.2);
+      // 확실한 반사광: 왼쪽 위 큰 창 하이라이트 + 작은 점 하이라이트 + 오른쪽 아래 가는 반사
+      vec3 rr = reflect(rd, n);
+      // 가장자리 가까이에 맺히는 길쭉한 창 반사 (왼쪽 위) — 주변이 짙어서 또렷하게 보인다
+      vec3 hlDir = normalize(vec3(-0.66, 0.66, -0.36));
+      float hl = softbox(rr, hlDir, vec2(0.40, 0.15), 0.15, 0.035);
+      float halo = softbox(rr, hlDir, vec2(0.62, 0.30), 0.30, 0.14);
+      col *= 1.0 - 0.2 * clamp(halo - hl, 0.0, 1.0);     // 둘레를 살짝 눌러서 흰 빛이 튀어 보이게
+      col = mix(col, vec3(1.0), clamp(hl * 1.2, 0.0, 1.0));
+      // 오른쪽 아래 가는 반사
+      float hl2 = softbox(rr, normalize(vec3(0.70, -0.52, -0.48)), vec2(0.32, 0.06), 0.06, 0.025);
+      col = mix(col, vec3(1.0), clamp(hl2, 0.0, 1.0));
+      // 반짝이는 점
+      col += pow(max(dot(rr, normalize(vec3(-0.52, 0.60, 0.60))), 0.0), 1200.0) * 1.6;
+    } else {
+      // 실루엣 경계를 부드럽게
+      dark = 1.0 - (1.0 - dark) * (1.0 - 0.132 * smoothstep(pw * 1.6, 0.0, md));
+    }
+  }
+
+  // 메인 아래 끝에서 그림자가 뚝 잘려 경계가 보이지 않게, 바닥 근처에서 서서히 사라지게
+  float fadeB = smoothstep(0.0, 0.14, frag.y / uRes.y);
+  dark *= fadeB; lite *= fadeB;
+  if (!any) return vec4(vec3(lite), dark);                         // 미리 곱한 알파: 그림자는 어둡게, 모인 빛은 밝게
+  if (!(col.r >= 0.0 && col.r <= 10.0)) col = vec3(envBase(rd));   // 계산 오류로 생기는 검은 얼룩 방지
+  return vec4(clamp(col, 0.0, 1.0), 1.0);
+}
+
+void main(){
+  vec2 f = gl_FragCoord.xy;
+  // 경계 픽셀만 4번 나눠 그려서 평균 → 계단 없이 매끈하고 선명한 윤곽
+  vec4 acc = vec4(0.0); float cnt = 0.0;
+  for (int k=0; k<4; k++){
+    vec2 o = k == 0 ? vec2( 0.125, -0.375) :
+             k == 1 ? vec2(-0.375, -0.125) :
+             k == 2 ? vec2( 0.375,  0.125) : vec2(-0.125, 0.375);
+    acc += render(f + o); cnt += 1.0;
+    if (k == 0 && gEdge < 0.5) break;
+  }
+  vec4 col = acc / cnt;
+  // 사진 같은 아주 고운 입자 (거품 위에만)
+  col.rgb += (hash(f) - 0.5) * 0.008 * col.a;
+  gl_FragColor = col;
+}`;
+
+  function sh(type, src){
+    var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
+    return s;
+  }
+  var prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(prog)); return; }
+  gl.useProgram(prog);
+  var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  var aLoc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(aLoc); gl.vertexAttribPointer(aLoc, 2, gl.FLOAT, false, 0, 0);
+  var U = {};
+  ['uRes','uB','uV','uK','uWarp','uTime','uRot','uBound','uSeed','uM','uInk','uAsp','uDark','uBg'].forEach(function(n){ U[n] = gl.getUniformLocation(prog, n); });
+
+  // ---------- 무대 크기 ----------
+  var W = 1920, H = 1200, RS = 0.9;   // RS: 화질 (느리면 자동으로 낮춤)
+  var DISP = 1;                       // 무대 1px이 실제 화면에서 몇 픽셀인지
+  var SCALE = 1;
+  function fit(){
+    SCALE = document.documentElement.clientWidth / W;
+    stage.style.transform = 'scale(' + SCALE + ')';
+    document.getElementById('nav').style.transform = 'scale(' + SCALE + ')';
+    document.documentElement.style.setProperty('--s', SCALE);
+    DISP = Math.min(1.3, SCALE * (window.devicePixelRatio || 1));
+    drawType();
+  }
+  function setRes(){
+    var k = DISP * RS;
+    canvas.width = Math.round(W * k); canvas.height = Math.round(H * k);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+
+  // ---------- 큰 글자 레이어 (거품 뒤 벽) ----------
+  // 5:5 그리드: 아래 절반을 Flexible 한 단어가 꽉 채우고 오른쪽 끝·아래가 살짝 잘린다.
+  // Flexible 서체: Fraunces Light (확정)
+  var FONTS = [
+    { name:'Fraunces', css:'"Fraunces", serif', w:300, track:-0.02 }
+  ];
+  var font = 0;   // 0 = Fraunces (지금)
+  var inkCv = document.createElement('canvas'), ix = inkCv.getContext('2d');
+  var flexText = document.getElementById('flex');
+  var inkTex = gl.createTexture();
+  var INK_RES = 1.5;   // 거품 속 글자용 텍스처 해상도 (무대 대비)
+  function word(f){ return f.up ? 'FLEXIBLE' : 'Flexible'; }
+  function setFont(c, spec, px){
+    c.font = spec.w + ' ' + px + 'px ' + spec.css;
+    if ('fontStretch' in c) c.fontStretch = spec.stretch || 'normal';
+    if ('letterSpacing' in c) c.letterSpacing = (px * spec.track) + 'px';
+  }
+  // 글자 잉크(실제 획)가 왼쪽 끝부터 오른쪽 끝까지 꽉 차게, 아래에 안착 — 어디도 잘리지 않는다
+  var TEXT_BOTTOM = 40;   // 글자 아래 여백 (무대 px)
+  function layoutText(){
+    var f = FONTS[font], bleed = -2;
+    setFont(ix, f, 100);
+    var m = ix.measureText(word(f));
+    var px = 100 * (W + bleed * 2) / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight);
+    setFont(ix, f, px);
+    m = ix.measureText(word(f));
+    return { f:f, px:px, x:m.actualBoundingBoxLeft - bleed, y:H - TEXT_BOTTOM - m.actualBoundingBoxDescent };
+  }
+  function paintText(c, k, fg, L){
+    c.setTransform(k,0,0,k,0,0);
+    c.textBaseline = 'alphabetic';
+    setFont(c, L.f, L.px);
+    c.fillStyle = fg; c.fillText(word(L.f), L.x, L.y);
+  }
+  function drawType(){
+    var L = layoutText();
+    // 1) 바탕에 보이는 글자: 진짜 텍스트(서체 그대로) — 위치·크기만 맞춘다
+    flexText.setAttribute('x', L.x.toFixed(2));
+    flexText.setAttribute('y', L.y.toFixed(2));
+    flexText.style.fontSize = L.px.toFixed(2) + 'px';
+    flexText.style.letterSpacing = (L.px * L.f.track).toFixed(2) + 'px';
+    flexText.style.fontWeight = L.f.w;
+    flexText.style.fontFamily = L.f.css;
+    flexText.style.fontStretch = L.f.stretch || 'normal';
+    flexText.textContent = word(L.f);
+    // 2) 거품 속에 비칠 글자: 흰 글자 텍스처 (고해상도)
+    inkCv.width = Math.round(W * INK_RES); inkCv.height = Math.round(H * INK_RES);
+    ix.setTransform(1,0,0,1,0,0); ix.fillStyle = '#000'; ix.fillRect(0, 0, inkCv.width, inkCv.height);
+    paintText(ix, INK_RES, '#fff', L);
+    gl.bindTexture(gl.TEXTURE_2D, inkTex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, inkCv);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  }
+  var drawInk = drawType;
+  fit(); setRes();
+  function pickFont(i){ font = i; drawInk(); }
+  pickFont(font);
+  if (document.fonts && document.fonts.load){
+    Promise.all(FONTS.map(function(f){ return document.fonts.load((f.stretch ? f.stretch + ' ' : '') + f.w + ' 100px ' + f.css, 'FLEXIBLE Flexible'); })).then(function(){ drawInk(); }).catch(function(){});
+  }
+  setRes();
+  addEventListener('resize', function(){ fit(); setRes(); });
+
+  // ---------- 거품 ----------
+  var R = [0.15, 0.56, 0.50, 0.45, 0.40, 0.36, 0.32, 0.28, 0.24, 0.20, 0.17].map(function(r){ return r * 0.74; });   // 조금 작게
+
+  // 맞붙은 거품 배치: 3D로 서로 밀어내며 뭉치게 한다
+  function pack(){
+    var P = R.map(function(r, i){
+      var a = i * 2.399, y = 1 - (i + 0.5) / N * 2, rr = Math.sqrt(1 - y*y);
+      return [Math.cos(a)*rr*0.6, y*0.6, Math.sin(a)*rr*0.6];
+    });
+    for (var it = 0; it < 600; it++){
+      for (var i = 1; i < N; i++){
+        for (var j = i+1; j < N; j++){
+          var dx = P[j][0]-P[i][0], dy = P[j][1]-P[i][1], dz = P[j][2]-P[i][2];
+          var d = Math.hypot(dx,dy,dz) + 1e-6, want = (R[i]+R[j]) * 0.9;
+          if (d < want){
+            var m = (want - d) * 0.5 / d;
+            P[i][0]-=dx*m; P[i][1]-=dy*m; P[i][2]-=dz*m;
+            P[j][0]+=dx*m; P[j][1]+=dy*m; P[j][2]+=dz*m;
+          }
+        }
+        P[i][0]*=0.985; P[i][1]*=0.985; P[i][2]*=0.97;
+      }
+    }
+    var m = [0,0,0];
+    for (i = 1; i < N; i++){ m[0]+=P[i][0]; m[1]+=P[i][1]; m[2]+=P[i][2]; }
+    for (i = 0; i < N; i++){ P[i][0]-=m[0]/(N-1); P[i][1]-=m[1]/(N-1)+0.02; P[i][2]-=m[2]/(N-1); }
+    return P;
+  }
+  var FOAM = pack();
+  var MASS = FOAM.map(function(p){ return [p[0]*0.98, p[1]*0.9, p[2]*0.7]; });
+  var DROPS = [
+    [ 1.15,-0.35, 0.2],
+    [-0.85, 0.12, 0.0],
+    [ 0.35, 0.42,-0.2],
+    [-1.70,-0.62, 0.1],
+    [ 1.72, 0.55,-0.1],
+    [-0.15,-0.70, 0.3],
+    [ 0.85,-0.82,-0.2],
+    [-1.40, 0.78, 0.0],
+    [ 0.10, 0.88, 0.2],
+    [ 1.95,-0.90, 0.0],
+    [-0.55, 0.62,-0.1]
+  ];
+  // 모양: 0 덩어리 / 1 물방울 / 2 거품
+  var MODES = [
+    { pos:MASS,  k:0.46, warp:1.00, spin:0.12 },
+    { pos:DROPS, k:0.30, warp:0.22, spin:0.00 },
+    { pos:FOAM,  k:0.09, warp:0.05, spin:0.16 }
+  ];
+  var MODE_T = 7.5;
+
+  var B = R.map(function(r, i){
+    var p = MASS[i];
+    return { r:r, x:p[0], y:p[1], z:p[2], vx:0, vy:0, vz:0, seed:i*1.73+0.4 };
+  });
+  var dataB = new Float32Array(N*4), dataV = new Float32Array(N*4);
+
+  // 안쪽 작은 공기 방울: 큰 거품마다 몇 개씩, 대부분 아주 작고 가끔 조금 큰 것
+  var MN = 30, dataM = new Float32Array(MN*4);
+  var rnd = (function(a){ return function(){ a = (a * 16807) % 2147483647; return a / 2147483647; }; })(7);
+  var MB = [];
+  for (var mi = 0; mi < MN; mi++){
+    var parent = 1 + (mi % (N - 1));
+    var u = rnd()*2-1, th = rnd()*6.283, rr2 = Math.pow(rnd(), 0.6) * 0.68, sq = Math.sqrt(1-u*u);
+    var big = rnd() < 0.18;
+    MB.push({ p:parent, o:[Math.cos(th)*sq*rr2, u*rr2, Math.sin(th)*sq*rr2*0.6],
+              r: big ? 0.028 + rnd()*0.03 : 0.006 + rnd()*0.012, seed: rnd()*10 });
+  }
+
+  // ---------- 입력 ----------
+  var mouse = { x:0, y:0, px:0, py:0, speed:0, in:false, used:false, last:-99 };
+  var drag = { i:-1, moved:0 };
+  function toWorld(cx, cy){
+    var r = stage.getBoundingClientRect();
+    var sx = (cx - r.left) / r.width * W, sy = (cy - r.top) / r.height * H;
+    return [ (sx - W/2) / H * (6/2.4), (H/2 - sy) / H * (6/2.4) ];
+  }
+  var hero = document.getElementById('hero');
+  addEventListener('pointermove', function(e){
+    // 물방울은 페이지 어디서나 따라다니고, 거품은 메인 안에서만 반응
+    cur.tx = e.clientX; cur.ty = e.clientY;
+    if (!cur.on){ cur.x = cur.tx; cur.y = cur.ty; cur.on = true; }
+    dot.style.opacity = inHeroY(e.clientY) ? 0 : 1;
+    var hot = e.target.closest && e.target.closest('a, button, .card, #concept .tag span');
+    dot.classList.toggle('big', !!hot);
+    hotUpd(e.clientX, e.clientY);
+    if (e.clientY > hero.getBoundingClientRect().bottom){ mouse.in = false; return; }
+    var w = toWorld(e.clientX, e.clientY);
+    mouse.x = w[0]; mouse.y = w[1]; mouse.in = true; mouse.used = true; mouse.last = now;
+    drag.moved += Math.abs(e.movementX || 0) + Math.abs(e.movementY || 0);
+  });
+  var cur = { x:0, y:0, tx:0, ty:0, vx:0, vy:0, on:false };
+  // 메인 위에서는 커서 물방울 크기만큼이 '손끝': 물방울에 걸친 메뉴는 모두 선택된다
+  var navLinks = [].slice.call(document.querySelectorAll('#ui a')), hotLink = null;
+  function hotUpd(x, y){
+    var hb = hero.getBoundingClientRect().bottom, best = null, bd = 1e9;
+    if (y <= hb){
+      var rad = B[0].r * (H / (6/2.4)) * (6 / (6 - 0.35)) * SCALE;   // 화면에 보이는 물방울 반지름
+      navLinks.forEach(function(a){
+        var r = a.getBoundingClientRect();
+        var dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom), d = Math.hypot(dx, dy);
+        if (d <= rad && d < bd){ bd = d; best = a; }
+      });
+    }
+    if (best !== hotLink){ if (hotLink) hotLink.classList.remove('hot'); hotLink = best; if (hotLink) hotLink.classList.add('hot'); }
+  }
+  (function curLoop(){
+    dot.style.transform = 'translate(' + cur.tx + 'px,' + cur.ty + 'px)';   // 점은 커서에 딱 붙어서
+    requestAnimationFrame(curLoop);
+  })();
+  function leave(){ mouse.in = false; dot.style.opacity = 0; cur.on = false; }
+  addEventListener('scroll', function(){ if (mouse.in && !inHeroY(cur.ty)) mouse.in = false; if (cur.on) dot.style.opacity = inHeroY(cur.ty) ? 0 : 1; }, { passive:true });
+  function inHeroY(y){ return y <= hero.getBoundingClientRect().bottom; }
+  document.addEventListener('pointerleave', leave);
+  document.addEventListener('mouseout', function(e){ if (!e.relatedTarget) leave(); });
+  addEventListener('blur', leave);
+  function inHero(e){ return e.clientY <= hero.getBoundingClientRect().bottom; }
+  addEventListener('pointerdown', function(e){
+    if (!inHero(e)) { drag.i = -1; drag.moved = 99; return; }
+    var w = toWorld(e.clientX, e.clientY);
+    mouse.x = w[0]; mouse.y = w[1];
+    drag.moved = 0; drag.i = -1;
+    var best = 1e9;
+    for (var i = 1; i < N; i++){
+      var b = B[i], d = Math.hypot(b.x - w[0], b.y - w[1]) - b.r * 1.05;
+      if (d < 0.05 && d < best){ best = d; drag.i = i; }
+    }
+  });
+  addEventListener('pointerup', function(e){
+    if (!inHero(e)) return;
+    if (hotLink && drag.moved < 6){   // 물방울이 메뉴에 걸쳐 있으면 그 메뉴로
+      if (e.target.closest && e.target.closest('#ui a') !== hotLink) hotLink.click();
+      drag.i = -1; return;
+    }
+    if (drag.i < 0 && drag.moved < 6){
+      // 빈 곳을 누르면 다음 모양으로 + 살짝 튕김
+      mode = (mode + 1) % MODES.length; modeStart = now;
+      sfx.poke = now; blip('tap');
+      B.forEach(function(b, i){
+        if (!i) return;
+        var dx = b.x - mouse.x, dy = b.y - mouse.y, d = Math.hypot(dx, dy) + 1e-4;
+        var f = Math.max(0, 1.4 - d) * 1.6;
+        b.vx += dx/d*f; b.vy += dy/d*f;
+      });
+    }
+    drag.i = -1;
+  });
+
+  // ---------- 물방울 소리 ----------
+  // 파일 없이 브라우저에서 바로 만드는 작은 '뽁' 소리. 기본은 꺼짐, 켜면 기억한다.
+  var sfx = { on:false, ctx:null, out:null, last:-1, poke:-9, pair:{} };
+  var sndBtn = document.getElementById('snd');
+  function sfxInit(){
+    if (sfx.ctx) return;
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    sfx.ctx = new AC();
+    var lp = sfx.ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3800;
+    sfx.out = sfx.ctx.createGain(); sfx.out.gain.value = 0.55;
+    lp.connect(sfx.out); sfx.out.connect(sfx.ctx.destination); sfx.lp = lp;
+  }
+  // kind: 'split' 갈라질 때(높고 짧게) / 'merge' 합쳐질 때(조금 낮게) / 'tap' 누를 때
+  function blip(kind, amt){
+    if (!sfx.on || !sfx.ctx) return;
+    var c = sfx.ctx, t = c.currentTime;
+    if (t - sfx.last < 0.085) return;                       // 너무 몰리지 않게
+    sfx.last = t;
+    var base = (kind === 'split' || kind === 'click') ? 820 : kind === 'merge' ? 480 : 620;
+    var f0 = base * (0.85 + Math.random() * 0.3), f1 = f0 * (kind === 'merge' ? 1.9 : 2.4);
+    var dur = kind === 'merge' ? 0.12 : kind === 'click' ? 0.05 : 0.085, vol = 0.16 * (amt == null ? 1 : amt);
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(f0, t);
+    o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.7);   // 물방울 특유의 '올라가는' 음
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(sfx.lp); o.start(t); o.stop(t + dur + 0.02);
+  }
+  // 클릭 소리: 새 소리 대신, 물방울이 갈라질 때 나는 소리를 더 짧게
+  function boing(){ blip('click'); }
+  // 메뉴·버튼·카드·다운로드 등 누를 수 있는 것을 누르면 뽀잉
+  document.addEventListener('click', function(e){
+    var el = e.target.closest && e.target.closest('a, button, .card, [role="button"]');
+    if (el && el.id !== 'snd') boing();
+  }, true);
+  function sndSet(v){
+    sfx.on = v;
+    sndBtn.querySelector('span').textContent = v ? 'On' : 'Off';
+    sndBtn.setAttribute('aria-pressed', v ? 'true' : 'false');
+    try { localStorage.setItem('flex-sound', v ? '1' : '0'); } catch(e){}
+    if (v){ sfxInit(); if (sfx.ctx && sfx.ctx.state !== 'running') sfx.ctx.resume(); sfx.last = -1; boing(); }
+  }
+  sndBtn.addEventListener('click', function(e){ e.preventDefault(); sndSet(!sfx.on); });
+  sndBtn.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); sndSet(!sfx.on); } });
+  try { if (localStorage.getItem('flex-sound') === '1'){   // 켜 둔 적 있으면: 첫 클릭 때 다시 켠다 (브라우저 자동재생 규칙)
+    sndBtn.querySelector('span').textContent = 'On';
+    addEventListener('pointerdown', function first(){ removeEventListener('pointerdown', first); if (!sfx.on) { sfx.on = true; sfxInit(); sfx.ctx && sfx.ctx.resume(); } });
+  } } catch(e){}
+  // 거품끼리 붙었다 떨어지는 순간을 찾아 소리를 낸다 (사용자가 움직일 때만)
+  function sfxContacts(live){
+    var snd = sfx.on && sfx.ctx;   // 소리는 켰을 때만, 물결은 항상
+    var active = live || (now - sfx.poke < 1.6);
+    if (scrollY > hero.offsetHeight * 0.7) active = false;
+    for (var i = 0; i < N; i++) for (var j = i + 1; j < N; j++){
+      if (i === 0 && !live) continue;
+      var a = B[i], b = B[j], d = Math.hypot(a.x - b.x, a.y - b.y, (a.z - b.z) * 0.6), rr = a.r + b.r;
+      var key = i * 64 + j, st = sfx.pair[key];
+      var touch = st ? d < rr + 0.12 : d < rr + 0.02;          // 붙는 기준과 떨어지는 기준을 달리해 떨림 방지
+      if (st !== undefined && touch !== st && active){
+        var rel = Math.min(1, Math.hypot(a.vx - b.vx, a.vy - b.vy) / 3);
+        if (rel > 0.12){
+          if (snd) blip(touch ? 'merge' : 'split', 0.55 + rel * 0.45);
+          ripple((a.x * a.r + b.x * b.r) / rr, (a.y * a.r + b.y * b.r) / rr, rel);   // 붙고 떨어진 자리에서 배경에 물결
+        }
+      }
+      sfx.pair[key] = touch;
+    }
+  }
+
+  // ---------- 배경 물결 ----------
+  // 거품이 갈라지거나 합쳐진 자리에서 동그란 물결이 천천히 퍼지며, 뒤의 Flexible 글자를 살짝 일렁이게 한다.
+  // 물결 모양(바깥으로 미는 방향 + 몇 겹의 고리)은 한 번만 그려 두고, 크기·세기만 바꿔 가며 SVG 필터로 글자를 휜다.
+  var RP = (function(){
+    var NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('type');
+    if (!svg || matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+    var S = 256, c = document.createElement('canvas'); c.width = c.height = S;
+    var x2 = c.getContext('2d'), im = x2.createImageData(S, S), d = im.data;
+    for (var y = 0; y < S; y++) for (var x = 0; x < S; x++){
+      var dx = (x + 0.5) / S * 2 - 1, dy = (y + 0.5) / S * 2 - 1, r = Math.hypot(dx, dy), k = (y * S + x) * 4;
+      // 앞쪽 고리가 가장 세고 안쪽으로 갈수록 잔잔해지는 2~3겹 물결, 가장자리는 0
+      var env = r >= 1 ? 0 : Math.pow(Math.sin(Math.PI * Math.min(1, r / 0.92)), 1.5) * (0.35 + 0.65 * r);
+      var w = Math.sin((1 - r) * Math.PI * 5) * env, ux = r > 1e-4 ? dx / r : 0, uy = r > 1e-4 ? dy / r : 0;
+      d[k] = 128 + 127 * ux * w; d[k+1] = 128 + 127 * uy * w; d[k+2] = 128; d[k+3] = 255;
+    }
+    x2.putImageData(im, 0, 0);
+    var url = c.toDataURL();
+    var defs = document.createElementNS(NS, 'defs'), f = document.createElementNS(NS, 'filter');
+    f.setAttribute('id', 'rp'); f.setAttribute('filterUnits', 'userSpaceOnUse'); f.setAttribute('primitiveUnits', 'userSpaceOnUse');
+    f.setAttribute('x', '-100'); f.setAttribute('y', '-100'); f.setAttribute('width', '2120'); f.setAttribute('height', '1400');
+    f.setAttribute('color-interpolation-filters', 'sRGB');
+    var slots = [], prev = 'SourceGraphic';
+    for (var i = 0; i < 3; i++){                       // 동시에 물결 3개까지
+      var fl = document.createElementNS(NS, 'feFlood'); fl.setAttribute('flood-color', 'rgb(128,128,128)'); fl.setAttribute('result', 'n' + i);
+      var fi = document.createElementNS(NS, 'feImage'); fi.setAttribute('href', url); fi.setAttribute('preserveAspectRatio', 'none'); fi.setAttribute('result', 'r' + i);
+      fi.setAttribute('x', '-9999'); fi.setAttribute('y', '-9999'); fi.setAttribute('width', '1'); fi.setAttribute('height', '1');
+      var co = document.createElementNS(NS, 'feComposite'); co.setAttribute('in', 'r' + i); co.setAttribute('in2', 'n' + i); co.setAttribute('operator', 'over'); co.setAttribute('result', 'm' + i);
+      var dm = document.createElementNS(NS, 'feDisplacementMap'); dm.setAttribute('in', prev); dm.setAttribute('in2', 'm' + i);
+      dm.setAttribute('xChannelSelector', 'R'); dm.setAttribute('yChannelSelector', 'G'); dm.setAttribute('scale', '0'); dm.setAttribute('result', 'o' + i);
+      [fl, fi, co, dm].forEach(function(e){ f.appendChild(e); });
+      slots.push({ img: fi, dm: dm, t0: -1, x: 0, y: 0, amp: 0 }); prev = 'o' + i;
+    }
+    defs.appendChild(f); svg.insertBefore(defs, svg.firstChild);
+    return { txt: document.getElementById('flex'), slots: slots, last: -1, on: false };   // 필터는 글자(text)에 직접 건다
+  })();
+  var RIP_T = 2.4, RIP_R = 520;   // 물결이 사라지기까지 시간(초), 가장 멀리 퍼지는 반지름(무대 px)
+  function ripple(wx, wy, rel){
+    if (!RP || now - RP.last < 0.22) return;          // 너무 잦으면 건너뛴다
+    var sl = RP.slots.reduce(function(a, b){ return a.t0 < b.t0 ? a : b; });   // 가장 오래된 칸을 다시 쓴다
+    sl.t0 = now; sl.x = W / 2 + wx / PXW; sl.y = H / 2 - wy / PXW; sl.amp = 6 + 8 * Math.min(1, rel);   // 세게 가를수록 조금 더 크게, 그래도 살짝만
+    RP.last = now;
+  }
+  function rippleStep(){
+    if (!RP) return;
+    var any = false;
+    RP.slots.forEach(function(sl){
+      var u = sl.t0 < 0 ? 1 : (now - sl.t0) / RIP_T;
+      if (u >= 1){ if (sl.t0 >= 0){ sl.dm.setAttribute('scale', '0'); sl.img.setAttribute('x', '-9999'); sl.t0 = -1; } return; }
+      any = true;
+      var e = 1 - Math.pow(1 - u, 3), rad = 40 + RIP_R * e;            // 처음엔 빠르게, 끝으로 갈수록 천천히 퍼진다
+      var a = sl.amp * Math.pow(1 - u, 2) * Math.min(1, u * 8);       // 부드럽게 생겼다가 잔잔해진다
+      sl.img.setAttribute('x', (sl.x - rad).toFixed(1)); sl.img.setAttribute('y', (sl.y - rad).toFixed(1));
+      sl.img.setAttribute('width', (rad * 2).toFixed(1)); sl.img.setAttribute('height', (rad * 2).toFixed(1));
+      sl.dm.setAttribute('scale', a.toFixed(2));
+    });
+    if (any !== RP.on){ RP.on = any; if (any) RP.txt.setAttribute('filter', 'url(#rp)'); else RP.txt.removeAttribute('filter'); }   // 물결이 없을 땐 필터를 빼서 글자를 원래대로 선명하게
+  }
+
+  // ---------- 움직임 ----------
+  var now = 0, mode = 0, modeStart = 0;
+  var th = 0, thT = 0, snapDark = null, snapBg = null;   // 테마 (0 라이트 ~ 1 다크)
+  var K = MODES[0].k, WARP = MODES[0].warp;
+  var yaw = 0, pitch = 0;
+  var bound = [0,0,0,2];
+  function extent(P, k){
+    var ex = 0, ey = 0;
+    for (var i = 1; i < N; i++){ ex = Math.max(ex, Math.abs(P[i][0]) + R[i]); ey = Math.max(ey, Math.abs(P[i][1]) + R[i]); }
+    return [ex + k, ey + k];
+  }
+  var EXT = { mass: extent(MASS, 0.22), foam: extent(FOAM, 0.08) };
+  // 프레임(1920×1080) 안쪽 한계 — 월드 단위, z=0 평면 기준
+  var FRAME_HH = 0.5 * 6 / 2.4, FRAME_HW = FRAME_HH * W / H, BOUNCE = 0.78;
+  var PXW = FRAME_HH / (H / 2);                       // 무대 1px = 월드 몇 단위
+  var WALL_TOP = FRAME_HH - 145 * PXW;                // 내비(위 한 줄) 아래까지만
+  var WALL_BOT = -FRAME_HH + 40 * PXW;
+  var WALL_SIDE = FRAME_HW - 150 * PXW;               // 양옆 여유
+
+  function rotY(v, a){ var c = Math.cos(a), s = Math.sin(a); return [v[0]*c + v[2]*s, v[1], -v[0]*s + v[2]*c]; }
+
+  function step(dt){
+    if (now - modeStart > MODE_T){ mode = (mode + 1) % MODES.length; modeStart = now; }
+    var M = MODES[mode];
+    var live = mouse.in && mouse.used;
+
+    // 커서 속도
+    var mv = Math.hypot(mouse.x - mouse.px, mouse.y - mouse.py) / Math.max(dt, 1e-3);
+    mouse.px = mouse.x; mouse.py = mouse.y;
+    mouse.speed += (mv - mouse.speed) * Math.min(1, dt * 12);
+    var idle = now - mouse.last;
+    // 0 = 움직이는 중, 1 = 멈춤 → 멈추면 빠르게 한 덩어리로
+    var still = live ? Math.min(1, Math.max(0, (idle - 0.06) / 0.25)) : 0;
+    var shp = mode === 2 ? EXT.foam : EXT.mass;
+    var lx = Math.max(0, WALL_SIDE - shp[0]);
+    var yTop = WALL_TOP - shp[1], yBot = WALL_BOT + shp[1];
+    if (yTop < yBot){ yTop = yBot = (WALL_TOP + WALL_BOT) / 2; }
+    var gx = Math.max(-lx, Math.min(lx, mouse.x)), gy = Math.max(yBot, Math.min(yTop, mouse.y));
+    var cut = live ? Math.min(1, Math.max(0, (mouse.speed - 1.5) / 6)) : 0;   // 빠를수록 크게 갈라짐
+
+    var kT = M.k, wT = M.warp;
+    if (live){ kT = mode === 2 ? MODES[2].k : MODES[0].k; wT = mode === 2 ? 0.08 : 0.85; kT = kT * (1 - cut * 0.6); }
+    var a = Math.min(1, dt * (live ? 3.0 : 0.9));
+    K += (kT - K) * a;
+    WARP += (wT - WARP) * a;
+
+    for (var i = 0; i < N; i++){
+      var b = B[i];
+      var base = rotY(M.pos[i], now * M.spin);
+      // 천천히 흐르는 움직임
+      var tx = base[0] + Math.sin(now*0.31 + b.seed) * 0.07 + Math.sin(now*0.17 + b.seed*2.1) * 0.05;
+      var ty = base[1] + Math.cos(now*0.27 + b.seed*1.3) * 0.07;
+      var tz = base[2] + Math.sin(now*0.23 + b.seed*0.7) * 0.08;
+      var k = 2.0, c = 1.9;
+
+      if (live && i !== drag.i){
+        // 커서 자리로 모인다: 덩어리(또는 거품 뭉치) 모양 그대로 커서를 중심으로
+        var sp0 = rotY((mode === 2 ? FOAM : MASS)[i], now * 0.12);
+        tx = gx + sp0[0] + Math.sin(now*0.31 + b.seed) * 0.03;
+        ty = gy + sp0[1] + Math.cos(now*0.27 + b.seed*1.3) * 0.03;
+        tz = sp0[2];
+        // 멈추면 쇽 (빠르고 탄력 있게), 움직이는 동안은 느슨하게 따라온다
+        k = 2.5 + still * 26;  c = 2.4 + still * 6.6;
+      }
+      if (i === 0){
+        if (live){ tx = mouse.x; ty = mouse.y; tz = 0.35; k = 260; c = 30; }   // 커서에 거의 바로 붙어 따라온다
+      } else if (i === drag.i){
+        tx = mouse.x; ty = mouse.y; tz = 0.3; k = 22; c = 6.5;
+      } else if (live && cut > 0){
+        // 빠르게 지나가면 그 자리를 가르며 튕겨 나간다
+        var dx = b.x - mouse.x, dy = b.y - mouse.y, d = Math.hypot(dx, dy) + 1e-4;
+        var reach = b.r + 0.4;
+        if (d < reach){
+          var f = (1 - d / reach) * Math.min(mouse.speed, 18) * cut;
+          b.vx += dx/d*f*dt*9; b.vy += dy/d*f*dt*9; b.vz += (b.seed % 1 - 0.5) * f * dt * 4;
+        }
+      }
+      b.vx += ((tx - b.x) * k - b.vx * c) * dt;
+      b.vy += ((ty - b.y) * k - b.vy * c) * dt;
+      b.vz += ((tz - b.z) * k - b.vz * c) * dt;
+      b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt;
+
+      // 프레임 벽: 닿으면 탄력 있게 튕겨 나간다
+      // 가까이 있는 거품은 화면에서 더 크게·바깥으로 보이니 원근만큼 벽을 당긴다, 합쳐질 때 부푸는 몫도 여유로
+      var persp = 6.0 / (6.0 - Math.max(-1.5, Math.min(1.5, b.z)));
+      var rr0 = b.r * (mode === 2 ? 1.0 : 1.12) + 0.07;
+      var wallX = WALL_SIDE / persp - rr0, wTop = WALL_TOP / persp - rr0, wBot = WALL_BOT / persp + rr0;
+      if (i === 0 && live){   // 커서 물방울은 프레임 끝·메뉴 줄까지 닿는다
+        wallX = FRAME_HW / persp - b.r * 0.6; wTop = FRAME_HH / persp - b.r * 0.6; wBot = -FRAME_HH / persp + b.r * 0.6;
+      }
+      if (b.x >  wallX){ b.x =  wallX; if (b.vx > 0) b.vx = -b.vx * BOUNCE; }
+      if (b.x < -wallX){ b.x = -wallX; if (b.vx < 0) b.vx = -b.vx * BOUNCE; }
+      if (b.y >  wTop){ b.y =  wTop; if (b.vy > 0) b.vy = -b.vy * BOUNCE; }
+      if (b.y <  wBot){ b.y =  wBot; if (b.vy < 0) b.vy = -b.vy * BOUNCE; }
+
+      var rs = mode === 2 ? 0.94 : 1.0;
+      dataB[i*4] = b.x; dataB[i*4+1] = b.y; dataB[i*4+2] = b.z; dataB[i*4+3] = b.r * rs;
+      dataV[i*4] = b.vx; dataV[i*4+1] = b.vy; dataV[i*4+2] = b.vz;
+    }
+
+    sfxContacts(live); rippleStep();
+
+    // 작은 공기 방울은 큰 거품 안에서 천천히 떠다닌다
+    for (i = 0; i < MN; i++){
+      var m = MB[i], pb = B[m.p], pr = dataB[m.p*4+3];
+      var o = rotY(m.o, now * 0.18 + m.seed);
+      dataM[i*4]   = pb.x + o[0]*pr;
+      dataM[i*4+1] = pb.y + o[1]*pr + Math.sin(now*0.5 + m.seed) * 0.02;
+      dataM[i*4+2] = pb.z + o[2]*pr;
+      dataM[i*4+3] = m.r * (pr / 0.4 * 0.5 + 0.5);
+    }
+
+    // 경계 구
+    var cx = 0, cy = 0, cz = 0;
+    for (i = 0; i < N; i++){ cx += B[i].x; cy += B[i].y; cz += B[i].z; }
+    cx /= N; cy /= N; cz /= N;
+    var rad = 0;
+    for (i = 0; i < N; i++){
+      var bi = B[i], sp = Math.hypot(bi.vx, bi.vy, bi.vz);
+      rad = Math.max(rad, Math.hypot(bi.x-cx, bi.y-cy, bi.z-cz) + bi.r * (1 + Math.min(sp*0.12, 0.38)));
+    }
+    bound = [cx, cy, cz, rad + K*0.35 + WARP*0.2 + 0.08];
+
+    // 마우스에 따라 시점이 아주 살짝 돈다
+    var ty2 = live ? gx * 0.04 : 0, tp2 = live ? -gy * 0.03 : 0;
+    yaw += (ty2 - yaw) * Math.min(1, dt * 2); pitch += (tp2 - pitch) * Math.min(1, dt * 2);
+  }
+
+  function rotMat(){
+    var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    // R = Ry * Rx (열 우선)
+    return new Float32Array([
+      cy, 0, -sy,
+      sy*sp, cp, cy*sp,
+      sy*cp, -sp, cy*cp
+    ]);
+  }
+
+  // ---------- 그리기 + 해상도 자동 조절 ----------
+  var last = performance.now(), ft = 0.016, fc = 0, lastAdj = 0, edgeDone = false;
+  function frame(t){
+    var raw = (t - last) / 1000; last = t;
+    var dt = Math.min(0.04, raw);
+    now += dt;
+    step(dt);
+
+    if (raw < 0.25){
+      ft = ft * 0.93 + raw * 0.07; fc++;
+      if (fc > 60 && now - lastAdj > 2){
+        if (ft > 0.021 && RS > 0.5){ RS = Math.max(0.5, RS - 0.08); setRes(); lastAdj = now; fc = 0; }
+        else if (ft < 0.0145 && RS < 1.0){ RS = Math.min(1.0, RS + 0.05); setRes(); lastAdj = now; fc = 0; }
+      }
+    }
+
+    // 메인이 화면 밖이면 그리지 않는다 (스크롤이 가볍게)
+    th += (thT - th) * Math.min(1, dt * 5);
+    if (hero.getBoundingClientRect().bottom > 0) draw();
+    requestAnimationFrame(frame);
+  }
+  function draw(){
+    gl.uniform2f(U.uRes, canvas.width, canvas.height);
+    gl.uniform4fv(U.uB, dataB);
+    gl.uniform4fv(U.uV, dataV);
+    gl.uniform4fv(U.uM, dataM);
+    gl.uniform1f(U.uK, K);
+    gl.uniform1f(U.uWarp, WARP);
+    gl.uniform1f(U.uTime, now);
+    gl.uniform1f(U.uSeed, (now * 7.13) % 10);
+    gl.uniformMatrix3fv(U.uRot, false, rotMat());
+    gl.uniform4f(U.uBound, bound[0], bound[1], bound[2], bound[3]);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, inkTex);
+    gl.uniform1i(U.uInk, 0);
+    gl.uniform1f(U.uAsp, W / H);
+    gl.uniform1f(U.uDark, snapDark !== null ? snapDark : th);
+    gl.uniform1f(U.uBg, snapBg !== null ? snapBg : 0.965 + (0.055 - 0.965) * th);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  step(0.016);
+  requestAnimationFrame(frame);
+
+  // ---------- 스크롤 안내: 조금이라도 내리면 사라진다 ----------
+  var cue = document.getElementById('cue');
+  var bar = document.getElementById('bar');
+  var conc = document.getElementById('concept'), cl1 = conc.querySelector('.l1'), cl2 = conc.querySelector('.l2'), ctag = conc.querySelector('.tag');
+  var BG = [246,246,246], TONE = [233,233,233];
+  function sVar(){ return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s')) || 1; }
+  // 화면 y 지점에서 Concept 배경이 얼마나 회색인지 (CSS 그라데이션과 같은 구간)
+  function toneAt(y){
+    var r = conc.getBoundingClientRect(), k = sVar(), d = y - r.top;
+    if (d <= 0 || d >= r.height) return 0;
+    var a = 380 * k, b = 220 * k;
+    return d < a ? d / a : (d > r.height - b ? (r.height - d) / b : 1);
+  }
+  function cueUpd(){
+    cue.classList.toggle('off', scrollY > 40);
+    bar.classList.toggle('on', scrollY > innerHeight * 0.6);
+    // 메뉴 바도 지나가는 배경색을 따라간다
+    function col(t){ return 'rgb(' + BG.map(function(c, i){ return Math.round(c + (TONE[i] - c) * t); }).join(',') + ')'; }
+    bar.style.background = 'linear-gradient(' + col(toneAt(0)) + ',' + col(toneAt(120 * sVar())) + ')';   // 바 위·아래 끝을 각각 맞춰 경계가 안 보이게
+    // 제목 두 줄: 어긋난 채 들어와 스크롤에 맞춰 제자리를 찾는다
+    // 제목이 화면 아래로 들어오면서 시작해, 화면 한가운데쯤(프레임 안에 다 들어왔을 때) 다 펼쳐진다
+    var tr = ctag.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight * 1.02 - tr.top) / (innerHeight * 0.6)));
+    var e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;   // 부드럽게 시작해서 부드럽게 멈춤
+    slide.t = 360 * sVar() * (1 - e);
+    if (!slide.on){ slide.on = true; requestAnimationFrame(slideTick); }
+  }
+  // 스크롤보다 한 박자 늦게, 천천히 따라간다
+  var slide = { x: null, t: 0, on: false, lt: 0 };
+  function slideTick(t){
+    var dt = slide.lt ? Math.min(0.05, (t - slide.lt) / 1000) : 0.016; slide.lt = t;
+    if (slide.x === null) slide.x = slide.t;
+    slide.x += (slide.t - slide.x) * (1 - Math.exp(-dt * 3.2));
+    cl1.style.transform = 'translateX(' + slide.x + 'px)';
+    cl2.style.transform = 'translateX(' + (-slide.x) + 'px)';
+    if (Math.abs(slide.t - slide.x) > 0.2) requestAnimationFrame(slideTick); else { slide.on = false; slide.lt = 0; }
+  }
+  addEventListener('resize', cueUpd);
+
+  // ---------- Concept 제목: 누르면 글자가 흩어졌다 제자리로 ----------
+  // 첫 줄: 누른 곳에서 글자들이 흩날려 퍼졌다가 천천히 떠돌고, 마지막에 확 제자리로
+  // 둘째 줄: 누른 곳 주변 글자만 확 찌그러지듯 모였다가 탁 튕기며 제자리로 (한 번에 약 3초)
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 스크롤 잠금: 제목 두 줄을 다 눌러 보기 전에는 Concept 화면 아래로 못 내려간다 (메뉴 이동은 예외)
+  var lock = { on: !calm, hit: {} };
+  function lockY(){ return ctag.getBoundingClientRect().top + scrollY - innerHeight * 0.35; }
+  function nudge(){
+    document.querySelectorAll('#concept .tag .ck:not(.done)').forEach(function(c){
+      c.classList.remove('nudge'); void c.offsetWidth; c.classList.add('nudge');
+    });
+  }
+  [cl1, cl2].forEach(function(line){
+    var txt = line.textContent; line.textContent = '';
+    txt.split(' ').forEach(function(w, wi){
+      if (wi) line.appendChild(document.createTextNode(' '));
+      w.split('').forEach(function(ch){ var i = document.createElement('i'); i.textContent = ch; line.appendChild(i); });
+    });
+    var ck = document.createElement('em'); ck.className = 'ck'; ck.textContent = '(Click)'; line.appendChild(ck);
+    var busy = false;
+    line.addEventListener('click', function(e){
+      if (busy || calm) return;
+      busy = true; setTimeout(function(){ busy = false; }, 3000);
+      var k = sVar(), cx = e.clientX, cy = e.clientY, scatter = line === cl1;
+      // 눌러 봤음 → 안내 지우고, 두 줄 다 눌렀으면 스크롤 잠금 해제
+      ck.classList.add('done'); lock.hit[scatter ? 1 : 2] = true;
+      if (lock.hit[1] && lock.hit[2]) lock.on = false;
+      var em = document.querySelector('#concept .txt .em[data-k="' + (scatter ? 1 : 2) + '"]');
+      em.classList.add('big');
+      setTimeout(function(){ em.classList.remove('big'); }, scatter ? 2100 : 1800);   // 글자가 제자리로 돌아올 때 같이 줄어든다
+      blip('split');
+      setTimeout(function(){ blip('merge'); }, scatter ? 2250 : 2050);
+      line.querySelectorAll('i').forEach(function(ch){
+        var r = ch.getBoundingClientRect(), dx = r.left + r.width/2 - cx, dy = r.top + r.height/2 - cy;
+        var d = Math.hypot(dx, dy) + 1, ux = dx / d, uy = dy / d, rnd = Math.random() - 0.5, kf;
+        if (scatter){
+          var near = Math.max(0.35, 1 - d / (900 * k));            // 가까운 글자일수록 멀리
+          var far = (90 + Math.random() * 150) * k * near;
+          var ax = ux * far + rnd * 60 * k, ay = uy * far * 0.8 - (20 + Math.random() * 70) * k * near;
+          var rot = rnd * 140 * near;
+          kf = [
+            { transform:'none', offset:0, easing:'cubic-bezier(.15,.85,.3,1)' },
+            { transform:'translate(' + ax + 'px,' + ay + 'px) rotate(' + rot + 'deg)', offset:0.14, easing:'ease-in-out' },
+            { transform:'translate(' + (ax * 1.12 + rnd * 30 * k) + 'px,' + (ay * 1.1 - 18 * k) + 'px) rotate(' + (rot * 1.25) + 'deg)', offset:0.78, easing:'cubic-bezier(.75,0,.9,.35)' },  // 떠돌다가
+            { transform:'translate(' + (-ax * 0.05) + 'px,' + (-ay * 0.05) + 'px) rotate(' + (-rot * 0.05) + 'deg)', offset:0.9, easing:'ease-out' },                     // 확 돌아와 살짝 지나침
+            { transform:'none', offset:1 }
+          ];
+          ch.animate(kf, { duration:2700 });
+        } else {
+          var R = 380 * k; if (d > R) return;                            // 누른 곳 주변 글자만
+          var w = Math.pow(1 - d / R, 0.8), pull = 0.55 * w;
+          var px = -dx * pull, py = -dy * pull, rot2 = rnd * 50 * w, sc = 1 - 0.28 * w;
+          kf = [
+            { transform:'none', offset:0, easing:'cubic-bezier(.3,1.4,.5,1)' },
+            { transform:'translate(' + px + 'px,' + py + 'px) rotate(' + rot2 + 'deg) scale(' + sc + ',' + (sc * 0.92) + ')', offset:0.12, easing:'ease-in-out' },
+            { transform:'translate(' + (px * 1.08) + 'px,' + (py * 1.08) + 'px) rotate(' + (rot2 * 1.15) + 'deg) scale(' + (sc * 0.97) + ',' + (sc * 0.88) + ')', offset:0.72, easing:'cubic-bezier(.7,0,.85,.4)' },
+            { transform:'translate(' + (-px * 0.14) + 'px,' + (-py * 0.14) + 'px) rotate(' + (-rot2 * 0.12) + 'deg) scale(1.04)', offset:0.86, easing:'ease-out' },   // 탁 튕겨 펴짐
+            { transform:'none', offset:1 }
+          ];
+          ch.animate(kf, { duration:2500 });
+        }
+      });
+    });
+  });
+  addEventListener('scroll', cueUpd, { passive:true }); cueUpd();
+
+  // ---------- 스킬 펼치기 (하나 열면 나머지는 닫힘) ----------
+  document.querySelectorAll('#about .sk li').forEach(function(li){
+    li.querySelector('.sh').addEventListener('click', function(){
+      var open = !li.classList.contains('open');
+      document.querySelectorAll('#about .sk li').forEach(function(x){ x.classList.remove('open'); x.querySelector('.sh').setAttribute('aria-expanded', 'false'); });
+      if (open){ li.classList.add('open'); li.querySelector('.sh').setAttribute('aria-expanded', 'true'); }
+    });
+  });
+
+  // ---------- Work 컬러 토글 ----------
+  var colr = document.getElementById('colr'), workSec = document.getElementById('work');
+  colr.addEventListener('click', function(){
+    var on = colr.getAttribute('aria-pressed') !== 'true';
+    colr.setAttribute('aria-pressed', on ? 'true' : 'false');
+    workSec.classList.toggle('color', on);
+  });
+
+  // ---------- Work 정렬: 기본은 잘한 순, Date를 켜면 최신순 ----------
+  var dateBtn = document.getElementById('date'), grid = document.querySelector('#work .grid');
+  dateBtn.addEventListener('click', function(){
+    var on = dateBtn.getAttribute('aria-pressed') !== 'true';
+    dateBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var cs = [].slice.call(grid.querySelectorAll('.card'));
+    cs.sort(on ? function(a, b){ return b.dataset.date.localeCompare(a.dataset.date) || a.dataset.rank - b.dataset.rank; }
+               : function(a, b){ return a.dataset.rank - b.dataset.rank; });
+    grid.style.transition = 'opacity .3s'; grid.style.opacity = 0;          // 살짝 사라졌다가 새 순서로
+    setTimeout(function(){
+      cs.forEach(function(c, i){ grid.appendChild(c); c.querySelector('.t1').textContent = (i < 9 ? '0' : '') + (i + 1); });
+      grid.style.opacity = 1;
+    }, 300);
+  });
+
+  // ---------- Work 필터 ----------
+  document.querySelectorAll('#work .tabs button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var f = b.dataset.f;
+      document.querySelectorAll('#work .tabs button').forEach(function(x){ x.classList.toggle('on', x === b); });
+      document.querySelectorAll('#work .card').forEach(function(c){ c.classList.toggle('hide', f !== 'all' && c.dataset.cat !== f); });
+    });
+  });
+
+  // ---------- 등장 ----------
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin:'0px 0px -12% 0px' });
+  document.querySelectorAll('.rise').forEach(function(el, i){
+    el.style.transitionDelay = (Array.prototype.indexOf.call(el.parentNode.querySelectorAll('.rise'), el) * 0.08) + 's';
+    io.observe(el);
+  });
+
+  // ---------- 부드러운 스크롤 ----------
+  // 휠 한 번에 뚝 떨어지지 않고, 목표 위치까지 미끄러지듯 따라간다 (트랙패드·마우스 휠 모두)
+  var sc = { y: scrollY, t: scrollY, on: false, lt: 0 };
+  function maxY(){ return document.documentElement.scrollHeight - innerHeight; }
+  // 메뉴로 갈 자리: Work는 섹션 위 큰 여백(=앞 Concept 끝자락)을 건너뛰고, 필터 줄이 메뉴 바로 아래 오도록
+  function spot(h){
+    var el = document.querySelector(h); if (!el) return null;
+    var k = document.documentElement.clientWidth / 1920;
+    if (h === '#work'){ var hd = el.querySelector('.head'); return hd.getBoundingClientRect().top + scrollY - 160 * k; }
+    return el.getBoundingClientRect().top + scrollY;
+  }
+  function glide(to, free){
+    sc.free = !!free;
+    if (lock.on && !free){
+      var ly = lockY();
+      if (scrollY <= ly + 2 && to > ly){ to = ly; if (sc.t >= ly - 1) nudge(); }   // 잠금선에서 멈추고 (CLICK)을 톡 흔든다
+    }
+    sc.t = Math.max(0, Math.min(maxY(), to));
+    if (!sc.on){ sc.on = true; sc.y = scrollY; sc.lt = performance.now(); requestAnimationFrame(tick); }
+  }
+  function tick(t){
+    var dt = Math.min(0.05, (t - sc.lt) / 1000); sc.lt = t;
+    sc.y += (sc.t - sc.y) * (1 - Math.exp(-dt * 4.5));   // 따라가는 속도 (작을수록 천천히, 길게 미끄러짐)
+    if (Math.abs(sc.t - sc.y) < 0.4){ sc.y = sc.t; sc.on = false; sc.free = false; }
+    window.scrollTo(0, sc.y);
+    if (sc.on) requestAnimationFrame(tick);
+  }
+  addEventListener('wheel', function(e){
+    if (e.ctrlKey) return;                       // 확대/축소 제스처는 그대로
+    e.preventDefault();
+    var d = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1);
+    glide((sc.on ? sc.t : scrollY) + d * 0.8);   // 휠 한 칸 이동량도 살짝 줄임
+  }, { passive:false });
+  var lastY = scrollY;
+  addEventListener('scroll', function(){
+    // 키보드·스크롤바로 내려가도 잠금선에서 멈춘다
+    if (lock.on && !sc.free && !sc.on){ var ly = lockY(); if (lastY <= ly + 2 && scrollY > ly + 2){ window.scrollTo(0, ly); nudge(); } }
+    lastY = scrollY;
+    if (!sc.on){ sc.y = sc.t = scrollY; }
+  });
+  // 메뉴 링크도 미끄러지듯 이동
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var h = a.getAttribute('href');
+      if (h === '#'){ e.preventDefault(); return; }    // 아직 연결 안 된 카드 등
+      if (a.id === 'home'){ e.preventDefault(); history.replaceState(null, '', location.pathname + location.search); setTimeout(function(){ location.reload(); }, 120); return; }   // #work 같은 꼬리를 지우고 새로고침해야 진짜 맨 위로   // 이름을 누르면 새로고침 → 맨 위 메인부터 처음 상태로
+      var y = spot(h);
+      if (y == null) return;
+      e.preventDefault();
+      glide(y, true);   // 메뉴 이동은 잠금과 상관없이
+    });
+  });
+  // 다른 페이지(작업 상세)에서 ../index.html#work 로 돌아오면 그 자리에서 바로 시작
+  if (/^#(work|about|contact)$/.test(location.hash)){
+    var hh = location.hash;
+    addEventListener('load', function(){ requestAnimationFrame(function(){
+      var y = spot(hh); if (y == null) return;
+      sc.free = true; window.scrollTo(0, y); sc.y = sc.t = y; lastY = y;
+      setTimeout(function(){ sc.free = false; }, 60);
+      history.replaceState(null, '', location.pathname + location.search);   // 도착 후 주소의 #work는 지운다
+    }); });
+  }
+
+  // ---------- 메일 ----------
+  // 누르면 메일 앱의 새 메일 창이 열리고(제목: [포트폴리오] 문의), 메일 앱이 없는 사람도 바로 붙여넣을 수 있게 주소를 복사해 둔다
+  document.querySelectorAll('a.mail').forEach(function(a){
+    a.addEventListener('click', function(){
+      var addr = a.textContent.trim();
+      if (a.dataset.busy) return;
+      try { navigator.clipboard && navigator.clipboard.writeText(addr).catch(function(){}); } catch(e){}
+      a.dataset.busy = '1'; a.textContent = '주소 복사됨 ✓';
+      setTimeout(function(){ a.textContent = addr; delete a.dataset.busy; }, 1800);
+    });
+  });
+
+  // 확인용 (콘솔): __flex.mode(0|1|2), __flex.res()
+  window.__flex = {
+    mode:function(m){ mode = m; modeStart = now; },
+    res:function(){ return [canvas.width, canvas.height, RS]; },
+    font:function(i){ pickFont(i); },
+    state:function(){ return { mode:mode, mouse:[+mouse.x.toFixed(2), +mouse.y.toFixed(2), mouse.in, +mouse.speed.toFixed(2)], B:B.map(function(b){ return [+b.x.toFixed(2), +b.y.toFixed(2)]; }) }; },
+    // 지금 거품을 투명 PNG로: { dark:0|1, bg:밝기, k:해상도 }
+    snap:function(o){
+      snapDark = o.dark; snapBg = o.bg;
+      var ow = canvas.width, oh = canvas.height, k = o.k || 1.25;
+      canvas.width = Math.round(W * k); canvas.height = Math.round(H * k); gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.bindTexture(gl.TEXTURE_2D, inkTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([0,0,0]));
+      gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+      draw();
+      var px = new Uint8Array(canvas.width * canvas.height * 4);
+      gl.readPixels(0, 0, canvas.width, canvas.height, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      var x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
+      for (var y = 0; y < canvas.height; y++) for (var x = 0; x < canvas.width; x++){
+        if (px[(y*canvas.width + x)*4 + 3] > 6){ if (x<x0)x0=x; if (x>x1)x1=x; if (y<y0)y0=y; if (y>y1)y1=y; }
+      }
+      var pad = Math.round(30 * k), cw = x1 - x0 + 1 + pad*2, ch = y1 - y0 + 1 + pad*2;
+      var full = document.createElement('canvas'); full.width = canvas.width; full.height = canvas.height;
+      full.getContext('2d').drawImage(canvas, 0, 0);
+      var out = document.createElement('canvas'); out.width = cw; out.height = ch;
+      out.getContext('2d').drawImage(full, x0 - pad, (canvas.height - 1 - y1) - pad, cw, ch, 0, 0, cw, ch);
+      snapDark = null; snapBg = null;
+      canvas.width = ow; canvas.height = oh; gl.viewport(0, 0, ow, oh); drawType();
+      return out.toDataURL('image/png');
+    },
+    jump:function(sec){ for (var i = 0; i < sec*60; i++){ now += 1/60; step(1/60); } draw(); }
+  };
+})();
+</script>
 </body>
 </html>
