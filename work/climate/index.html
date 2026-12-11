@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기후행동기회소득 리디자인 — Joung Dahyeon</title>
+<meta name="description" content="기후행동기회소득 앱 UX/UI 리디자인 · 정다현 포트폴리오">
+<meta property="og:title" content="기후행동기회소득 리디자인 — Joung Dahyeon">
+<meta property="og:description" content="더 좋은 경험이 더 많은 기후행동으로 이어지도록, 앱 UX/UI 리디자인">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,300;144,400&family=Inter+Tight:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
+<style>
+  /* Solito와 같은 체계: 1920 무대 × --s, 그리드 96 | 528 | 960 | 1392 | 1824, 반반(20px 사이) 둥근 판
+     파랑은 페이지 장식이 아니라 '앱 화면 속 UI'에서만 쓴다 */
+  :root { --s:1; --bg:#fbfbfa; --fg:#121212; --sub:#8c8c8c; --line:#e4e4e1; --card:#f1f0ee;
+          --gro:"Inter Tight", Pretendard, -apple-system, sans-serif;
+          --blue:#015ab5; --sky:#5999ea; --navy:#000791; --pale:#eef3fb; --chip:#e3ecf8; }
+  html, body { margin:0; background:var(--bg); cursor:none; }
+  a, button { cursor:none !important; }
+  body { overflow-x:hidden; font-family:Pretendard, -apple-system, sans-serif; color:var(--fg); -webkit-font-smoothing:antialiased; }
+  img { display:block; }
+  .wrap { padding:0 calc(var(--s) * 96px); }
+  .lab { font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 16px); line-height:1.15; color:var(--fg); }
+  .lab.sub, .sub { color:var(--sub); }
+
+  /* ---------- 메뉴 (메인과 똑같이) ---------- */
+  #bar { position:fixed; left:0; right:0; top:0; height:calc(var(--s) * 120px); z-index:44; pointer-events:none; background:var(--bg); }
+  #nav { position:fixed; left:0; top:0; width:1920px; height:120px; transform-origin:0 0; z-index:45; pointer-events:none; mix-blend-mode:difference; }
+  #ui { position:absolute; inset:0; pointer-events:none; color:#fff; font-family:var(--gro);
+        font-size:16px; line-height:1.15; letter-spacing:0; text-transform:uppercase; -webkit-font-smoothing:antialiased; }
+  #ui .c { position:absolute; }
+  #ui a { color:inherit; text-decoration:none; pointer-events:auto; }
+  #ui a:hover, #ui a.hot { text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+  #dot { position:fixed; left:0; top:0; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%; background:#fff; mix-blend-mode:difference;
+         pointer-events:none; opacity:0; z-index:60; transition:opacity .25s, width .35s cubic-bezier(.2,.7,.2,1), height .35s cubic-bezier(.2,.7,.2,1), margin .35s cubic-bezier(.2,.7,.2,1); }
+  #dot.big { width:44px; height:44px; margin:-22px 0 0 -22px; }
+  #dot.drag { width:64px; height:64px; margin:-32px 0 0 -32px; }
+
+  .rise { opacity:0; transform:translateY(calc(var(--s) * 24px)) scale(1.015); filter:blur(10px);
+          transition:opacity 1.2s cubic-bezier(.2,.7,.2,1), transform 1.3s cubic-bezier(.2,.7,.2,1), filter 1.3s cubic-bezier(.2,.7,.2,1); }
+  .rise.in { opacity:1; transform:none; filter:blur(0); }
+
+  /* ---------- 머리 (Solito와 같은 짜임) ---------- */
+  #top { padding-top:calc(var(--s) * 220px); }
+  #top .back { display:inline-block; color:var(--sub); text-decoration:none; } #top .back:hover { color:var(--fg); }
+  #top .hd { display:grid; grid-template-columns:calc(var(--s) * 864px) calc(var(--s) * 432px) 1fr; align-items:end; margin-top:calc(var(--s) * 120px);
+             padding-bottom:calc(var(--s) * 40px); }
+  #top h1 { margin:0; font-weight:600; font-size:calc(var(--s) * 120px); line-height:1.1; letter-spacing:-0.05em; white-space:nowrap; }
+  #top h1 i { display:inline-block; font-style:normal; opacity:0; transform:translateY(.3em); filter:blur(12px);
+              transition:opacity 1s cubic-bezier(.2,.7,.2,1), transform 1.2s cubic-bezier(.2,.7,.2,1), filter 1.2s cubic-bezier(.2,.7,.2,1); }
+  #top h1.in i { opacity:1; transform:none; filter:blur(0); }
+  #top h1 i.sub { color:inherit; }
+  #top .d { margin:0; font-size:calc(var(--s) * 20px); line-height:1.55; letter-spacing:-0.01em; }
+  #top .meta { display:grid; grid-template-columns:auto auto; justify-content:end; column-gap:calc(var(--s) * 48px); row-gap:calc(var(--s) * 6px); text-align:right; }
+
+  /* ---------- 판 (모두 같은 둥근 모서리, 96~1824 안에서 반반) ---------- */
+  .stack { display:grid; gap:calc(var(--s) * 20px); }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:calc(var(--s) * 20px); }
+  .m { position:relative; overflow:hidden; border-radius:calc(var(--s) * 12px); background:var(--card); margin:0;
+       clip-path:inset(4% 4% 4% 4% round calc(var(--s) * 24px)); transition:clip-path 1.5s cubic-bezier(.2,.7,.2,1); }
+  .m.in { clip-path:inset(0 0 0 0 round calc(var(--s) * 12px)); }
+  .m > img { width:100%; height:100%; object-fit:cover; transform:translateY(var(--py, 0px)) scale(var(--sc, 1.12)); will-change:transform; }
+  .m.in > img { --sc:1.04; transition:transform 1.8s cubic-bezier(.2,.7,.2,1); }
+  .m.in.settled > img { transition:none; }
+  .ai { position:absolute; right:calc(var(--s) * 20px); bottom:calc(var(--s) * 18px); z-index:3; font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 13px);
+        color:#fff; padding:calc(var(--s) * 6px) calc(var(--s) * 11px); border-radius:99px; background:rgba(0,0,0,.3); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+
+  .sh { display:grid; grid-template-columns:calc(var(--s) * 432px) 1fr; padding:calc(var(--s) * 200px) 0 calc(var(--s) * 48px); }
+
+
+  /* ---------- 목소리: 반반 판 위의 인용 (사용자 인터뷰) ---------- */
+  .voice { position:relative; border-radius:calc(var(--s) * 12px); aspect-ratio:831 / 721; display:flex; align-items:flex-end; padding:calc(var(--s) * 56px); box-sizing:border-box; overflow:hidden; }
+  .voice.blue { background:#2b6fe2; color:#fff; }
+  .voice.pale { background:#e5eefb; color:#2b6fe2; }
+  .voice .lab { position:absolute; left:calc(var(--s) * 56px); top:calc(var(--s) * 48px); color:inherit; opacity:.7; }
+  .voice q { display:block; quotes:none; font-size:calc(var(--s) * 34px); line-height:1.45; letter-spacing:-0.03em; font-weight:400; word-break:keep-all; }
+  .voice q b { font-weight:700; }
+  .voice q span { display:inline-block; opacity:0; transform:translateY(.5em); filter:blur(6px);
+                  transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1), filter 1s cubic-bezier(.2,.7,.2,1); }
+  .voice.in q span { opacity:1; transform:none; filter:blur(0); }
+
+  /* ---------- 폰 · 비교 (반반) ---------- */
+  .stage { position:relative; border-radius:calc(var(--s) * 12px); background:#eef3fb; aspect-ratio:854 / 980; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+  .stage .tag { position:absolute; left:calc(var(--s) * 28px); bottom:calc(var(--s) * 24px); }
+  /* 커버: 검은 왼쪽에 한 줄 */
+  .cover .say { position:absolute; left:calc(var(--s) * 80px); top:50%; transform:translateY(-50%); z-index:2; margin:0; color:#fff;
+                font-size:calc(var(--s) * 76px); font-weight:600; line-height:1.2; letter-spacing:-0.04em; }
+  .cover .say span { display:block; overflow:hidden; padding-bottom:.06em; }
+  .cover .say i { display:block; font-style:normal; transform:translateY(110%); transition:transform 1.3s cubic-bezier(.2,.8,.2,1) .5s; }
+  .cover .say span + span i { transition-delay:.64s; color:rgba(255,255,255,.55); }
+  .cover.in .say i { transform:none; }
+  .cover .say small { display:block; margin-bottom:calc(var(--s) * 28px); font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 16px); letter-spacing:0; color:rgba(255,255,255,.6);
+                      opacity:0; transition:opacity 1s .4s; }
+  .cover.in .say small { opacity:1; }
+  .cmp .vw { position:relative; width:calc(var(--s) * 360px); aspect-ratio:665 / 1440; border-radius:calc(var(--s) * 40px); overflow:hidden; background:#fff;
+             box-shadow:0 calc(var(--s) * 40px) calc(var(--s) * 80px) rgba(1,90,181,.16); touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+  .cmp .vw img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+  .cmp .vw .af { clip-path:inset(0 0 0 var(--x, 50%)); }
+  .cmp .hl { position:absolute; top:0; bottom:0; left:var(--x, 50%); width:2px; margin-left:-1px; background:#fff; box-shadow:0 0 12px rgba(0,0,0,.15); }
+  .cmp .hl i { position:absolute; left:50%; top:50%; width:calc(var(--s) * 48px); height:calc(var(--s) * 48px); margin:calc(var(--s) * -24px) 0 0 calc(var(--s) * -24px);
+               border-radius:50%; background:#fff; box-shadow:0 4px 18px rgba(0,0,0,.18); display:flex; align-items:center; justify-content:center;
+               font-style:normal; font-size:calc(var(--s) * 16px); color:var(--blue); }
+  .cmp .bf, .cmp .at { position:absolute; top:calc(var(--s) * 24px); }
+  .cmp .bf { left:calc(var(--s) * 28px); } .cmp .at { right:calc(var(--s) * 28px); color:var(--blue); }
+
+  /* ---------- 앱 흐름: 멈춘 폰 안에서 화면이 앱처럼 밀려 들어온다 (Solito와 같은 짜임) ---------- */
+  #flow { position:relative; height:640vh; }
+  #flow .pin { position:sticky; top:0; height:100vh; display:grid; grid-template-columns:calc(var(--s) * 412px) 1fr calc(var(--s) * 412px);
+               align-items:center; padding:0 calc(var(--s) * 96px); box-sizing:border-box; }
+  #flow ol { list-style:none; margin:0; padding:0; }
+  #flow li { display:grid; grid-template-columns:calc(var(--s) * 56px) 1fr; padding:calc(var(--s) * 14px) 0; border-top:1px solid var(--line); color:var(--sub); transition:color .4s; }
+  #flow li:last-child { border-bottom:1px solid var(--line); }
+  #flow li b { font-family:var(--gro); font-weight:400; text-transform:uppercase; font-size:calc(var(--s) * 16px); }
+  #flow li span { font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 16px); }
+  #flow li em { grid-column:2; font-style:normal; font-size:calc(var(--s) * 15px); max-height:0; overflow:hidden; opacity:0;
+                transition:max-height .6s cubic-bezier(.2,.7,.2,1), opacity .5s; }
+  #flow li.on { color:var(--fg); } #flow li.on em { max-height:3em; opacity:1; padding-top:calc(var(--s) * 6px); }
+  #flow .bar { margin-top:calc(var(--s) * 28px); height:1px; background:var(--line); position:relative; }
+  #flow .bar i { position:absolute; left:0; top:0; bottom:0; width:0; background:var(--fg); }
+  #flow .note { justify-self:end; text-align:right; }
+  .dev { position:relative; justify-self:center; height:min(calc(100vh - var(--s) * 220px), calc(var(--s) * 860px)); aspect-ratio:624 / 1324; margin-top:calc(var(--s) * 60px);
+         box-sizing:border-box; padding:1.9%; border-radius:13% / 6.2%; background:#16181c; box-shadow:0 calc(var(--s) * 40px) calc(var(--s) * 90px) rgba(1,40,90,.18); }
+  .dev .scr { position:relative; width:100%; height:100%; border-radius:11.5% / 5.4%; overflow:hidden; background:#eaf1fb; }
+  .dev .sc { position:absolute; inset:0; transform:translateX(100%); transition:transform .85s cubic-bezier(.65,0,.2,1), filter .85s, opacity .5s; }
+  .dev .sc img { width:100%; height:100%; object-fit:cover; display:block; }
+  .dev .sc.on { transform:none; }
+  .dev .sc.past { transform:translateX(-28%); filter:brightness(.82); }
+  .dev .sc.fade:not(.on):not(.past) { transform:none; opacity:0; }
+  .dev .isl { position:absolute; left:50%; top:3.4%; width:27%; height:3.4%; transform:translateX(-50%); border-radius:99px; background:#000; z-index:9; }
+
+  /* ---------- 서체: 왼쪽 목록, 오른쪽 큰 가가 ---------- */
+  .font { display:grid; grid-template-columns:1fr 1fr; align-items:center; }
+  .font ul { list-style:none; margin:0; padding:0 0 0 calc(var(--s) * 192px); }
+  .font li { font-size:calc(var(--s) * 52px); line-height:1.55; letter-spacing:-0.03em; color:#c9ccd2; transition:color .4s; }
+  .font li.on { color:var(--fg); }
+  .font .g { text-align:center; font-size:calc(var(--s) * 400px); line-height:1; letter-spacing:-0.04em; font-weight:700; transition:font-weight .6s; }
+  .font .g small { font-size:.36em; letter-spacing:0; }
+
+  /* ---------- 색: 네 칸이 엇갈려 선다 ---------- */
+  .sw { display:grid; grid-template-columns:repeat(4, 1fr); gap:calc(var(--s) * 20px); padding-bottom:calc(var(--s) * 160px); }
+  .sw button { all:unset; position:relative; aspect-ratio:1; border-radius:calc(var(--s) * 12px); background:var(--c); opacity:0; transform:translateY(calc(var(--s) * 60px));
+               transition:transform 1.2s cubic-bezier(.2,.8,.2,1), opacity .8s, filter .3s; }
+  .sw button:nth-child(even) { --dy:calc(var(--s) * 160px); }
+  .sw.in button { opacity:1; transform:translateY(var(--dy, 0px)); }
+  .sw button:hover { filter:brightness(1.12); }
+  .sw button span { position:absolute; left:calc(var(--s) * 24px); bottom:calc(var(--s) * 22px); font-family:var(--gro); font-size:calc(var(--s) * 16px); color:#fff; }
+
+  /* ---------- UI 키트: 시안의 부품을 실제로 움직이게 ---------- */
+  .kit { border-radius:calc(var(--s) * 12px); background:#eef3fb; padding:calc(var(--s) * 96px); display:grid; grid-template-columns:1fr 1fr; gap:calc(var(--s) * 64px); font-family:Pretendard, sans-serif; color:#111; }
+  .kit .col { display:grid; gap:calc(var(--s) * 20px); align-content:start; }
+  .kit .card { background:#fff; border-radius:calc(var(--s) * 16px); box-shadow:0 calc(var(--s) * 12px) calc(var(--s) * 32px) rgba(1,90,181,.08); }
+  .tb { display:grid; grid-template-columns:repeat(4, 1fr); padding:calc(var(--s) * 18px) 0 calc(var(--s) * 14px); }
+  .tb div { display:flex; flex-direction:column; align-items:center; gap:calc(var(--s) * 6px); font-size:calc(var(--s) * 14px); color:#a4acb9; transition:color .3s; }
+  .tb svg { width:calc(var(--s) * 30px); height:calc(var(--s) * 30px); fill:#c9cfd8; transition:fill .3s; transform-origin:50% 100%; }
+  .tb div.on { color:var(--sky); font-weight:600; } .tb div.on svg { fill:var(--sky); animation:hop .6s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes hop { 0% { transform:scale(.8,1.1) translateY(4px); } 50% { transform:scale(1.1,.92) translateY(-6px); } 100% { transform:none; } }
+  .tabs { position:relative; display:grid; grid-template-columns:repeat(6, 1fr); border-bottom:2px solid #dde6f3; padding:0 calc(var(--s) * 8px); }
+  .tabs span { text-align:center; font-size:calc(var(--s) * 15px); color:#9aa6b8; padding:calc(var(--s) * 18px) 0 calc(var(--s) * 12px); transition:color .3s; }
+  .tabs span.on { color:var(--blue); font-weight:600; }
+  .tabs i { position:absolute; left:calc(var(--s) * 8px); bottom:-2px; height:2px; width:calc((100% - var(--s) * 16px) / 6); background:var(--blue); transition:transform .55s cubic-bezier(.6,0,.2,1); }
+  .row { display:flex; align-items:center; gap:calc(var(--s) * 14px); }
+  .bd { font-size:calc(var(--s) * 18px); font-weight:600; padding:calc(var(--s) * 7px) calc(var(--s) * 14px); border-radius:calc(var(--s) * 8px); background:#a7b6cf; color:#fff; transition:background .35s; }
+  .bd.on { background:var(--blue); }
+  .more { font-size:calc(var(--s) * 22px); color:#8d97a6; transition:color .35s; } .more.on { color:var(--blue); }
+  .bm { width:calc(var(--s) * 30px); height:calc(var(--s) * 40px); margin-left:auto; }
+  .bm path { fill:none; stroke:var(--navy); stroke-width:2; transition:fill .35s; } .bm.on path { fill:var(--navy); }
+  .bars { padding:calc(var(--s) * 22px) calc(var(--s) * 26px); display:grid; gap:calc(var(--s) * 16px); }
+  .bars p { margin:0; display:grid; grid-template-columns:calc(var(--s) * 64px) 1fr auto; align-items:center; gap:calc(var(--s) * 14px); font-size:calc(var(--s) * 16px); }
+  .bars p b { font-variant-numeric:tabular-nums; font-size:calc(var(--s) * 18px); }
+  .bars u { display:block; height:calc(var(--s) * 6px); border-radius:9px; background:#e3ecf8; overflow:hidden; text-decoration:none; }
+  .bars u i { display:block; height:100%; width:0; border-radius:9px; background:linear-gradient(90deg, var(--sky), var(--blue)); }
+  .pill { flex:1; text-align:center; font-size:calc(var(--s) * 17px); font-weight:600; padding:calc(var(--s) * 14px) 0; border-radius:calc(var(--s) * 12px); background:#dde8f7; color:#111;
+          transition:background .35s, color .35s, transform .35s cubic-bezier(.3,1.6,.5,1); }
+  .pill.on { background:var(--blue); color:#fff; transform:scale(.96); }
+  .op { display:flex; align-items:center; gap:calc(var(--s) * 14px); font-size:calc(var(--s) * 20px); padding:calc(var(--s) * 20px) calc(var(--s) * 24px); background:#fff;
+        border:1.5px solid #c9d6ea; border-radius:calc(var(--s) * 14px); color:#333; transition:background .3s, border-color .3s, color .3s, transform .45s cubic-bezier(.3,1.6,.5,1); }
+  .op.on { background:#e5efff; border-color:var(--blue); color:var(--blue); font-weight:600; transform:scale(1.02); }
+  .re { text-align:center; font-size:calc(var(--s) * 19px); font-weight:600; padding:calc(var(--s) * 10px) 0; }
+  .go { text-align:center; font-size:calc(var(--s) * 20px); font-weight:600; padding:calc(var(--s) * 20px) 0; border-radius:calc(var(--s) * 14px); background:#2b6fe2; color:#fff;
+        transition:transform .3s cubic-bezier(.3,1.6,.5,1), filter .3s; }
+  .go.press { transform:scale(.96); filter:brightness(.9); }
+
+  /* ---------- 소개 · 크레딧 (Solito와 같은 짜임) ---------- */
+  .ov { display:grid; grid-template-columns:calc(var(--s) * 864px) 1fr; }
+  .ov .tx .lead { margin:0 0 calc(var(--s) * 48px); font-size:calc(var(--s) * 40px); font-weight:500; line-height:1.38; letter-spacing:-0.03em; word-break:keep-all; color:var(--fg); max-width:none; }
+  .ov .tx p { margin:0 0 calc(var(--s) * 22px); font-size:calc(var(--s) * 19px); line-height:1.8; color:#444; max-width:calc(var(--s) * 680px); word-break:keep-all; }
+  .ov dl { margin:0; display:grid; grid-template-columns:calc(var(--s) * 432px) 1fr; border-top:1px solid var(--line); }
+  .ov dt, .ov dd { margin:0; padding:calc(var(--s) * 18px) 0; border-bottom:1px solid var(--line); font-size:calc(var(--s) * 19px); line-height:1.55; }
+  .ov dt { font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 16px); color:var(--sub); }
+  .ov dd small { display:block; color:var(--sub); font-size:calc(var(--s) * 16px); }
+  .ov .tl { display:inline-flex; align-items:center; gap:calc(var(--s) * 8px); }
+  .ov .tl svg { width:calc(var(--s) * 17px); height:calc(var(--s) * 17px); fill:currentColor; }
+
+  /* ---------- 아래: 메인과 같은 푸터 ---------- */
+  #contact { margin-top:calc(var(--s) * 320px); padding:0 calc(var(--s) * 96px) calc(var(--s) * 44px); font-size:calc(var(--s) * 16px); line-height:1.6; }
+  #contact .nx { display:flex; justify-content:space-between; align-items:baseline; padding-bottom:calc(var(--s) * 160px); }
+  #contact .nx a { color:var(--fg); text-decoration:none; font-family:"Fraunces", serif; font-size:calc(var(--s) * 64px); line-height:1; letter-spacing:-0.01em; }
+  #contact .nx a:hover { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:8px; }
+  #contact .row2 { display:grid; grid-template-columns:calc(var(--s) * 432px) calc(var(--s) * 432px) calc(var(--s) * 432px) 1fr; align-items:start;
+                   border-top:1px solid var(--line); padding-top:calc(var(--s) * 28px); }
+  #contact .k { font-family:var(--gro); text-transform:uppercase; }
+  #contact .gray { color:var(--sub); }
+  #contact a { color:inherit; text-decoration:none; } #contact .row2 a:hover { text-decoration:underline; text-underline-offset:3px; }
+  #contact .r { text-align:right; }
+  #contact .foot { display:grid; grid-template-columns:1fr auto; margin-top:calc(var(--s) * 96px);
+                   font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 13px); color:var(--sub); }
+  #toast { position:fixed; left:50%; bottom:calc(var(--s) * 40px); transform:translate(-50%, 20px); opacity:0; z-index:70; pointer-events:none;
+           font-family:var(--gro); font-size:calc(var(--s) * 14px); background:var(--fg); color:#fff; padding:calc(var(--s) * 10px) calc(var(--s) * 18px); border-radius:99px;
+           transition:opacity .3s, transform .4s cubic-bezier(.2,.8,.2,1); }
+  #toast.on { opacity:1; transform:translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce){ .rise, .m, .m > img, #top h1 i, .voice q span, .cover .say i {  transition:none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ic-fg" viewBox="0 0 24 24"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.490-2.014-4.490-4.490S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></symbol></svg>
+
+<header id="top" class="wrap">
+  <a class="back lab rise" href="../../index.html#work">← Back to Work</a>
+  <div class="hd">
+    <h1 aria-label="기후행동기회소득 리디자인">기후행동기회소득|리디자인</h1>
+    <p class="d rise">더 좋은 경험이<br>더 많은 기후행동으로.</p>
+    <div class="meta lab rise"><span class="sub">Category</span><span>UX/UI Redesign</span><span class="sub">Team</span><span>개인 작업</span><span class="sub">Year</span><span>2025</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stack">
+    <figure class="m cover" style="aspect-ratio:1730 / 973"><img src="img/cover.jpg" alt="두 손에 담긴 초록 지구">
+      <p class="say"><small>Redesign Goal</small><span><i>명확한 정보,</i></span><span><i>매력적인 디자인.</i></span></p><span class="ai">AI 활용</span></figure>
+    <div class="two">
+      <figure class="m" style="aspect-ratio:831 / 721"><img src="img/hand.jpg" alt="리디자인한 홈 화면을 보는 손"><span class="ai">AI 활용</span></figure>
+      <div class="voice blue"><span class="lab">User Voice</span><q data-q>“ 기후행동 기회소득 좋지! 그런데,<br><b>내가 한 활동이 잘 보이지 않아 ㅜㅜ ”</b></q></div>
+    </div>
+    <div class="two">
+      <div class="voice pale"><span class="lab">User Voice</span><q data-q>“ 아이들과 함께 ‘기후행동 기회소득’ 실천하고 싶은데,<br><b>처음부터 뭘 하면 좋을지 모르겠어요 ”</b></q></div>
+      <div></div>
+    </div>
+  </div>
+
+  <div class="stack" style="margin-top:calc(var(--s) * 200px)">
+    <figure class="m" style="aspect-ratio:1672 / 941"><img src="img/tote.jpg" alt="에코백과 텀블러 위의 리디자인 앱"><span class="ai">AI 활용</span></figure>
+  </div>
+
+  <div class="sh"><span class="lab sub rise">(01)</span><span class="lab rise">Redesign</span></div>
+  <div class="stack">
+    <div class="two">
+      <div class="stage cmp rise"><span class="lab sub bf">Before</span><span class="lab at">After</span>
+        <div class="vw" data-cmp><img src="img/before-home.jpg" alt="리디자인 전 홈"><img class="af" src="img/after-home.png" alt="리디자인 후 홈"><span class="hl"><i>⟷</i></span></div>
+        <span class="lab tag">Home</span></div>
+      <div class="stage cmp rise"><span class="lab sub bf">Before</span><span class="lab at">After</span>
+        <div class="vw" data-cmp><img src="img/before-act.jpg" alt="리디자인 전 활동"><img class="af" src="img/after-act.png" alt="리디자인 후 활동"><span class="hl"><i>⟷</i></span></div>
+        <span class="lab tag">Activity</span></div>
+    </div>
+    <figure class="m" style="aspect-ratio:1714 / 965"><img src="img/girl.jpg" alt="자전거 길에서 앱을 보여주는 사람"><span class="ai">AI 활용</span></figure>
+  </div>
+
+</main>
+
+<section id="flow">
+  <div class="pin">
+    <div>
+      <div class="lab sub" style="margin-bottom:calc(var(--s) * 28px)">(02) App Flow</div>
+      <ol id="steps">
+        <li class="on"><b>01</b><span>Home</span><em>리워드와 나의 실천 행동을 첫 화면에</em></li>
+        <li><b>02</b><span>Guide</span><em>어려운 용어는 팝업으로 쉽게</em></li>
+        <li><b>03</b><span>Activity</span><em>분야별로 정리한 기후행동</em></li>
+        <li><b>04</b><span>For You</span><em>나에게 맞는 활동만 모아 보기</em></li>
+        <li><b>05</b><span>Survey</span><em>세 가지 질문으로 맞춤 설정</em></li>
+        <li><b>06</b><span>Done</span><em>맞춤 기후행동 추천 시작</em></li>
+      </ol>
+      <div class="bar"><i id="prog"></i></div>
+    </div>
+    <div class="dev" id="dev"><div class="scr">
+      <div class="sc" data-st="0"><img src="img/home.png" alt="홈"></div>
+      <div class="sc fade" data-st="1"><img src="img/pop.png" alt="CO₂eq 안내 팝업"></div>
+      <div class="sc" data-st="2"><img src="img/act.png" alt="활동"></div>
+      <div class="sc" data-st="3"><img src="img/fit.png" alt="나만의 맞춤 활동"></div>
+      <div class="sc" data-st="4"><img src="img/q1.png" alt="맞춤 설문 1"></div>
+      <div class="sc" data-st="4"><img src="img/q2.png" alt="맞춤 설문 2"></div>
+      <div class="sc" data-st="4"><img src="img/q3.png" alt="맞춤 설문 3"></div>
+      <div class="sc" data-st="5"><img src="img/done.png" alt="맞춤 추천 완료"></div>
+    </div></div>
+    <div class="note lab sub" id="cnt">01 / 08</div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="sh"><span class="lab sub rise">(03)</span><span class="lab rise">Font</span></div>
+  <div class="font rise">
+    <ul id="tyl"><li data-wt="500" style="font-weight:500">프리텐다드 Medium</li><li data-wt="600" style="font-weight:600">프리텐다드 SemiBold</li><li data-wt="700" style="font-weight:700" class="on">프리텐다드 Bold</li></ul>
+    <div class="g" id="tyg">가<small>가</small></div>
+  </div>
+
+  <div class="sh"><span class="lab sub rise">(04)</span><span class="lab rise">Color</span></div>
+  <div class="sw" id="sw">
+    <button style="--c:#5999EA" data-hex="#5999EA"><span>#5999EA</span></button>
+    <button style="--c:#015AB5; transition-delay:.1s" data-hex="#015AB5"><span>#015AB5</span></button>
+    <button style="--c:#000791; transition-delay:.2s" data-hex="#000791"><span>#000791</span></button>
+    <button style="--c:#111111; transition-delay:.3s" data-hex="#000000"><span>#000000</span></button>
+  </div>
+
+  <div class="sh"><span class="lab sub rise">(05)</span><span class="lab rise">UI Kit</span></div>
+  <div class="kit rise" id="kit">
+    <div class="col">
+      <div class="card tb" data-tb>
+        <div class="on"><svg viewBox="0 0 24 24"><path d="M12 3 3 10.2V21h6.5v-6h5v6H21V10.2z"/></svg>홈</div>
+        <div><svg viewBox="0 0 24 24"><path d="M12 21c-.6 0-1-.4-1-1v-5.2C7.6 14.4 5 12 5 9c2.9 0 5.4 1.7 6.6 4.1C12.3 9.4 14.9 6.6 19 6c0 4.4-2.8 8-6 8.8V20c0 .6-.4 1-1 1z"/></svg>활동</div>
+        <div><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 0 1-.6-10A6 6 0 0 1 18 8.5 4.8 4.8 0 0 1 17.5 18H13v3h-2v-3z"/></svg>지금 우리는</div>
+        <div><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 21c.6-4.6 4.2-7.5 8.5-7.5s7.9 2.9 8.5 7.5z"/></svg>마이페이지</div>
+      </div>
+      <div class="card tabs" id="tabs"><span class="on">전체</span><span>인식제고</span><span>에너지</span><span>자원순환</span><span>교통</span><span>맞춤</span><i></i></div>
+      <div class="row" style="margin-top:calc(var(--s) * 12px)">
+        <span class="bd on" data-bd>리워드</span><span class="bd" data-bd>저감내역</span>
+        <span class="more" data-more style="margin-left:calc(var(--s) * 24px)">더보기 ›</span><span class="more on" data-more>더보기 ›</span>
+        <svg class="bm on" id="bm" viewBox="0 0 14 18"><path d="M1 1h12v16l-6-4.5L1 17z"/></svg>
+      </div>
+      <div class="card bars" id="bars">
+        <p><span>걷기</span><u><i data-w="80"></i></u><b data-to="6420">0</b></p>
+        <p><span>자전거</span><u><i data-w="62"></i></u><b data-to="6.2" data-dec="1">0</b></p>
+        <p><span>대중교통</span><u><i data-w="45"></i></u><b data-to="9">0</b></p>
+      </div>
+      <div class="row" id="pills"><span class="pill on">이용내역</span><span class="pill">적립</span><span class="pill">지급</span></div>
+    </div>
+    <div class="col" id="ops">
+      <div class="op on">🚇 지하철이나 버스 등 대중교통</div>
+      <div class="op">🚶 도보 또는 자전거</div>
+      <div class="op">🚗 자가용</div>
+      <div class="op">🏠 재택근무/이동이 거의 없음</div>
+      <div class="re">다시 시작하기</div>
+      <div class="go" id="go">다시 시작하기</div>
+    </div>
+  </div>
+
+  <div class="stack" style="margin-top:calc(var(--s) * 200px)">
+    <figure class="m" style="aspect-ratio:1672 / 941"><img src="img/last.jpg" alt="텀블러 옆 거치대 위의 리디자인 앱"><span class="ai">AI 활용</span></figure>
+  </div>
+
+  <div class="sh"><span class="lab sub rise">(06)</span><span class="lab rise">Overview</span></div>
+  <div class="ov">
+    <div class="tx rise">
+      <p class="lead">기후행동을 하고 싶어지는 앱으로,<br>다시 설계했습니다.</p>
+      <p>기존 앱이 좋은 취지에 비해 매력적인 경험과 사용성을 주지 못한다고 판단해, 더 좋은 경험으로 더 많은 기후행동을 이끌자는 생각에서 시작했습니다.</p>
+      <p>서비스 분석부터 페르소나, IA, 와이어프레임까지 거쳐 핵심 정보는 또렷하게, 화면은 따뜻하고 친근하게 다시 구성했습니다.</p>
+    </div>
+    <div class="rise">
+      <dl>
+        <dt>Project</dt><dd>개인 프로젝트<small>앱 UX/UI 리디자인</small></dd>
+        <dt>Direction</dt><dd>메뉴의 우선순위 · 직관적인 연결<br>매력적인 디자인 · 구체적인 설명</dd>
+        <dt>Tools</dt><dd><span class="tl"><svg aria-hidden="true"><use href="#ic-fg"/></svg>Figma</span><small>이미지 일부 AI 활용</small></dd>
+        <dt>Year</dt><dd>2025</dd>
+      </dl>
+    </div>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="nx"><span class="lab sub">Next</span><a href="../../index.html#work">All Work ↗</a></div>
+  <div class="row2">
+    <div class="k">Joung Dahyeon<br><span class="gray">Visual Designer</span></div>
+    <div><a href="mailto:junglookke@gmail.com?subject=%5B%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%5D%20%EB%AC%B8%EC%9D%98" class="mail">junglookke@gmail.com</a></div>
+    <div><a href="#">Instagram</a><br><a href="#">Behance</a></div>
+    <div class="r k"><a href="#top">Back to top ↑</a></div>
+  </div>
+  <div class="foot"><div>©2026 Joung Dahyeon</div><div>Portfolio</div></div>
+</footer>
+
+<div id="bar"></div>
+<div id="nav"><div id="ui">
+  <div class="c" style="left:96px; top:44px"><a href="../../index.html">Joung<br>Dahyeon</a></div>
+  <div class="c" style="left:528px; top:44px"><a href="../../index.html#about">[ About</a></div>
+  <div class="c" style="left:744px; top:44px"><a href="../../index.html#work" class="hot">[ Work</a></div>
+  <div class="c" style="left:1392px; top:44px">Visual<br>Designer ]</div>
+  <div class="c" style="left:1608px; top:44px"><a id="snd" role="button" tabindex="0" aria-pressed="false">Sound<br><span>Off</span></a></div>
+  <div class="c" style="right:96px; top:44px; text-align:right">Portfolio<br>©2026</div>
+</div></div>
+<div id="dot"></div>
+<div id="toast"></div>
+
+<script>
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.scrollTo(0, 0);
+(function(){
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fit(){ var s = document.documentElement.clientWidth / 1920; document.documentElement.style.setProperty('--s', s);
+    document.getElementById('nav').style.transform = 'scale(' + s + ')'; }
+  fit(); addEventListener('resize', fit);
+
+  // ---------- 커서 ----------
+  var dot = document.getElementById('dot');
+  addEventListener('pointermove', function(e){
+    dot.style.opacity = 1; dot.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
+    var t = e.target.closest ? e.target : document.body, cmp = !!t.closest('[data-cmp]');
+    dot.classList.toggle('drag', cmp);
+    dot.classList.toggle('big', !cmp && !!t.closest('a, button, #tyl li, .tb div, .tabs span, .bd, .bm, .pill, .op, .go'));
+  });
+  addEventListener('pointerleave', function(){ dot.style.opacity = 0; });
+
+  // ---------- 소리 (메인과 같은 상태 공유) ----------
+  var sfx = { on:false, ctx:null, last:-1 };
+  function sfxInit(){ if (sfx.ctx) return; var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    sfx.ctx = new AC(); var lp = sfx.ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3800;
+    sfx.out = sfx.ctx.createGain(); sfx.out.gain.value = 0.55; lp.connect(sfx.out); sfx.out.connect(sfx.ctx.destination); sfx.lp = lp; }
+  function blip(kind){
+    if (!sfx.on || !sfx.ctx) return;
+    var c = sfx.ctx, t = c.currentTime; if (t - sfx.last < 0.085) return; sfx.last = t;
+    var base = kind === 'merge' ? 480 : 820, f0 = base * (0.85 + Math.random() * 0.3), f1 = f0 * (kind === 'merge' ? 1.9 : 2.4);
+    var dur = kind === 'merge' ? 0.12 : kind === 'click' ? 0.05 : 0.085, o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.7);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(sfx.lp); o.start(t); o.stop(t + dur + 0.02);
+  }
+  var snd = document.getElementById('snd');
+  function sndSet(v){ sfx.on = v; snd.querySelector('span').textContent = v ? 'On' : 'Off'; snd.setAttribute('aria-pressed', v);
+    try { localStorage.setItem('flex-sound', v ? '1' : '0'); } catch(e){}
+    if (v){ sfxInit(); sfx.ctx && sfx.ctx.resume(); sfx.last = -1; blip('click'); } }
+  snd.addEventListener('click', function(e){ e.preventDefault(); sndSet(!sfx.on); });
+  try { if (localStorage.getItem('flex-sound') === '1'){ snd.querySelector('span').textContent = 'On';
+    addEventListener('pointerdown', function f(){ removeEventListener('pointerdown', f); if (!sfx.on){ sfx.on = true; sfxInit(); sfx.ctx && sfx.ctx.resume(); } }); } } catch(e){}
+  addEventListener('click', function(e){ if (e.target.closest('a') && !e.target.closest('#snd')) blip('click'); }, true);
+
+  // ---------- 부드러운 스크롤 ----------
+  var sc = { y:scrollY, t:scrollY, on:false, lt:0 };
+  function maxY(){ return document.documentElement.scrollHeight - innerHeight; }
+  function glide(to){ sc.t = Math.max(0, Math.min(maxY(), to)); if (!sc.on){ sc.on = true; sc.y = scrollY; sc.lt = performance.now(); requestAnimationFrame(tick); } }
+  function tick(t){ var dt = Math.min(0.05, (t - sc.lt) / 1000); sc.lt = t; sc.y += (sc.t - sc.y) * (1 - Math.exp(-dt * 4.5));
+    if (Math.abs(sc.t - sc.y) < 0.4){ sc.y = sc.t; sc.on = false; } window.scrollTo(0, sc.y); if (sc.on) requestAnimationFrame(tick); }
+  if (!calm){
+    addEventListener('wheel', function(e){ if (e.ctrlKey) return; e.preventDefault();
+      var d = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1); glide((sc.on ? sc.t : scrollY) + d * 0.8); }, { passive:false });
+    addEventListener('scroll', function(){ if (!sc.on){ sc.y = sc.t = scrollY; } });
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){ a.addEventListener('click', function(e){
+    var h = a.getAttribute('href'); if (h === '#'){ e.preventDefault(); return; }
+    var el = document.querySelector(h); if (!el) return; e.preventDefault(); glide(el.getBoundingClientRect().top + scrollY); }); });
+
+  var toast = document.getElementById('toast');
+  function say(msg){ toast.textContent = msg; toast.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(function(){ toast.classList.remove('on'); }, 1600); }
+  document.querySelectorAll('a.mail').forEach(function(a){ a.addEventListener('click', function(){
+    var addr = a.textContent.trim(); if (a.dataset.busy) return;
+    try { navigator.clipboard && navigator.clipboard.writeText(addr).catch(function(){}); } catch(e){}
+    a.dataset.busy = '1'; a.textContent = '주소 복사됨 ✓'; setTimeout(function(){ a.textContent = addr; delete a.dataset.busy; }, 1800); }); });
+
+  // ---------- 제목: 글자가 하나씩 맺힌다 (Solito와 같은 등장) ----------
+  var h1 = document.querySelector('#top h1');
+  // 둘째 줄 '리디자인'은 회색으로
+  var hl = h1.textContent.split('|'), hn = 0;
+  h1.innerHTML = hl.map(function(line, k){ return line.split('').map(function(c){ return '<i' + (k ? ' class="sub"' : '') + ' style="transition-delay:' + (0.06 * hn++ + 0.15) + 's">' + c + '</i>'; }).join(''); }).join('<br>');
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ h1.classList.add('in'); }); });
+
+  // ---------- 화면에 보일 때만 움직이는 UI ----------
+  var live = new Map(), starts = {};
+  function isLive(el){ return live.get(el) === true; }
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ var el = e.target;
+    if (e.isIntersecting && !el.classList.contains('in')){ el.classList.add('in');
+      if (el.classList.contains('m')) setTimeout(function(){ el.classList.add('settled'); }, 1900);
+      var c = el.querySelector('[data-cmp]'); if (c) sweep(c);
+      if (el.id && starts[el.id]) starts[el.id](el); }
+    live.set(el, e.isIntersecting); }); }, { rootMargin:'0px 0px -12% 0px' });
+  function loop(el, fn, ms){ (function go(){ if (isLive(el) && !calm && !document.hidden) fn(); setTimeout(go, ms); })(); }
+  function countTo(node, to, dur, dec){ var t0 = performance.now();
+    (function step(t){ var k = Math.min(1, (t - t0) / dur); k = 1 - Math.pow(1 - k, 3); var v = to * k;
+      node.textContent = dec ? v.toFixed(dec) : Math.round(v).toLocaleString('ko-KR'); if (k < 1) requestAnimationFrame(step); })(t0); }
+
+  // 인용: 어절이 하나씩 맺힌다
+  document.querySelectorAll('[data-q]').forEach(function(q){ var n = 0;
+    (function wrap(el){ [].slice.call(el.childNodes).forEach(function(c){
+      if (c.nodeType === 3){ var f = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(function(w){ if (!w) return; if (/^\s+$/.test(w)){ f.appendChild(document.createTextNode(w)); return; }
+          var sp = document.createElement('span'); sp.textContent = w; sp.style.transitionDelay = (0.25 + n++ * 0.06) + 's'; f.appendChild(sp); });
+        el.replaceChild(f, c); }
+      else if (c.nodeType === 1 && c.tagName !== 'BR') wrap(c); }); })(q); });
+
+  // UI 키트: 보일 때만 돈다
+  starts['kit'] = function(el){
+    // 탭 바
+    var ds = el.querySelectorAll('[data-tb] > div'), tk = 0;
+    function tset(i){ tk = i; ds.forEach(function(d, j){ d.classList.toggle('on', j === i); }); }
+    ds.forEach(function(d, j){ d.addEventListener('click', function(){ tset(j); blip('click'); }); });
+    loop(el, function(){ tset((tk + 1) % ds.length); }, 1500);
+    // 카테고리 밑줄
+    var tabs = el.querySelectorAll('#tabs span'), bar = el.querySelector('#tabs i'), ck = 0;
+    function cset(i){ ck = i; tabs.forEach(function(s, j){ s.classList.toggle('on', j === i); }); bar.style.transform = 'translateX(' + (i * 100) + '%)'; }
+    tabs.forEach(function(s, j){ s.addEventListener('click', function(){ cset(j); blip('split'); }); });
+    loop(el, function(){ cset((ck + 1) % tabs.length); }, 1100);
+    // 배지 · 더보기 · 북마크
+    var bds = el.querySelectorAll('[data-bd]'), mrs = el.querySelectorAll('[data-more]'), bm = el.querySelector('#bm'), bk = 0;
+    function bset(i){ bk = i; bds.forEach(function(b, j){ b.classList.toggle('on', j === i); }); mrs.forEach(function(b, j){ b.classList.toggle('on', j === i); }); }
+    bds.forEach(function(b, j){ b.addEventListener('click', function(){ bset(j); blip('click'); }); });
+    bm.addEventListener('click', function(){ bm.classList.toggle('on'); blip('click'); });
+    loop(el, function(){ bset(1 - bk); bm.classList.toggle('on'); }, 1800);
+    // 진행 막대
+    function fill(){ el.querySelectorAll('#bars [data-to]').forEach(function(b){ countTo(b, +b.dataset.to, 1800, +b.dataset.dec || 0); });
+      el.querySelectorAll('#bars i').forEach(function(p, k){ p.style.transition = 'none'; p.style.width = '0'; void p.offsetWidth;
+        p.style.transition = 'width 1.8s cubic-bezier(.2,.8,.2,1) ' + (k * 0.15) + 's'; p.style.width = p.dataset.w + '%'; }); }
+    fill(); loop(el, fill, 5000);
+    // 이용내역 · 적립 · 지급
+    var ps = el.querySelectorAll('.pill'), pk = 0;
+    function pset(i){ pk = i; ps.forEach(function(p, j){ p.classList.toggle('on', j === i); }); }
+    ps.forEach(function(p, j){ p.addEventListener('click', function(){ pset(j); blip('click'); }); });
+    loop(el, function(){ pset((pk + 1) % ps.length); }, 1300);
+    // 설문 선택지 → 버튼 눌림
+    var os = el.querySelectorAll('.op'), go = el.querySelector('#go'), ok = 0;
+    function oset(i){ ok = i; os.forEach(function(o, j){ o.classList.toggle('on', j === i); }); }
+    function press(){ go.classList.add('press'); setTimeout(function(){ go.classList.remove('press'); }, 260); }
+    os.forEach(function(o, j){ o.addEventListener('click', function(){ oset(j); blip('click'); }); });
+    go.addEventListener('click', function(){ press(); blip('merge'); });
+    loop(el, function(){ var n = (ok + 1) % os.length; oset(n); if (n === 0) press(); }, 1400);
+  };
+
+  document.querySelectorAll('.rise, .m, .stage, .voice, #sw').forEach(function(el){ io.observe(el); });
+
+  // ---------- Before / After: 끌어서 비교 (처음 한 번 저절로 쓸어 보여준다) ----------
+  function setX(vw, x){ vw.style.setProperty('--x', Math.max(0, Math.min(100, x)) + '%'); }
+  function sweep(vw){
+    if (calm) return; var t0 = performance.now(), keys = [[0, 50], [800, 92], [1700, 8], [2500, 50]];
+    (function step(t){ if (vw.dataset.held) return; var e = t - t0, i = 0; while (i < keys.length - 2 && e > keys[i+1][0]) i++;
+      var a = keys[i], b = keys[i+1], k = Math.min(1, Math.max(0, (e - a[0]) / (b[0] - a[0]))); k = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2;
+      setX(vw, a[1] + (b[1] - a[1]) * k); if (e < keys[keys.length-1][0]) requestAnimationFrame(step); })(t0);
+  }
+  document.querySelectorAll('[data-cmp]').forEach(function(vw){
+    setX(vw, 50);
+    function at(e){ var r = vw.getBoundingClientRect(); setX(vw, (e.clientX - r.left) / r.width * 100); }
+    vw.addEventListener('pointerdown', function(e){ vw.dataset.held = '1'; vw.setPointerCapture(e.pointerId); at(e); blip('split'); });
+    vw.addEventListener('pointermove', function(e){ if (vw.hasPointerCapture(e.pointerId) || e.pointerType === 'mouse'){ vw.dataset.held = '1'; at(e); } });
+  });
+
+  // ---------- 색: 누르면 코드 복사 · 서체 굵기 ----------
+  document.querySelectorAll('.sw button').forEach(function(b){ b.addEventListener('click', function(){
+    try { navigator.clipboard && navigator.clipboard.writeText(b.dataset.hex).catch(function(){}); } catch(e){}
+    say(b.dataset.hex + ' 복사됨'); blip('click'); }); });
+  var tyg = document.getElementById('tyg'), tl = [].slice.call(document.querySelectorAll('#tyl li')), tk2 = 2, hold = false;
+  function tyset(i){ tk2 = i; tl.forEach(function(l, j){ l.classList.toggle('on', j === i); }); tyg.style.fontWeight = tl[i].dataset.wt; }
+  tl.forEach(function(l, i){ l.addEventListener('mouseenter', function(){ hold = true; tyset(i); }); l.addEventListener('mouseleave', function(){ hold = false; }); });
+  setInterval(function(){ if (!hold && !calm && !document.hidden) tyset((tk2 + 1) % tl.length); }, 1400);
+
+  // ---------- 앱 흐름: 스크롤만큼 다음 화면이 밀려 들어온다 ----------
+  var flow = document.getElementById('flow'), fsc = [].slice.call(document.querySelectorAll('#dev .sc')), fst = [].slice.call(document.querySelectorAll('#steps li'));
+  var fprog = document.getElementById('prog'), fcnt = document.getElementById('cnt'), fcur = -1;
+  fsc.forEach(function(sc, j){ sc.style.zIndex = j + 1; });
+  function fshow(i){ if (i === fcur) return; var prev = fcur; fcur = i;
+    fsc.forEach(function(sc, j){ sc.classList.toggle('on', j === i); sc.classList.toggle('past', j < i); });
+    var st = +fsc[i].dataset.st; fst.forEach(function(l, j){ l.classList.toggle('on', j === st); });
+    fcnt.textContent = '0' + (i + 1) + ' / 0' + fsc.length;
+    if (prev >= 0) blip(i > prev ? 'split' : 'merge'); }
+  fshow(0);
+  function flowUpd(){ var r = flow.getBoundingClientRect(), p = Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)));
+    fprog.style.width = (p * 100) + '%'; fshow(Math.min(fsc.length - 1, Math.floor(p * fsc.length * 0.999))); }
+
+  // ---------- 스크롤 연동: 이미지 깊이 ----------
+  var media = [].slice.call(document.querySelectorAll('.m > img'));
+  function frame(){
+    var vh = innerHeight;
+    media.forEach(function(img){ var b = img.parentNode.getBoundingClientRect(); if (b.bottom < 0 || b.top > vh) return;
+      var q = (b.top + b.height / 2 - vh / 2) / (vh / 2 + b.height / 2); img.style.setProperty('--py', (q * -2.2).toFixed(3) + '%'); });
+    flowUpd(); requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMD Varsity — Joung Dahyeon</title>
+<meta name="description" content="계원예술대학교 디지털미디어디자인학과 과잠 리디자인 · 정다현 포트폴리오">
+<meta property="og:title" content="DMD Varsity — Joung Dahyeon">
+<meta property="og:description" content="계원예술대학교 디지털미디어디자인학과 단체복 리디자인">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,300;144,400&family=Inter+Tight:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
+<style>
+  /* Solito와 같은 체계: 1920 무대 × --s, 그리드 96 | 528 | 960 | 1392 | 1824, 반반(20px 사이) 둥근 판
+     색은 검정과 흰색만 */
+  :root { --s:1; --bg:#fbfbfa; --fg:#121212; --sub:#8c8c8c; --line:#e4e4e1; --card:#f1f0ee;
+          --gro:"Inter Tight", Pretendard, -apple-system, sans-serif; }
+  html, body { margin:0; background:var(--bg); cursor:none; }
+  a, button { cursor:none !important; }
+  body { overflow-x:hidden; font-family:Pretendard, -apple-system, sans-serif; color:var(--fg); -webkit-font-smoothing:antialiased; }
+  img { display:block; }
+  .wrap { padding:0 calc(var(--s) * 96px); }
+  .lab { font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 16px); line-height:1.15; color:var(--fg); }
+  .lab.sub, .sub { color:var(--sub); }
+
+  /* ---------- 메뉴 (메인과 똑같이) ---------- */
+  #bar { position:fixed; left:0; right:0; top:0; height:calc(var(--s) * 120px); z-index:44; pointer-events:none; background:var(--bg); }
+  #nav { position:fixed; left:0; top:0; width:1920px; height:120px; transform-origin:0 0; z-index:45; pointer-events:none; mix-blend-mode:difference; }
+  #ui { position:absolute; inset:0; pointer-events:none; color:#fff; font-family:var(--gro);
+        font-size:16px; line-height:1.15; letter-spacing:0; text-transform:uppercase; -webkit-font-smoothing:antialiased; }
+  #ui .c { position:absolute; }
+  #ui a { color:inherit; text-decoration:none; pointer-events:auto; }
+  #ui a:hover, #ui a.hot { text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+  #dot { position:fixed; left:0; top:0; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%; background:#fff; mix-blend-mode:difference;
+         pointer-events:none; opacity:0; z-index:60; transition:opacity .25s, width .35s cubic-bezier(.2,.7,.2,1), height .35s cubic-bezier(.2,.7,.2,1), margin .35s cubic-bezier(.2,.7,.2,1); }
+  #dot.big { width:44px; height:44px; margin:-22px 0 0 -22px; }
+  #dot.drag { width:64px; height:64px; margin:-32px 0 0 -32px; }
+
+  .rise { opacity:0; transform:translateY(calc(var(--s) * 24px)) scale(1.015); filter:blur(10px);
+          transition:opacity 1.2s cubic-bezier(.2,.7,.2,1), transform 1.3s cubic-bezier(.2,.7,.2,1), filter 1.3s cubic-bezier(.2,.7,.2,1); }
+  .rise.in { opacity:1; transform:none; filter:blur(0); }
+
+  /* ---------- 머리 (Solito와 같은 짜임) ---------- */
+  #top { padding-top:calc(var(--s) * 220px); }
+  #top .back { display:inline-block; color:var(--sub); text-decoration:none; } #top .back:hover { color:var(--fg); }
+  #top .hd { display:grid; grid-template-columns:calc(var(--s) * 864px) calc(var(--s) * 432px) 1fr; align-items:end; margin-top:calc(var(--s) * 120px);
+             padding-bottom:calc(var(--s) * 40px); }
+  #top h1 { margin:0; font-weight:600; font-size:calc(var(--s) * 120px); line-height:1.1; letter-spacing:-0.05em; white-space:nowrap; }
+  #top h1 i { display:inline-block; font-style:normal; opacity:0; transform:translateY(.3em); filter:blur(12px);
+              transition:opacity 1s cubic-bezier(.2,.7,.2,1), transform 1.2s cubic-bezier(.2,.7,.2,1), filter 1.2s cubic-bezier(.2,.7,.2,1); }
+  #top h1.in i { opacity:1; transform:none; filter:blur(0); }
+  #top h1 i.sub { color:#b4b4b0; }
+  #top .d { margin:0; font-size:calc(var(--s) * 20px); line-height:1.55; letter-spacing:-0.01em; }
+  #top .meta { display:grid; grid-template-columns:auto auto; justify-content:end; column-gap:calc(var(--s) * 48px); row-gap:calc(var(--s) * 6px); text-align:right; }
+
+  /* ---------- 판 (모두 같은 둥근 모서리, 96~1824 안에서 반반) ---------- */
+  .stack { display:grid; gap:calc(var(--s) * 20px); }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:calc(var(--s) * 20px); }
+  .m { position:relative; overflow:hidden; border-radius:calc(var(--s) * 12px); background:var(--card); margin:0;
+       clip-path:inset(4% 4% 4% 4% round calc(var(--s) * 24px)); transition:clip-path 1.5s cubic-bezier(.2,.7,.2,1); }
+  .m.in { clip-path:inset(0 0 0 0 round calc(var(--s) * 12px)); }
+  .m > img { width:100%; height:100%; object-fit:cover; transform:translateY(var(--py, 0px)) scale(var(--sc, 1.12)); will-change:transform; }
+  .m.in > img { --sc:1.04; transition:transform 1.8s cubic-bezier(.2,.7,.2,1); }
+  .m.in.settled > img { transition:none; }
+  .ai { position:absolute; right:calc(var(--s) * 20px); bottom:calc(var(--s) * 18px); z-index:3; font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 13px);
+        color:#fff; padding:calc(var(--s) * 6px) calc(var(--s) * 11px); border-radius:99px; background:rgba(0,0,0,.3); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+
+  .sh { display:grid; grid-template-columns:calc(var(--s) * 432px) 1fr; padding:calc(var(--s) * 200px) 0 calc(var(--s) * 48px); }
+
+  /* ---------- DMD Varsity: 사진 · 엠블럼 · 스케치 · 로고 후보 · 과잠 시안 ---------- */
+  .card { position:relative; overflow:hidden; border-radius:calc(var(--s) * 12px); background:var(--card); }
+  .card > .lab { position:absolute; left:calc(var(--s) * 32px); bottom:calc(var(--s) * 28px); z-index:2; }
+  .card > .lab.r { left:auto; right:calc(var(--s) * 32px); text-align:right; }
+  .card > .lab.t { top:calc(var(--s) * 28px); bottom:auto; }
+  .dark { background:#0e0e0e; color:#fff; } .dark > .lab { color:#fff; } .dark > .lab.sub { color:#8a8a8a; }
+
+  /* 첫 사진: 스크롤하면 천천히 줌 아웃 */
+  .hero { aspect-ratio:1808 / 1009; }
+  .hero img { width:100%; height:100%; object-fit:cover; transform:scale(var(--z, 1.08)); transition:opacity 1.2s; }
+
+  .front { aspect-ratio:854 / 900; }
+  .front img { width:100%; height:100%; object-fit:cover; }
+
+  /* 엠블럼: 자수 와펜처럼 마우스 쪽으로 기운다 */
+  .patch { aspect-ratio:854 / 900; display:flex; align-items:center; justify-content:center; perspective:calc(var(--s) * 1400px); }
+  .patch img { width:58%; transform:rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition:transform .9s cubic-bezier(.2,.8,.2,1); filter:invert(1) brightness(3); mix-blend-mode:screen; }
+  .patch .glint { position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .6s;
+                  background:radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.07), transparent 42%); }
+  .patch:hover .glint { opacity:1; }
+
+  /* 스케치 */
+  .sk { aspect-ratio:1728 / 900; display:flex; align-items:center; justify-content:center; gap:calc(var(--s) * 140px); }
+  .sk img { height:68%; border-radius:calc(var(--s) * 4px); box-shadow:0 calc(var(--s) * 30px) calc(var(--s) * 60px) rgba(0,0,0,.5);
+            opacity:0; transform:translateY(calc(var(--s) * 60px)) rotate(var(--r)); transition:opacity 1s, transform 1.3s cubic-bezier(.2,.8,.2,1); }
+  .sk img + img { transition-delay:.15s; }
+  .sk.in img { opacity:1; transform:rotate(var(--r)); }
+  .sk.in img:hover { transform:rotate(0deg) scale(1.03); transition:transform .6s cubic-bezier(.2,.8,.2,1); }
+
+  /* 고르는 버튼 (Serif / Sans · ver) */
+  .pick { display:flex; gap:calc(var(--s) * 8px); }
+  .pick button { all:unset; cursor:pointer; font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 14px); line-height:1;
+                 padding:calc(var(--s) * 10px) calc(var(--s) * 18px); border-radius:99px; border:1px solid currentColor; opacity:.45; transition:opacity .3s, background .3s, color .3s; }
+  .pick button:hover { opacity:.8; }
+  .pick button.on { opacity:1; background:var(--fg); color:var(--bg); border-color:var(--fg); }
+  .dark .pick button.on { background:#fff; color:#0e0e0e; border-color:#fff; }
+  .card > .pick { position:absolute; top:calc(var(--s) * 28px); right:calc(var(--s) * 32px); z-index:3; }
+
+  /* 로고 후보 세 개 */
+  .lg { aspect-ratio:1728 / 820; background:#202020; display:grid; grid-template-columns:repeat(3, 1fr); align-items:center;
+        padding:0 calc(var(--s) * 140px); box-sizing:border-box; gap:calc(var(--s) * 40px); }
+  .lg figure { margin:0; display:flex; flex-direction:column; align-items:center; gap:calc(var(--s) * 20px); }
+  .lg .ims { position:relative; width:84%; aspect-ratio:640 / 829; }
+  .lg .ims img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0;
+                 transition:opacity .45s ease; }
+  .lg .ims img.on { opacity:1; }
+  .lg .ims img[data-s=serif] { object-position:50% 29%; }
+  .lg figure:nth-child(2) img { transition-delay:.06s; } .lg figure:nth-child(3) img { transition-delay:.12s; }
+  .lg figcaption { font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 14px); color:#8a8a8a; }
+
+  /* 과잠 시안: 앞 · 뒤 */
+  .jk { aspect-ratio:1728 / 900; display:grid; grid-template-columns:1fr 1fr; align-items:center; padding:calc(var(--s) * 80px) calc(var(--s) * 100px); box-sizing:border-box; gap:calc(var(--s) * 40px); }
+  .jk .ims { position:relative; width:100%; aspect-ratio:1200 / 1040; }
+  .jk .ims.bk { aspect-ratio:840 / 720; }
+  .jk .ims img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; mix-blend-mode:multiply; opacity:0; transition:opacity .45s ease; }
+  .jk .ims img.on { opacity:1; }
+    .jk .ctl { position:absolute; top:calc(var(--s) * 28px); right:calc(var(--s) * 32px); display:flex; gap:calc(var(--s) * 20px); z-index:3; }
+  .cap { display:grid; grid-template-columns:calc(var(--s) * 432px) 1fr; padding:calc(var(--s) * 28px) 0 calc(var(--s) * 120px); }
+  .cap p { margin:0; font-size:calc(var(--s) * 24px); line-height:1.5; letter-spacing:-0.02em; word-break:keep-all; }
+  .cap p small { display:block; margin-top:calc(var(--s) * 10px); font-size:calc(var(--s) * 16px); color:var(--sub); letter-spacing:0; }
+
+  /* 제목: 영문은 Solito처럼 Fraunces 세리프 · 한 가지 색 */
+  #top h1 { font-family:"Fraunces", Pretendard, serif; font-weight:400; font-size:calc(var(--s) * 140px); line-height:.9; letter-spacing:-0.02em; padding-bottom:.08em; }
+  #top h1 i.sub { color:inherit; }
+  .ref { aspect-ratio:1728 / 620; background:#fff; display:flex; align-items:center; justify-content:center; }
+  .ref img { width:78%; mix-blend-mode:multiply; }
+  .jk3 { margin-top:calc(var(--s) * 20px); aspect-ratio:1728 / 640; display:grid; grid-template-columns:repeat(3, 1fr); align-items:center; gap:calc(var(--s) * 30px); padding:calc(var(--s) * 70px) calc(var(--s) * 70px) calc(var(--s) * 40px); box-sizing:border-box; }
+  .jk3 figure { margin:0; display:flex; flex-direction:column; align-items:center; gap:calc(var(--s) * 14px); }
+  .jk3 img { width:100%; mix-blend-mode:multiply; transition:transform .6s cubic-bezier(.2,.8,.2,1); }
+  .jk3 figure:hover img { transform:translateY(calc(var(--s) * -8px)); }
+  .jk3 figcaption { font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 14px); color:var(--sub); }
+  .jk3 { margin-top:0; }
+  .jk3 figure { opacity:.45; transition:opacity .5s; } .jk3 figure.pick2, .jk3:hover figure:hover { opacity:1; }
+  .jk3 figure.pick2 figcaption { color:var(--fg); }
+  .fin { aspect-ratio:854 / 720; display:flex; align-items:center; justify-content:center; }
+  .fin:not(.cover) img { width:74%; mix-blend-mode:multiply; }
+  .mk { aspect-ratio:1672 / 941; }
+  .pt { margin-top:calc(var(--s) * 20px); aspect-ratio:1826 / 1073; } .pt img { width:100%; height:100%; object-fit:contain; }
+  .fin.cover img { object-position:100% 50%; }
+  /* ---------- 소개 · 크레딧 (Solito와 같은 짜임) ---------- */
+  .ov { display:grid; grid-template-columns:calc(var(--s) * 864px) 1fr; }
+  .ov .tx .lead { margin:0 0 calc(var(--s) * 48px); font-size:calc(var(--s) * 40px); font-weight:500; line-height:1.38; letter-spacing:-0.03em; word-break:keep-all; color:var(--fg); max-width:none; }
+  .ov .tx p { margin:0 0 calc(var(--s) * 22px); font-size:calc(var(--s) * 19px); line-height:1.8; color:#444; max-width:calc(var(--s) * 680px); word-break:keep-all; }
+  .ov dl { margin:0; display:grid; grid-template-columns:calc(var(--s) * 432px) 1fr; border-top:1px solid var(--line); }
+  .ov dt, .ov dd { margin:0; padding:calc(var(--s) * 18px) 0; border-bottom:1px solid var(--line); font-size:calc(var(--s) * 19px); line-height:1.55; }
+  .ov dt { font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 16px); color:var(--sub); }
+  .ov dd small { display:block; color:var(--sub); font-size:calc(var(--s) * 16px); }
+  .ov .tl { display:inline-flex; align-items:center; gap:calc(var(--s) * 8px); }
+  .ov .tl svg { width:calc(var(--s) * 17px); height:calc(var(--s) * 17px); fill:currentColor; }
+
+  /* ---------- 아래: 메인과 같은 푸터 ---------- */
+  #contact { margin-top:calc(var(--s) * 320px); padding:0 calc(var(--s) * 96px) calc(var(--s) * 44px); font-size:calc(var(--s) * 16px); line-height:1.6; }
+  #contact .nx { display:flex; justify-content:space-between; align-items:baseline; padding-bottom:calc(var(--s) * 160px); }
+  #contact .nx a { color:var(--fg); text-decoration:none; font-family:"Fraunces", serif; font-size:calc(var(--s) * 64px); line-height:1; letter-spacing:-0.01em; }
+  #contact .nx a:hover { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:8px; }
+  #contact .row2 { display:grid; grid-template-columns:calc(var(--s) * 432px) calc(var(--s) * 432px) calc(var(--s) * 432px) 1fr; align-items:start;
+                   border-top:1px solid var(--line); padding-top:calc(var(--s) * 28px); }
+  #contact .k { font-family:var(--gro); text-transform:uppercase; }
+  #contact .gray { color:var(--sub); }
+  #contact a { color:inherit; text-decoration:none; } #contact .row2 a:hover { text-decoration:underline; text-underline-offset:3px; }
+  #contact .r { text-align:right; }
+  #contact .foot { display:grid; grid-template-columns:1fr auto; margin-top:calc(var(--s) * 96px);
+                   font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 13px); color:var(--sub); }
+  #toast { position:fixed; left:50%; bottom:calc(var(--s) * 40px); transform:translate(-50%, 20px); opacity:0; z-index:70; pointer-events:none;
+           font-family:var(--gro); font-size:calc(var(--s) * 14px); background:var(--fg); color:#fff; padding:calc(var(--s) * 10px) calc(var(--s) * 18px); border-radius:99px;
+           transition:opacity .3s, transform .4s cubic-bezier(.2,.8,.2,1); }
+  #toast.on { opacity:1; transform:translate(-50%, 0); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ic-fg" viewBox="0 0 24 24"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.490-2.014-4.490-4.490S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></symbol></svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ic-ai" viewBox="0 0 24 24"><path d="M5 2h14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zm0 1.6A1.4 1.4 0 0 0 3.6 5v14A1.4 1.4 0 0 0 5 20.4h14a1.4 1.4 0 0 0 1.4-1.4V5A1.4 1.4 0 0 0 19 3.6H5zm4.1 3.3h1.8l3.1 9.6h-1.7l-.8-2.6H8.4l-.8 2.6H6zm.9 1.9-1.2 3.7h2.4zm5.2 1.5h1.6v6.2h-1.6zm.8-2.9a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9z"/></symbol></svg>
+
+<header id="top" class="wrap">
+  <a class="back lab rise" href="../../index.html#work">← Back to Work</a>
+  <div class="hd">
+    <h1 aria-label="DMD Varsity">DMD|Varsity</h1>
+    <p class="d rise">계원예술대학교 디지털미디어디자인학과,<br>과잠을 다시 디자인했습니다.</p>
+    <div class="meta lab rise"><span class="sub">Category</span><span>Branding · Apparel</span><span class="sub">Team</span><span>3인 팀 작업</span><span class="sub">Year</span><span>2025</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stack">
+    <div class="card hero rise" id="hero"><img src="img/photo-back.jpg" alt="DMD 과잠 뒷면을 입은 모습"></div>
+    <div class="two rise">
+      <div class="card front"><img src="img/photo-front.jpg" alt="DMD 과잠 앞면" loading="lazy"><span class="lab sub t">Front</span></div>
+      <div class="card dark patch" id="patch"><img src="img/emblem.png" alt="DMD 엠블럼" loading="lazy"><span class="glint"></span>
+        <span class="lab sub t">Emblem</span><span class="lab sub">Since 1993</span><span class="lab sub r">Kaywon University<br>of Art &amp; Design</span></div>
+    </div>
+  </div>
+
+  <div class="sh"><span class="lab sub rise">(01)</span><span class="lab rise">Reference</span></div>
+  <div class="card ref rise"><img src="img/ref.jpg" alt="대학 엠블럼 레퍼런스" loading="lazy"><span class="lab sub t">Reference</span><span class="lab sub r">월계수 · 원형 엠블럼</span></div>
+  <div class="cap rise"><span class="lab sub">01 — Reference</span><p>디지털미디어디자인과의 특징인 기획 · 디자인 · 프로그래밍을 살릴 수 있도록, 전통 있는 대학 엠블럼의 원형 구조와 월계수 장식을 레퍼런스로 삼았습니다.</p></div>
+
+  <div class="sh" style="padding-top:0"><span class="lab sub rise">(02)</span><span class="lab rise">Sketch</span></div>
+  <div class="card dark sk" id="sk">
+    <img src="img/sketch-1.jpg" alt="엠블럼 손 스케치 1" style="--r:-3deg" loading="lazy">
+    <img src="img/sketch-2.jpg" alt="엠블럼 손 스케치 2" style="--r:2.5deg" loading="lazy">
+    <span class="lab sub">월계수 · 원형 프레임 · DMD 모노그램</span><span class="lab sub r">Hand sketch</span>
+  </div>
+  <div class="cap rise"><span class="lab sub">02 — Sketch</span><p>학교의 상징인 월계수와 원형 프레임, 그 안의 DMD 모노그램을 손으로 먼저 그려 보며 엠블럼의 뼈대를 잡았습니다.<small>초기 디자인 스케치 직접 작업</small></p></div>
+
+  <div class="sh" style="padding-top:0"><span class="lab sub rise">(03)</span><span class="lab rise">Logo</span></div>
+  <div class="card dark lg rise">
+    <figure><div class="ims"><img class="on" data-s="sans" src="img/sans-1.jpg" alt="DMD 로고 ver1"></div><figcaption>ver 1.</figcaption></figure>
+    <figure><div class="ims"><img class="on" data-s="sans" src="img/sans-2.jpg" alt="DMD 로고 ver2"></div><figcaption>ver 2.</figcaption></figure>
+    <figure><div class="ims"><img class="on" data-s="sans" src="img/sans-3.jpg" alt="DMD 로고 ver3"></div><figcaption>ver 3.</figcaption></figure>
+    <span class="lab sub t">Logo</span>
+  </div>
+  <div class="cap rise"><span class="lab sub">03 — Logo</span><p>스케치를 바탕으로 DMD 로고를 다듬고, 세 가지 스타일로 적용해 보았습니다.</p></div>
+
+  <div class="sh" style="padding-top:0"><span class="lab sub rise">(04)</span><span class="lab rise">Jacket</span></div>
+  <div class="card jk3 rise">
+    <figure><img src="img/bk-sans-1.jpg" alt="뒷면 시안 ver1" loading="lazy"><figcaption>ver 1.</figcaption></figure>
+    <figure class="pick2"><img src="img/bk-sans-2.jpg" alt="뒷면 시안 ver2" loading="lazy"><figcaption>ver 2. — Selected</figcaption></figure>
+    <figure><img src="img/bk-sans-3.jpg" alt="뒷면 시안 ver3" loading="lazy"><figcaption>ver 3.</figcaption></figure>
+    <span class="lab sub t">Back · 3 versions</span><span class="lab sub r">ver 2 선정</span>
+  </div>
+  <div class="cap rise"><span class="lab sub">04 — Jacket</span><p>세 가지 등판 시안 가운데, 엠블럼을 가장 깔끔하게 정리한 두 번째 시안이 최종 디자인으로 선정되었습니다.</p></div>
+
+  <div class="sh" style="padding-top:0"><span class="lab sub rise">(05)</span><span class="lab rise">Final</span></div>
+  <div class="two rise">
+    <div class="card fin"><img src="img/final-front.jpg" alt="최종 과잠 앞면 디자인" loading="lazy"><span class="lab sub t">Final · Front</span></div>
+    <div class="card cover fin"><img src="img/mock-detail.jpg" alt="K 아플리케와 소매 패치 디테일" loading="lazy"><span class="lab sub t" style="color:#fff">Detail</span></div>
+  </div>
+  <div class="card dark pt rise"><img src="img/patches.jpg" alt="자수 사양: 25 · K · 등판 엠블럼 · 소매 패치" loading="lazy"><span class="lab sub t">Embroidery</span></div>
+  <div class="cap rise"><span class="lab sub">05 — Final</span><p>선정된 디자인을 바탕으로 앞면까지 깔끔하게 다시 그리고, 자리마다 어울리는 자수 방식과 원단을 조합했습니다.<small>오른쪽 소매 25 · 컴퓨터 자수 (Roboto Black) / 왼가슴 K · 아플리케 자수 / 등판 엠블럼 · 컴퓨터 자수 / 왼쪽 소매 · 패치 자수</small></p></div>
+
+  <div class="sh" style="padding-top:0"><span class="lab sub rise">(06)</span><span class="lab rise">Mockup</span></div>
+  <div class="stack rise">
+    <div class="card cover mk"><img src="img/mock-flat.jpg" alt="최종 과잠 목업" loading="lazy"></div>
+  </div>
+  <div class="cap rise"><span class="lab sub">06 — Mockup</span><p>울 몸판과 가죽 소매, 흑백 스트라이프 립 위에 자수와 패치를 올려 실제로 입었을 때의 모습을 확인했습니다.</p></div>
+
+  <div class="sh" style="padding-top:0"><span class="lab sub rise">(07)</span><span class="lab rise">Overview</span></div>
+  <div class="ov">
+    <div class="tx rise">
+      <p class="lead">학교의 전통 위에,<br>우리 과의 이야기를 새겼습니다.</p>
+      <p>학교의 상징인 월계수 장식으로 전통성을, 그 안의 DMD 타이포그래피와 원형 프레임으로 기획 · 디자인 · 프로그래밍이라는 세 가지 요소가 유기적으로 이어져 있음을 드러냈습니다.</p>
+      <p>디지털과 아날로그, 창의성과 기술이 어우러지며 끊임없이 발전하는 디지털미디어디자인과의 비전을 한 벌의 과잠에 담고자 했습니다.</p>
+    </div>
+    <div class="rise">
+      <dl>
+        <dt>Project</dt><dd>학과 과잠 제안<small>3인 팀 작업</small></dd>
+        <dt>For</dt><dd>계원예술대학교<br>디지털미디어디자인학과<small>Since 1993</small></dd>
+        <dt>Role</dt><dd>초기 디자인 스케치 · 일러스트 작업<br>자수와 원단을 어울리게 조합한 디자인<small>3인 팀 중 담당한 부분</small></dd>
+        <dt>Process</dt><dd>레퍼런스 → 손 스케치 → 로고 → 시안 3종 (ver 2 선정) → 자수 · 원단 → 목업</dd>
+        <dt>Tools</dt><dd><span class="tl"><svg aria-hidden="true"><use href="#ic-ai"/></svg>Illustrator</span>&nbsp;&nbsp;&nbsp;<span class="tl"><svg aria-hidden="true"><use href="#ic-fg"/></svg>Figma</span></dd>
+        <dt>Year</dt><dd>2025</dd>
+      </dl>
+    </div>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="nx"><span class="lab sub">Next</span><a href="../../index.html#work">All Work ↗</a></div>
+  <div class="row2">
+    <div class="k">Joung Dahyeon<br><span class="gray">Visual Designer</span></div>
+    <div><a href="mailto:junglookke@gmail.com?subject=%5B%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%5D%20%EB%AC%B8%EC%9D%98" class="mail">junglookke@gmail.com</a></div>
+    <div><a href="#">Instagram</a><br><a href="#">Behance</a></div>
+    <div class="r k"><a href="#top">Back to top ↑</a></div>
+  </div>
+  <div class="foot"><div>©2026 Joung Dahyeon</div><div>Portfolio</div></div>
+</footer>
+
+<div id="bar"></div>
+<div id="nav"><div id="ui">
+  <div class="c" style="left:96px; top:44px"><a href="../../index.html">Joung<br>Dahyeon</a></div>
+  <div class="c" style="left:528px; top:44px"><a href="../../index.html#about">[ About</a></div>
+  <div class="c" style="left:744px; top:44px"><a href="../../index.html#work" class="hot">[ Work</a></div>
+  <div class="c" style="left:1392px; top:44px">Visual<br>Designer ]</div>
+  <div class="c" style="left:1608px; top:44px"><a id="snd" role="button" tabindex="0" aria-pressed="false">Sound<br><span>Off</span></a></div>
+  <div class="c" style="right:96px; top:44px; text-align:right">Portfolio<br>©2026</div>
+</div></div>
+<div id="dot"></div>
+<div id="toast"></div>
+
+
+<script>
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.scrollTo(0, 0);
+(function(){
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fit(){ var s = document.documentElement.clientWidth / 1920; document.documentElement.style.setProperty('--s', s);
+    document.getElementById('nav').style.transform = 'scale(' + s + ')'; }
+  fit(); addEventListener('resize', fit);
+
+  // ---------- 커서 ----------
+  var dot = document.getElementById('dot');
+  addEventListener('pointermove', function(e){
+    dot.style.opacity = 1; dot.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
+    var t = e.target.closest ? e.target : document.body, cmp = !!t.closest('[data-cmp]');
+    dot.classList.toggle('drag', cmp);
+    dot.classList.toggle('big', !cmp && !!t.closest('a, button, .patch, .sk img'));
+  });
+  addEventListener('pointerleave', function(){ dot.style.opacity = 0; });
+
+  // ---------- 소리 (메인과 같은 상태 공유) ----------
+  var sfx = { on:false, ctx:null, last:-1 };
+  function sfxInit(){ if (sfx.ctx) return; var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    sfx.ctx = new AC(); var lp = sfx.ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3800;
+    sfx.out = sfx.ctx.createGain(); sfx.out.gain.value = 0.55; lp.connect(sfx.out); sfx.out.connect(sfx.ctx.destination); sfx.lp = lp; }
+  function blip(kind){
+    if (!sfx.on || !sfx.ctx) return;
+    var c = sfx.ctx, t = c.currentTime; if (t - sfx.last < 0.085) return; sfx.last = t;
+    var base = kind === 'merge' ? 480 : 820, f0 = base * (0.85 + Math.random() * 0.3), f1 = f0 * (kind === 'merge' ? 1.9 : 2.4);
+    var dur = kind === 'merge' ? 0.12 : kind === 'click' ? 0.05 : 0.085, o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.7);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(sfx.lp); o.start(t); o.stop(t + dur + 0.02);
+  }
+  var snd = document.getElementById('snd');
+  function sndSet(v){ sfx.on = v; snd.querySelector('span').textContent = v ? 'On' : 'Off'; snd.setAttribute('aria-pressed', v);
+    try { localStorage.setItem('flex-sound', v ? '1' : '0'); } catch(e){}
+    if (v){ sfxInit(); sfx.ctx && sfx.ctx.resume(); sfx.last = -1; blip('click'); } }
+  snd.addEventListener('click', function(e){ e.preventDefault(); sndSet(!sfx.on); });
+  try { if (localStorage.getItem('flex-sound') === '1'){ snd.querySelector('span').textContent = 'On';
+    addEventListener('pointerdown', function f(){ removeEventListener('pointerdown', f); if (!sfx.on){ sfx.on = true; sfxInit(); sfx.ctx && sfx.ctx.resume(); } }); } } catch(e){}
+  addEventListener('click', function(e){ if (e.target.closest('a') && !e.target.closest('#snd')) blip('click'); }, true);
+
+  // ---------- 부드러운 스크롤 ----------
+  var sc = { y:scrollY, t:scrollY, on:false, lt:0 };
+  function maxY(){ return document.documentElement.scrollHeight - innerHeight; }
+  function glide(to){ sc.t = Math.max(0, Math.min(maxY(), to)); if (!sc.on){ sc.on = true; sc.y = scrollY; sc.lt = performance.now(); requestAnimationFrame(tick); } }
+  function tick(t){ var dt = Math.min(0.05, (t - sc.lt) / 1000); sc.lt = t; sc.y += (sc.t - sc.y) * (1 - Math.exp(-dt * 4.5));
+    if (Math.abs(sc.t - sc.y) < 0.4){ sc.y = sc.t; sc.on = false; } window.scrollTo(0, sc.y); if (sc.on) requestAnimationFrame(tick); }
+  if (!calm){
+    addEventListener('wheel', function(e){ if (e.ctrlKey) return; e.preventDefault();
+      var d = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1); glide((sc.on ? sc.t : scrollY) + d * 0.8); }, { passive:false });
+    addEventListener('scroll', function(){ if (!sc.on){ sc.y = sc.t = scrollY; } });
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){ a.addEventListener('click', function(e){
+    var h = a.getAttribute('href'); if (h === '#'){ e.preventDefault(); return; }
+    var el = document.querySelector(h); if (!el) return; e.preventDefault(); glide(el.getBoundingClientRect().top + scrollY); }); });
+
+  var toast = document.getElementById('toast');
+  function say(msg){ toast.textContent = msg; toast.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(function(){ toast.classList.remove('on'); }, 1600); }
+  document.querySelectorAll('a.mail').forEach(function(a){ a.addEventListener('click', function(){
+    var addr = a.textContent.trim(); if (a.dataset.busy) return;
+    try { navigator.clipboard && navigator.clipboard.writeText(addr).catch(function(){}); } catch(e){}
+    a.dataset.busy = '1'; a.textContent = '주소 복사됨 ✓'; setTimeout(function(){ a.textContent = addr; delete a.dataset.busy; }, 1800); }); });
+
+
+  // ---------- 제목: 글자가 하나씩 맺힌다 (둘째 줄은 회색) ----------
+  var h1 = document.querySelector('#top h1'), hl = h1.textContent.split('|'), hn = 0;
+  h1.innerHTML = hl.map(function(line, k){ return line.split('').map(function(c){ return '<i' + (k ? ' class="sub"' : '') + ' style="transition-delay:' + (0.06 * hn++ + 0.15) + 's">' + c + '</i>'; }).join(''); }).join('<br>');
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ h1.classList.add('in'); }); });
+
+  // ---------- 보이면 등장 ----------
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin:'0px 0px -12% 0px' });
+  document.querySelectorAll('.rise, #sk').forEach(function(el){ io.observe(el); });
+
+  // ---------- 엠블럼: 마우스 쪽으로 기울고 빛이 따라온다 ----------
+  (function(){ var p = document.getElementById('patch'), im = p.querySelector('img');
+    p.addEventListener('pointermove', function(e){ var b = p.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+      im.style.setProperty('--ry', ((x - .5) * 22).toFixed(2) + 'deg'); im.style.setProperty('--rx', ((.5 - y) * 22).toFixed(2) + 'deg');
+      p.style.setProperty('--gx', (x * 100).toFixed(1) + '%'); p.style.setProperty('--gy', (y * 100).toFixed(1) + '%'); });
+    p.addEventListener('pointerleave', function(){ im.style.removeProperty('--rx'); im.style.removeProperty('--ry'); });
+  })();
+
+  // ---------- 첫 사진: 스크롤하면 천천히 줌 아웃 ----------
+  var hero = document.querySelector('#hero img');
+  function frame(){ var b = hero.parentNode.getBoundingClientRect(), vh = innerHeight;
+    if (b.bottom > 0 && b.top < vh){ var q = Math.max(0, Math.min(1, (vh - b.top) / (vh + b.height))); hero.style.setProperty('--z', (1.12 - q * 0.12).toFixed(4)); }
+    requestAnimationFrame(frame); }
+  if (!calm) frame(); else hero.style.setProperty('--z', 1);
+})();
+</script>
+</body>
+</html>

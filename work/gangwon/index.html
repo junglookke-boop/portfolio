@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 Storytelling — Joung Dahyeon</title>
+<meta name="description" content="MZ의 시각으로 새롭게 바라본 강원의 멋 · 강원디자인진흥원 수상 포스터 시리즈 · 정다현 포트폴리오">
+<meta property="og:title" content="10 Storytelling — Joung Dahyeon">
+<meta property="og:description" content="MZ의 시각으로 새롭게 바라본 강원의 멋스러움">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,300;144,400&family=Inter+Tight:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
+<style>
+  /* Solito와 같은 체계: 1920 무대 × --s, 그리드 96 | 528 | 960 | 1392 | 1824, 반반(20px 사이) 둥근 판
+     색은 포스터 다섯 장의 색만 쓴다 */
+  :root { --s:1; --bg:#fbfbfa; --fg:#121212; --sub:#8c8c8c; --line:#e4e4e1; --card:#f1f0ee;
+          --gro:"Inter Tight", Pretendard, -apple-system, sans-serif; }
+  html, body { margin:0; background:var(--bg); cursor:none; }
+  a, button { cursor:none !important; }
+  body { overflow-x:hidden; font-family:Pretendard, -apple-system, sans-serif; color:var(--fg); -webkit-font-smoothing:antialiased; }
+  img { display:block; }
+  .wrap { padding:0 calc(var(--s) * 96px); }
+  .lab { font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 16px); line-height:1.15; color:var(--fg); }
+  .lab.sub, .sub { color:var(--sub); }
+
+  /* ---------- 메뉴 (메인과 똑같이) ---------- */
+  #bar { position:fixed; left:0; right:0; top:0; height:calc(var(--s) * 120px); z-index:44; pointer-events:none; background:var(--bg); }
+  #nav { position:fixed; left:0; top:0; width:1920px; height:120px; transform-origin:0 0; z-index:45; pointer-events:none; mix-blend-mode:difference; }
+  #ui { position:absolute; inset:0; pointer-events:none; color:#fff; font-family:var(--gro);
+        font-size:16px; line-height:1.15; letter-spacing:0; text-transform:uppercase; -webkit-font-smoothing:antialiased; }
+  #ui .c { position:absolute; }
+  #ui a { color:inherit; text-decoration:none; pointer-events:auto; }
+  #ui a:hover, #ui a.hot { text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+  #dot { position:fixed; left:0; top:0; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%; background:#fff; mix-blend-mode:difference;
+         pointer-events:none; opacity:0; z-index:60; transition:opacity .25s, width .35s cubic-bezier(.2,.7,.2,1), height .35s cubic-bezier(.2,.7,.2,1), margin .35s cubic-bezier(.2,.7,.2,1); }
+  #dot.big { width:44px; height:44px; margin:-22px 0 0 -22px; }
+  #dot.drag { width:64px; height:64px; margin:-32px 0 0 -32px; }
+
+  .rise { opacity:0; transform:translateY(calc(var(--s) * 24px)) scale(1.015); filter:blur(10px);
+          transition:opacity 1.2s cubic-bezier(.2,.7,.2,1), transform 1.3s cubic-bezier(.2,.7,.2,1), filter 1.3s cubic-bezier(.2,.7,.2,1); }
+  .rise.in { opacity:1; transform:none; filter:blur(0); }
+
+  /* ---------- 머리 (Solito와 같은 짜임) ---------- */
+  #top { padding-top:calc(var(--s) * 220px); }
+  #top .back { display:inline-block; color:var(--sub); text-decoration:none; } #top .back:hover { color:var(--fg); }
+  #top .hd { display:grid; grid-template-columns:calc(var(--s) * 864px) calc(var(--s) * 432px) 1fr; align-items:end; margin-top:calc(var(--s) * 120px);
+             padding-bottom:calc(var(--s) * 40px); }
+  #top h1 { margin:0; font-weight:600; font-size:calc(var(--s) * 120px); line-height:1.1; letter-spacing:-0.05em; white-space:nowrap; }
+  #top h1 i { display:inline-block; font-style:normal; opacity:0; transform:translateY(.3em); filter:blur(12px);
+              transition:opacity 1s cubic-bezier(.2,.7,.2,1), transform 1.2s cubic-bezier(.2,.7,.2,1), filter 1.2s cubic-bezier(.2,.7,.2,1); }
+  #top h1.in i { opacity:1; transform:none; filter:blur(0); }
+  #top h1 i.sub { color:#b4b4b0; }
+  #top .d { margin:0; font-size:calc(var(--s) * 20px); line-height:1.55; letter-spacing:-0.01em; }
+  #top .meta { display:grid; grid-template-columns:auto auto; justify-content:end; column-gap:calc(var(--s) * 48px); row-gap:calc(var(--s) * 6px); text-align:right; }
+
+  /* ---------- 판 (모두 같은 둥근 모서리, 96~1824 안에서 반반) ---------- */
+  .stack { display:grid; gap:calc(var(--s) * 20px); }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:calc(var(--s) * 20px); }
+  .m { position:relative; overflow:hidden; border-radius:calc(var(--s) * 12px); background:var(--card); margin:0;
+       clip-path:inset(4% 4% 4% 4% round calc(var(--s) * 24px)); transition:clip-path 1.5s cubic-bezier(.2,.7,.2,1); }
+  .m.in { clip-path:inset(0 0 0 0 round calc(var(--s) * 12px)); }
+  .m > img { width:100%; height:100%; object-fit:cover; transform:translateY(var(--py, 0px)) scale(var(--sc, 1.12)); will-change:transform; }
+  .m.in > img { --sc:1.04; transition:transform 1.8s cubic-bezier(.2,.7,.2,1); }
+  .m.in.settled > img { transition:none; }
+  .ai { position:absolute; right:calc(var(--s) * 20px); bottom:calc(var(--s) * 18px); z-index:3; font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 13px);
+        color:#fff; padding:calc(var(--s) * 6px) calc(var(--s) * 11px); border-radius:99px; background:rgba(0,0,0,.3); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+
+  .sh { display:grid; grid-template-columns:calc(var(--s) * 432px) 1fr; padding:calc(var(--s) * 200px) 0 calc(var(--s) * 48px); }
+
+  /* ---------- 강원 스토리텔링: 목업 없이 포스터 · 캐릭터 · 색 판으로 ---------- */
+  .wall { border-radius:calc(var(--s) * 12px); background:var(--card); aspect-ratio:1728 / 860; display:grid; grid-template-columns:repeat(5, 1fr);
+          gap:calc(var(--s) * 28px); align-items:center; padding:0 calc(var(--s) * 120px); box-sizing:border-box; }
+  .wall img { width:100%; aspect-ratio:1163 / 1646; object-fit:cover; border-radius:calc(var(--s) * 4px);
+              box-shadow:0 calc(var(--s) * 24px) calc(var(--s) * 48px) rgba(0,0,0,.16);
+              opacity:0; transform:translateY(calc(var(--s) * 60px)); transition:opacity 1s, transform 1.3s cubic-bezier(.2,.8,.2,1), box-shadow .5s; }
+  .wall.in img { opacity:1; transform:none; }
+  .wall.in img:hover { transform:translateY(calc(var(--s) * -14px)); box-shadow:0 calc(var(--s) * 40px) calc(var(--s) * 70px) rgba(0,0,0,.22); transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s; }
+
+  /* 한 장면: 색 판(캐릭터) + 포스터 */
+  .scene { position:relative; overflow:hidden; border-radius:calc(var(--s) * 12px); aspect-ratio:854 / 980; background:var(--c); }
+  .scene .ln { position:absolute; left:0; right:0; bottom:0; width:100%; opacity:.28; transform:translateY(var(--ly, 0px)); }
+  .scene .ch { position:absolute; left:50%; bottom:9%; height:74%; transform:translate(-50%, calc(var(--s) * 40px)); opacity:0;
+               transition:opacity 1s .2s, transform 1.4s cubic-bezier(.2,.8,.2,1) .2s; }
+  .scene.in .ch { opacity:1; transform:translate(-50%, 0); animation:bob 5s ease-in-out 1.6s infinite; }
+  @keyframes bob { 0%, 100% { transform:translate(-50%, 0); } 50% { transform:translate(-50%, calc(var(--s) * -12px)); } }
+  .scene .no, .scene .tg { position:absolute; left:calc(var(--s) * 40px); color:var(--ink, #f5e2c2); }
+  .scene .no { top:calc(var(--s) * 36px); }
+  .scene .tg { bottom:calc(var(--s) * 32px); right:calc(var(--s) * 40px); display:flex; justify-content:space-between; }
+  .post { position:relative; border-radius:calc(var(--s) * 12px); background:var(--card); aspect-ratio:854 / 980; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .post img { height:80%; aspect-ratio:1163 / 1646; border-radius:calc(var(--s) * 4px); box-shadow:0 calc(var(--s) * 30px) calc(var(--s) * 60px) rgba(0,0,0,.16);
+              transform:rotate(var(--r, 0deg)) translateY(var(--py, 0px)); transition:transform .8s cubic-bezier(.2,.8,.2,1); }
+  .post:hover img { transform:rotate(0deg) scale(1.02); }
+  .post .lab { position:absolute; left:calc(var(--s) * 32px); bottom:calc(var(--s) * 28px); }
+  .post .lab.r { left:auto; right:calc(var(--s) * 32px); text-align:right; }
+  .cap { display:grid; grid-template-columns:calc(var(--s) * 432px) 1fr; padding:calc(var(--s) * 28px) 0 calc(var(--s) * 120px); }
+  .cap p { margin:0; font-size:calc(var(--s) * 24px); line-height:1.5; letter-spacing:-0.02em; word-break:keep-all; }
+  .cap p small { display:block; margin-top:calc(var(--s) * 10px); font-size:calc(var(--s) * 16px); color:var(--sub); letter-spacing:0; }
+
+  /* 캐릭터 다섯: 한 줄로 서서, 마우스를 따라 기울고, 올리면 판이 그 포스터 색으로, 누르면 뛴다 */
+  .crew { position:relative; overflow:hidden; border-radius:calc(var(--s) * 12px); background:var(--bg2, #f5e2c2); aspect-ratio:1728 / 760; display:grid; grid-template-columns:repeat(5, 1fr);
+          align-items:end; padding:0 calc(var(--s) * 60px) calc(var(--s) * 80px); box-sizing:border-box; transition:background .7s cubic-bezier(.2,.7,.2,1); touch-action:pan-y; }
+  .crew .say { position:absolute; left:0; right:0; top:14%; text-align:center; margin:0; pointer-events:none; color:var(--ink2, #6b5a3c);
+               font-size:calc(var(--s) * 150px); font-weight:800; letter-spacing:-0.05em; line-height:1; opacity:0; transform:translateY(calc(var(--s) * 30px)) scale(.96);
+               transition:opacity .5s, transform .8s cubic-bezier(.2,.8,.2,1), color .5s; }
+  .crew.hov .say { opacity:.9; transform:none; }
+  .crew figure { position:relative; margin:0; display:flex; flex-direction:column; align-items:center; gap:calc(var(--s) * 24px); cursor:none;
+                 transition:opacity .5s, filter .5s; }
+  .crew.hov figure:not(.on) { opacity:.35; filter:saturate(.4); }
+  .crew .b { display:block; transform-origin:50% 100%; transform:rotate(var(--rot, 0deg)) scale(var(--sc, 1)); transition:transform .6s cubic-bezier(.2,.8,.2,1); }
+  .crew figure.on .b { --sc:1.1; }
+  .crew .b.hop { animation:hop2 .75s cubic-bezier(.3,.7,.3,1); }
+  .crew .b.wave { animation:wave .6s cubic-bezier(.3,.7,.3,1); }
+  @keyframes hop2 { 0% { transform:rotate(var(--rot,0deg)) scale(var(--sc,1)); } 18% { transform:rotate(var(--rot,0deg)) scale(calc(var(--sc,1) * 1.06), calc(var(--sc,1) * .9)); }
+                    50% { transform:translateY(calc(var(--s) * -90px)) rotate(calc(var(--rot,0deg) * -1)) scale(calc(var(--sc,1) * .96), calc(var(--sc,1) * 1.05)); }
+                    82% { transform:rotate(var(--rot,0deg)) scale(calc(var(--sc,1) * 1.05), calc(var(--sc,1) * .94)); } 100% { transform:rotate(var(--rot,0deg)) scale(var(--sc,1)); } }
+  @keyframes wave { 0%, 100% { transform:rotate(var(--rot,0deg)) scale(var(--sc,1)); } 45% { transform:translateY(calc(var(--s) * -26px)) rotate(var(--rot,0deg)) scale(var(--sc,1)); } }
+  .crew img { height:calc(var(--s) * 440px); width:auto; opacity:0; transform:translateY(calc(var(--s) * 50px)); transition:opacity .9s, transform 1.2s cubic-bezier(.2,.8,.2,1); user-select:none; -webkit-user-drag:none; }
+  .crew.in img { opacity:1; transform:none; }
+  .crew figcaption { font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 14px); color:var(--ink2, #6b5a3c); transition:color .5s; }
+  .crew .hint { position:absolute; right:calc(var(--s) * 32px); top:calc(var(--s) * 28px); font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 13px);
+                color:var(--ink2, #6b5a3c); opacity:.6; transition:color .5s; }
+
+  /* 수상 표시 */
+  .post .aw { position:absolute; right:calc(var(--s) * 28px); top:calc(var(--s) * 26px); font-size:calc(var(--s) * 15px); font-weight:600; letter-spacing:-0.01em;
+              padding:calc(var(--s) * 7px) calc(var(--s) * 14px); border-radius:99px; background:var(--fg); color:#fff; }
+
+  /* 색 */
+  .sw { display:grid; grid-template-columns:repeat(6, 1fr); gap:calc(var(--s) * 20px); }
+  .sw button { all:unset; position:relative; aspect-ratio:1 / 1.25; border-radius:calc(var(--s) * 12px); background:var(--c); opacity:0; transform:translateY(calc(var(--s) * 60px));
+               transition:transform 1.2s cubic-bezier(.2,.8,.2,1), opacity .8s, filter .3s; }
+  .sw button:nth-child(even) { --dy:calc(var(--s) * 80px); }
+  .sw.in button { opacity:1; transform:translateY(var(--dy, 0px)); }
+  .sw button:hover { filter:brightness(1.08); }
+  .sw button span { position:absolute; left:calc(var(--s) * 22px); bottom:calc(var(--s) * 20px); font-family:var(--gro); font-size:calc(var(--s) * 15px); color:var(--t, #fff); line-height:1.4; }
+
+  /* 제목: 영문은 Solito처럼 Fraunces 세리프 · 한 가지 색 */
+  #top h1 { font-family:"Fraunces", Pretendard, serif; font-weight:400; font-size:calc(var(--s) * 140px); line-height:.9; letter-spacing:-0.02em; padding-bottom:.08em; }
+  #top h1 i.sub { color:inherit; }
+  /* ---------- 소개 · 크레딧 (Solito와 같은 짜임) ---------- */
+  .ov { display:grid; grid-template-columns:calc(var(--s) * 864px) 1fr; }
+  .ov .tx .lead { margin:0 0 calc(var(--s) * 48px); font-size:calc(var(--s) * 40px); font-weight:500; line-height:1.38; letter-spacing:-0.03em; word-break:keep-all; color:var(--fg); max-width:none; }
+  .ov .tx p { margin:0 0 calc(var(--s) * 22px); font-size:calc(var(--s) * 19px); line-height:1.8; color:#444; max-width:calc(var(--s) * 680px); word-break:keep-all; }
+  .ov dl { margin:0; display:grid; grid-template-columns:calc(var(--s) * 432px) 1fr; border-top:1px solid var(--line); }
+  .ov dt, .ov dd { margin:0; padding:calc(var(--s) * 18px) 0; border-bottom:1px solid var(--line); font-size:calc(var(--s) * 19px); line-height:1.55; }
+  .ov dt { font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 16px); color:var(--sub); }
+  .ov dd small { display:block; color:var(--sub); font-size:calc(var(--s) * 16px); }
+  .ov .tl { display:inline-flex; align-items:center; gap:calc(var(--s) * 8px); }
+  .ov .tl svg { width:calc(var(--s) * 17px); height:calc(var(--s) * 17px); fill:currentColor; }
+
+  /* ---------- 아래: 메인과 같은 푸터 ---------- */
+  #contact { margin-top:calc(var(--s) * 320px); padding:0 calc(var(--s) * 96px) calc(var(--s) * 44px); font-size:calc(var(--s) * 16px); line-height:1.6; }
+  #contact .nx { display:flex; justify-content:space-between; align-items:baseline; padding-bottom:calc(var(--s) * 160px); }
+  #contact .nx a { color:var(--fg); text-decoration:none; font-family:"Fraunces", serif; font-size:calc(var(--s) * 64px); line-height:1; letter-spacing:-0.01em; }
+  #contact .nx a:hover { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:8px; }
+  #contact .row2 { display:grid; grid-template-columns:calc(var(--s) * 432px) calc(var(--s) * 432px) calc(var(--s) * 432px) 1fr; align-items:start;
+                   border-top:1px solid var(--line); padding-top:calc(var(--s) * 28px); }
+  #contact .k { font-family:var(--gro); text-transform:uppercase; }
+  #contact .gray { color:var(--sub); }
+  #contact a { color:inherit; text-decoration:none; } #contact .row2 a:hover { text-decoration:underline; text-underline-offset:3px; }
+  #contact .r { text-align:right; }
+  #contact .foot { display:grid; grid-template-columns:1fr auto; margin-top:calc(var(--s) * 96px);
+                   font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 13px); color:var(--sub); }
+  #toast { position:fixed; left:50%; bottom:calc(var(--s) * 40px); transform:translate(-50%, 20px); opacity:0; z-index:70; pointer-events:none;
+           font-family:var(--gro); font-size:calc(var(--s) * 14px); background:var(--fg); color:#fff; padding:calc(var(--s) * 10px) calc(var(--s) * 18px); border-radius:99px;
+           transition:opacity .3s, transform .4s cubic-bezier(.2,.8,.2,1); }
+  #toast.on { opacity:1; transform:translate(-50%, 0); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ic-fg" viewBox="0 0 24 24"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.490-2.014-4.490-4.490S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></symbol></svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ic-ai" viewBox="0 0 24 24"><path d="M5 2h14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zm0 1.6A1.4 1.4 0 0 0 3.6 5v14A1.4 1.4 0 0 0 5 20.4h14a1.4 1.4 0 0 0 1.4-1.4V5A1.4 1.4 0 0 0 19 3.6H5zm4.1 3.3h1.8l3.1 9.6h-1.7l-.8-2.6H8.4l-.8 2.6H6zm.9 1.9-1.2 3.7h2.4zm5.2 1.5h1.6v6.2h-1.6zm.8-2.9a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9z"/></symbol></svg>
+
+<header id="top" class="wrap">
+  <a class="back lab rise" href="../../index.html#work">← Back to Work</a>
+  <div class="hd">
+    <h1 aria-label="10 Storytelling">10|Storytelling</h1>
+    <p class="d rise">MZ의 시각으로 새롭게 바라본<br>강원의 멋스러움.</p>
+    <div class="meta lab rise"><span class="sub">Category</span><span>Illustration · Poster</span><span class="sub">Team</span><span>개인 작업</span><span class="sub">Award</span><span>강원디자인진흥원 특선</span><span class="sub">Year</span><span>2026</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="wall" id="wall">
+    <img src="img/dano.jpg" alt="단오제 포스터" style="transition-delay:0.00s">
+    <img src="img/seorak.jpg" alt="설악산 포스터" style="transition-delay:0.12s">
+    <img src="img/daegwan.jpg" alt="대관령 포스터" style="transition-delay:0.24s">
+    <img src="img/market.jpg" alt="중앙시장 포스터" style="transition-delay:0.36s">
+    <img src="img/craft.jpg" alt="강원공예 포스터" style="transition-delay:0.48s">
+  </div>
+
+  <div class="sh"><span class="lab sub rise">(01)</span><span class="lab rise">Series</span></div>
+  <div class="stack">
+    <div class="two rise">
+      <div class="scene" style="--c:#df5f78; --ink:#fbe9d4"><img class="ln" src="img/l-dano.png" alt=""><span class="lab no" style="color:#fbe9d4">01</span><img class="ch" src="img/c-dano.png" alt="단오제 캐릭터"><span class="lab tg" style="color:#fbe9d4"><span>단오제</span><span>흥겨운 강원</span></span></div>
+      <div class="post" style="--r:2deg"><img src="img/dano.jpg" alt="단오제 포스터"><span class="lab sub">Poster 01</span><span class="lab sub r">흥겨운 강원</span><span class="aw">수상</span></div>
+    </div>
+    <div class="cap rise"><span class="lab sub">01 — 단오제</span><p>전통이 살아나는 날, 사람과 사람이 어우러지는 강릉의 여름<small>음력 5월 5일 · 강릉 단오</small></p></div>
+    <div class="two rise">
+      <div class="post" style="--r:-2deg"><img src="img/seorak.jpg" alt="설악산 포스터"><span class="lab sub">Poster 02</span><span class="lab sub r">활기찬 강원</span><span class="aw">수상</span></div>
+      <div class="scene" style="--c:#0a4436; --ink:#f5e2c2"><img class="ln" src="img/l-seorak.png" alt=""><span class="lab no" style="color:#f5e2c2">02</span><img class="ch" src="img/c-seorak.png" alt="설악산 캐릭터"><span class="lab tg" style="color:#f5e2c2"><span>설악산</span><span>활기찬 강원</span></span></div>
+    </div>
+    <div class="cap rise"><span class="lab sub">02 — 설악산</span><p>한 걸음씩 산길을 오르며 만나는 바람과 숲, 그리고 설악의 깊은 풍경<small>해발 1,708m · 대청봉</small></p></div>
+    <div class="two rise">
+      <div class="scene" style="--c:#e5ad26; --ink:#fff6e2"><img class="ln" src="img/l-daegwan.png" alt=""><span class="lab no" style="color:#fff6e2">03</span><img class="ch" src="img/c-daegwan.png" alt="대관령 캐릭터"><span class="lab tg" style="color:#fff6e2"><span>대관령</span><span>편안한 강원</span></span></div>
+      <div class="post" style="--r:2deg"><img src="img/daegwan.jpg" alt="대관령 포스터"><span class="lab sub">Poster 03</span><span class="lab sub r">편안한 강원</span><span class="aw">특선</span></div>
+    </div>
+    <div class="cap rise"><span class="lab sub">03 — 대관령</span><p>드넓은 초원과 시원한 바람 사이, 잠시 걸음을 늦추는 대관령의 쉼<small>해발 1,157m · 선자령</small></p></div>
+    <div class="two rise">
+      <div class="post" style="--r:-2deg"><img src="img/market.jpg" alt="중앙시장 포스터"><span class="lab sub">Poster 04</span><span class="lab sub r">맛있는 강원</span></div>
+      <div class="scene" style="--c:#de550f; --ink:#f5e2c2"><img class="ln" src="img/l-market.png" alt=""><span class="lab no" style="color:#f5e2c2">04</span><img class="ch" src="img/c-market.png" alt="중앙시장 캐릭터"><span class="lab tg" style="color:#f5e2c2"><span>중앙시장</span><span>맛있는 강원</span></span></div>
+    </div>
+    <div class="cap rise"><span class="lab sub">04 — 중앙시장</span><p>고소한 냄새와 정겨운 사람들 사이, 강릉의 맛을 만나는 시장 골목<small>강원 강릉시 금성로 21</small></p></div>
+    <div class="two rise">
+      <div class="scene" style="--c:#7666a5; --ink:#f5e2c2"><img class="ln" src="img/l-craft.png" alt=""><span class="lab no" style="color:#f5e2c2">05</span><img class="ch" src="img/c-craft.png" alt="강원공예 캐릭터"><span class="lab tg" style="color:#f5e2c2"><span>강원공예</span><span>우와한 강원</span></span></div>
+      <div class="post" style="--r:2deg"><img src="img/craft.jpg" alt="강원공예 포스터"><span class="lab sub">Poster 05</span><span class="lab sub r">우와한 강원</span></div>
+    </div>
+    <div class="cap rise"><span class="lab sub">05 — 강원공예</span><p>흙을 빚고 무늬를 새기는 손끝에서 태어나는 강원의 오래된 멋<small>600년의 백자 · 오늘의 손길</small></p></div>
+  </div>
+
+  <div class="sh" style="padding-top:0"><span class="lab sub rise">(02)</span><span class="lab rise">Characters</span></div>
+  <div class="crew" id="crew"><p class="say" aria-hidden="true"></p><span class="hint">Hover · Click</span>
+    <figure data-c="#df5f78" data-ink="#fbe9d4"><span class="b"><img src="img/c-dano.png" alt="단오제 캐릭터" style="transition-delay:0.00s" draggable="false"></span><figcaption>흥겨운 강원</figcaption></figure>
+    <figure data-c="#0a4436" data-ink="#f5e2c2"><span class="b"><img src="img/c-seorak.png" alt="설악산 캐릭터" style="transition-delay:0.12s" draggable="false"></span><figcaption>활기찬 강원</figcaption></figure>
+    <figure data-c="#e5ad26" data-ink="#fff6e2"><span class="b"><img src="img/c-daegwan.png" alt="대관령 캐릭터" style="transition-delay:0.24s" draggable="false"></span><figcaption>편안한 강원</figcaption></figure>
+    <figure data-c="#de550f" data-ink="#f5e2c2"><span class="b"><img src="img/c-market.png" alt="중앙시장 캐릭터" style="transition-delay:0.36s" draggable="false"></span><figcaption>맛있는 강원</figcaption></figure>
+    <figure data-c="#7666a5" data-ink="#f5e2c2"><span class="b"><img src="img/c-craft.png" alt="강원공예 캐릭터" style="transition-delay:0.48s" draggable="false"></span><figcaption>우와한 강원</figcaption></figure>
+  </div>
+
+  <div class="sh"><span class="lab sub rise">(03)</span><span class="lab rise">Color</span></div>
+  <div class="sw" id="sw">
+    <button style="--c:#df5f78; transition-delay:0.0s" data-hex="#DF5F78"><span>단오제<br>#DF5F78</span></button>
+    <button style="--c:#0a4436; transition-delay:0.1s" data-hex="#0A4436"><span>설악산<br>#0A4436</span></button>
+    <button style="--c:#e5ad26; transition-delay:0.2s" data-hex="#E5AD26"><span>대관령<br>#E5AD26</span></button>
+    <button style="--c:#de550f; transition-delay:0.3s" data-hex="#DE550F"><span>중앙시장<br>#DE550F</span></button>
+    <button style="--c:#7666a5; transition-delay:0.4s" data-hex="#7666A5"><span>강원공예<br>#7666A5</span></button>
+    <button style="--c:#F5E2C2; --t:#6b5a3c; transition-delay:.5s" data-hex="#F5E2C2"><span>Cream<br>#F5E2C2</span></button>
+  </div>
+
+  <div class="sh" style="margin-top:calc(var(--s) * 80px)"><span class="lab sub rise">(04)</span><span class="lab rise">Overview</span></div>
+  <div class="ov">
+    <div class="tx rise">
+      <p class="lead">MZ의 시각으로,<br>강원의 멋을 다시 그렸습니다.</p>
+      <p>강릉의 단오, 설악의 산길, 대관령의 초원, 중앙시장의 골목, 그리고 오래된 공예까지. 익숙한 강원의 장면들을 지금 세대의 눈으로 다시 바라보고, 장면마다 그곳을 즐기는 인물을 그려 넣었습니다.</p>
+      <p>인물과 배경 일러스트는 Illustrator로 자체 제작하고, 포스터 구성은 Figma에서 다듬었습니다.</p>
+      <p>흥겨운 · 활기찬 · 편안한 · 맛있는 · 우와한 강원. 장면마다 한 가지 색과 한 가지 표정을 정해, 따로 보아도 함께 보아도 하나의 이야기로 읽히도록 했습니다.</p>
+    </div>
+    <div class="rise">
+      <dl>
+        <dt>Project</dt><dd>포트폴리오 수업<small>일러스트 포스터 시리즈 5종</small></dd>
+        <dt>Award</dt><dd>강원디자인진흥원 · 특선<small>대관령 「편안한 강원」 특선 · 설악산 「활기찬 강원」 · 단오제 「흥겨운 강원」 수상</small></dd>
+        <dt>Series</dt><dd>단오제 · 설악산 · 대관령<br>중앙시장 · 강원공예</dd>
+        <dt>Tools</dt><dd><span class="tl"><svg aria-hidden="true"><use href="#ic-ai"/></svg>Illustrator</span>&nbsp;&nbsp;&nbsp;<span class="tl"><svg aria-hidden="true"><use href="#ic-fg"/></svg>Figma</span><small>일러스트 자체 제작 · 드로잉</small></dd>
+        <dt>Year</dt><dd>2026</dd>
+      </dl>
+    </div>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="nx"><span class="lab sub">Next</span><a href="../../index.html#work">All Work ↗</a></div>
+  <div class="row2">
+    <div class="k">Joung Dahyeon<br><span class="gray">Visual Designer</span></div>
+    <div><a href="mailto:junglookke@gmail.com?subject=%5B%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%5D%20%EB%AC%B8%EC%9D%98" class="mail">junglookke@gmail.com</a></div>
+    <div><a href="#">Instagram</a><br><a href="#">Behance</a></div>
+    <div class="r k"><a href="#top">Back to top ↑</a></div>
+  </div>
+  <div class="foot"><div>©2026 Joung Dahyeon</div><div>Portfolio</div></div>
+</footer>
+
+<div id="bar"></div>
+<div id="nav"><div id="ui">
+  <div class="c" style="left:96px; top:44px"><a href="../../index.html">Joung<br>Dahyeon</a></div>
+  <div class="c" style="left:528px; top:44px"><a href="../../index.html#about">[ About</a></div>
+  <div class="c" style="left:744px; top:44px"><a href="../../index.html#work" class="hot">[ Work</a></div>
+  <div class="c" style="left:1392px; top:44px">Visual<br>Designer ]</div>
+  <div class="c" style="left:1608px; top:44px"><a id="snd" role="button" tabindex="0" aria-pressed="false">Sound<br><span>Off</span></a></div>
+  <div class="c" style="right:96px; top:44px; text-align:right">Portfolio<br>©2026</div>
+</div></div>
+<div id="dot"></div>
+<div id="toast"></div>
+
+
+<script>
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.scrollTo(0, 0);
+(function(){
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fit(){ var s = document.documentElement.clientWidth / 1920; document.documentElement.style.setProperty('--s', s);
+    document.getElementById('nav').style.transform = 'scale(' + s + ')'; }
+  fit(); addEventListener('resize', fit);
+
+  // ---------- 커서 ----------
+  var dot = document.getElementById('dot');
+  addEventListener('pointermove', function(e){
+    dot.style.opacity = 1; dot.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
+    var t = e.target.closest ? e.target : document.body, cmp = !!t.closest('[data-cmp]');
+    dot.classList.toggle('drag', cmp);
+    dot.classList.toggle('big', !cmp && !!t.closest('a, button, .wall img, .post, .crew figure'));
+  });
+  addEventListener('pointerleave', function(){ dot.style.opacity = 0; });
+
+  // ---------- 소리 (메인과 같은 상태 공유) ----------
+  var sfx = { on:false, ctx:null, last:-1 };
+  function sfxInit(){ if (sfx.ctx) return; var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    sfx.ctx = new AC(); var lp = sfx.ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3800;
+    sfx.out = sfx.ctx.createGain(); sfx.out.gain.value = 0.55; lp.connect(sfx.out); sfx.out.connect(sfx.ctx.destination); sfx.lp = lp; }
+  function blip(kind){
+    if (!sfx.on || !sfx.ctx) return;
+    var c = sfx.ctx, t = c.currentTime; if (t - sfx.last < 0.085) return; sfx.last = t;
+    var base = kind === 'merge' ? 480 : 820, f0 = base * (0.85 + Math.random() * 0.3), f1 = f0 * (kind === 'merge' ? 1.9 : 2.4);
+    var dur = kind === 'merge' ? 0.12 : kind === 'click' ? 0.05 : 0.085, o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.7);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(sfx.lp); o.start(t); o.stop(t + dur + 0.02);
+  }
+  var snd = document.getElementById('snd');
+  function sndSet(v){ sfx.on = v; snd.querySelector('span').textContent = v ? 'On' : 'Off'; snd.setAttribute('aria-pressed', v);
+    try { localStorage.setItem('flex-sound', v ? '1' : '0'); } catch(e){}
+    if (v){ sfxInit(); sfx.ctx && sfx.ctx.resume(); sfx.last = -1; blip('click'); } }
+  snd.addEventListener('click', function(e){ e.preventDefault(); sndSet(!sfx.on); });
+  try { if (localStorage.getItem('flex-sound') === '1'){ snd.querySelector('span').textContent = 'On';
+    addEventListener('pointerdown', function f(){ removeEventListener('pointerdown', f); if (!sfx.on){ sfx.on = true; sfxInit(); sfx.ctx && sfx.ctx.resume(); } }); } } catch(e){}
+  addEventListener('click', function(e){ if (e.target.closest('a') && !e.target.closest('#snd')) blip('click'); }, true);
+
+  // ---------- 부드러운 스크롤 ----------
+  var sc = { y:scrollY, t:scrollY, on:false, lt:0 };
+  function maxY(){ return document.documentElement.scrollHeight - innerHeight; }
+  function glide(to){ sc.t = Math.max(0, Math.min(maxY(), to)); if (!sc.on){ sc.on = true; sc.y = scrollY; sc.lt = performance.now(); requestAnimationFrame(tick); } }
+  function tick(t){ var dt = Math.min(0.05, (t - sc.lt) / 1000); sc.lt = t; sc.y += (sc.t - sc.y) * (1 - Math.exp(-dt * 4.5));
+    if (Math.abs(sc.t - sc.y) < 0.4){ sc.y = sc.t; sc.on = false; } window.scrollTo(0, sc.y); if (sc.on) requestAnimationFrame(tick); }
+  if (!calm){
+    addEventListener('wheel', function(e){ if (e.ctrlKey) return; e.preventDefault();
+      var d = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1); glide((sc.on ? sc.t : scrollY) + d * 0.8); }, { passive:false });
+    addEventListener('scroll', function(){ if (!sc.on){ sc.y = sc.t = scrollY; } });
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){ a.addEventListener('click', function(e){
+    var h = a.getAttribute('href'); if (h === '#'){ e.preventDefault(); return; }
+    var el = document.querySelector(h); if (!el) return; e.preventDefault(); glide(el.getBoundingClientRect().top + scrollY); }); });
+
+  var toast = document.getElementById('toast');
+  function say(msg){ toast.textContent = msg; toast.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(function(){ toast.classList.remove('on'); }, 1600); }
+  document.querySelectorAll('a.mail').forEach(function(a){ a.addEventListener('click', function(){
+    var addr = a.textContent.trim(); if (a.dataset.busy) return;
+    try { navigator.clipboard && navigator.clipboard.writeText(addr).catch(function(){}); } catch(e){}
+    a.dataset.busy = '1'; a.textContent = '주소 복사됨 ✓'; setTimeout(function(){ a.textContent = addr; delete a.dataset.busy; }, 1800); }); });
+
+
+  // ---------- 제목: 글자가 하나씩 맺힌다 (둘째 줄은 회색) ----------
+  var h1 = document.querySelector('#top h1'), hl = h1.textContent.split('|'), hn = 0;
+  h1.innerHTML = hl.map(function(line, k){ return line.split('').map(function(c){ return '<i' + (k ? ' class="sub"' : '') + ' style="transition-delay:' + (0.06 * hn++ + 0.15) + 's">' + c + '</i>'; }).join(''); }).join('<br>');
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ h1.classList.add('in'); }); });
+
+  // ---------- 보이면 등장 ----------
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in');
+    e.target.querySelectorAll('.scene').forEach(function(s){ s.classList.add('in'); }); io.unobserve(e.target); } }); }, { rootMargin:'0px 0px -12% 0px' });
+  document.querySelectorAll('.rise, #wall, #crew, #sw').forEach(function(el){ io.observe(el); });
+
+
+  // ---------- 캐릭터: 마우스를 따라 기울고 · 올리면 그 포스터 색 · 누르면 뛴다 · 가만두면 차례로 파도 ----------
+  (function(){
+    var crew = document.getElementById('crew'), say = crew.querySelector('.say'), figs = [].slice.call(crew.querySelectorAll('figure')), hovering = false;
+    function hop(b, cls){ b.classList.remove('hop', 'wave'); void b.offsetWidth; b.classList.add(cls); }
+    figs.forEach(function(f){ var b = f.querySelector('.b');
+      b.addEventListener('animationend', function(){ b.classList.remove('hop', 'wave'); });
+      f.addEventListener('pointerenter', function(){ hovering = true; figs.forEach(function(g){ g.classList.toggle('on', g === f); });
+        crew.classList.add('hov'); crew.style.setProperty('--bg2', f.dataset.c); crew.style.setProperty('--ink2', f.dataset.ink);
+        say.textContent = f.querySelector('figcaption').textContent; blip('split'); });
+      f.addEventListener('click', function(){ hop(b, 'hop'); blip('merge'); });
+    });
+    crew.addEventListener('pointerleave', function(){ hovering = false; crew.classList.remove('hov'); figs.forEach(function(g){ g.classList.remove('on'); g.querySelector('.b').style.removeProperty('--rot'); });
+      crew.style.removeProperty('--bg2'); crew.style.removeProperty('--ink2'); });
+    crew.addEventListener('pointermove', function(e){ figs.forEach(function(f){ var r = f.getBoundingClientRect(), dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+      f.querySelector('.b').style.setProperty('--rot', (Math.max(-1, Math.min(1, dx)) * 7).toFixed(2) + 'deg'); }); });
+    (function wave(){ if (crew.classList.contains('in') && !hovering && !calm && !document.hidden){ var r = crew.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < innerHeight) figs.forEach(function(f, i){ setTimeout(function(){ if (!hovering) hop(f.querySelector('.b'), 'wave'); }, i * 130); }); }
+      setTimeout(wave, 4200); })();
+  })();
+
+  // ---------- 색: 누르면 코드 복사 ----------
+  document.querySelectorAll('.sw button').forEach(function(b){ b.addEventListener('click', function(){
+    try { navigator.clipboard && navigator.clipboard.writeText(b.dataset.hex).catch(function(){}); } catch(e){}
+    say(b.dataset.hex + ' 복사됨'); blip('click'); }); });
+
+  // ---------- 스크롤 깊이: 선화는 천천히, 포스터는 살짝 ----------
+  var lns = [].slice.call(document.querySelectorAll('.scene .ln')), posts = [].slice.call(document.querySelectorAll('.post img'));
+  function frame(){ var vh = innerHeight;
+    lns.concat(posts).forEach(function(el){ var b = el.parentNode.getBoundingClientRect(); if (b.bottom < 0 || b.top > vh) return;
+      var q = (b.top + b.height / 2 - vh / 2) / (vh / 2 + b.height / 2);
+      el.style.setProperty(el.classList.contains('ln') ? '--ly' : '--py', (q * (el.classList.contains('ln') ? 40 : -18)).toFixed(1) + 'px'); });
+    requestAnimationFrame(frame); }
+  if (!calm) frame();
+})();
+</script>
+</body>
+</html>

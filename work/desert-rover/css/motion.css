@@ -1,0 +1,180 @@
+/* DESERT ROVER — motion
+   모든 모션은 Figma node-id([data-node-id])에 연결한다. 위치·크기·색은 건드리지 않고
+   opacity / transform / filter 만 움직인다. */
+
+/* ── 01 인트로 ─────────────────────────────────────────────
+   텍스트·로고·UI 없음: Figma의 "영상" 자리 표시 라벨은 숨긴다.
+   영상(assets/videos/intro.mp4)이 없으면 원본 이미지가 그대로 보인다. */
+[data-node-id="914:6641"] { display: none; }
+
+[data-node-id="914:6640"] {
+  opacity: 0;
+  transition: opacity 1600ms cubic-bezier(.22,.61,.36,1);
+}
+.is-loaded [data-node-id="914:6640"] { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-node-id="914:6640"] { opacity: 1; transition: none; }
+  .vslot { transition: none; }
+}
+
+
+/* ── 05 Device 지도: 내비게이션 주행 (js/route-nav.js) ── */
+.route-nav-clean { position: absolute; display: block; pointer-events: none; }
+.route-nav { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.route-nav path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.route-nav .rn-glow { stroke: #f2600a; stroke-width: 46; opacity: .6; filter: url(#rnGlow); }
+.route-nav .rn-line { stroke: #fb6c0b; stroke-width: 21; filter: url(#rnSoft); }
+.route-nav .rn-core { stroke: #fff0d5; stroke-width: 6; }
+.route-nav .rn-mark-glow { fill: #f26a0a; opacity: .55; filter: url(#rnMarkGlow); }
+.route-nav .rn-mark-edge { fill: none; stroke: #f6cfa2; stroke-width: 3; }
+.route-nav .rn-mark-core { fill: #fee6ca; }
+.route-nav .rn-label { fill: #f4efe8; font-family: 'Pretendard', 'Noto Sans KR', sans-serif; font-weight: 400; letter-spacing: 0; }
+
+/* ── 11 Mobile UI 마이크로 인터랙션 (js/mobile-ui.js) ── */
+.mui-layer { pointer-events: none; overflow: visible; }
+
+/* ── 03 문제 정의 텍스트: 어둡게 → 화면에 들어오면 밝아짐 (js/motion.js) ── */
+.tx-reveal { opacity: .18; transition: opacity 1400ms cubic-bezier(.22,.61,.36,1); }
+.tx-reveal.is-lit { opacity: 1; }
+
+/* ── 07 Pre-Drive 경로 설정 (js/predrive.js) ── */
+.pd-route { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.pd-route path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.pd-route .pd-glow { stroke: #ff620a; stroke-width: 6; filter: url(#pdGlow); }
+.pd-route .pd-core { stroke: #ffebd0; stroke-width: 2; }
+.pd-route .pd-sweep { stroke: #fff8ea; stroke-width: 5; filter: url(#pdSweep); opacity: 0; }
+.pd-rose { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.pd-flash { position: absolute; inset: 0; background: #fff6e8; opacity: 0; pointer-events: none; border-radius: 7px; }
+.pd-ripple { position: absolute; left: 50%; top: 50%; width: 220px; height: 220px; border-radius: 50%;
+  border: 2px solid rgba(255,246,232,.9); opacity: 0; pointer-events: none; }
+.pd-btn-off { position: absolute; inset: 0; pointer-events: none; border-radius: 7px;
+  background-color: #0d0a07;
+  background-image: linear-gradient(to bottom, rgba(42,26,14,0.92) 0%, rgba(20,14,9,0.95) 30%, rgba(16,13,8,0.96) 100%); }
+
+/* ── 08 Hazard Alert: 지도 위 위험 원이 부드럽게 깜빡이며 퍼지고, 「대체 경로 안내」는 누르라는 듯 빛남 ── */
+[data-node-id="914:6938"] > div { animation: hzPulse 2.4s ease-in-out infinite; transform-origin: 50% 50%; will-change: transform, opacity; }
+[data-node-id="914:6938"]::after {
+  content: ""; position: absolute; inset: 4%; border-radius: 50%; pointer-events: none;
+  border: 1.5px solid rgba(255,86,40,.85); box-shadow: 0 0 10px rgba(255,70,30,.5);
+  opacity: 0; animation: hzRing 2.4s cubic-bezier(.2,.6,.4,1) infinite;
+}
+[data-node-id="914:6952"] { animation: hzIcon 2.4s ease-in-out infinite; }
+@keyframes hzPulse {
+  0%, 100% { opacity: .45; transform: scale(.94); }
+  50%      { opacity: 1;   transform: scale(1.04); }
+}
+@keyframes hzRing {
+  0%   { transform: scale(.7);  opacity: 0; }
+  15%  { opacity: .9; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+@keyframes hzIcon {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(255,60,20,0)); opacity: .85; }
+  50%      { filter: drop-shadow(0 0 7px rgba(255,60,20,.8)); opacity: 1; }
+}
+
+[data-node-id="914:6915"] { animation: hzCta 1.8s ease-in-out infinite; }
+@keyframes hzCta {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,112,8,0);  border-color: #ed7008; filter: brightness(1); }
+  50%      { box-shadow: 0 0 16px 2px rgba(255,112,8,.6); border-color: #ffb15c; filter: brightness(1.35); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-node-id="914:6938"] > div, [data-node-id="914:6938"]::after, [data-node-id="914:6952"], [data-node-id="914:6915"] { animation: none; }
+}
+
+/* ── 01 인트로 영상 끝: 어두워지며 DESERT ROVER 로고가 왼→오로 드러남 (js/intro.js) ── */
+.intro-dim { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+.intro-logo {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  font-family: 'Bruno Ace SC', 'Pretendard', sans-serif; font-weight: 400; line-height: 1;
+  color: #f4f4f4; white-space: nowrap; opacity: 0; pointer-events: none;
+  text-shadow: 0 0 24px rgba(0,0,0,.25);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 40%, transparent 60%, transparent 100%);
+          mask-image: linear-gradient(90deg, #000 0%, #000 40%, transparent 60%, transparent 100%);
+  -webkit-mask-size: 250% 100%; mask-size: 250% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: 100% 0; mask-position: 100% 0;
+}
+
+/* ── 09 Main HUD: 유리창 HUD 안의 UI만 움직임 (js/hud-ui.js) ── */
+.hud-ui { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ── 푸터 TOP 버튼 (js/motion.js) ── 아트보드 좌표, Professor 줄 높이의 오른쪽 */
+.to-top {
+  position: absolute;
+  left: 1682px;
+  top: 31990px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.10);
+  color: #fff;
+  font-family: 'Onest', 'Pretendard', sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  letter-spacing: -0.3px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 50;
+  transition: background-color 300ms ease, transform 300ms ease;
+}
+.to-top:hover { background: rgba(255, 255, 255, 0.34); transform: translateY(-4px); }
+.to-top:active { transform: translateY(0) scale(0.96); }
+.to-top:focus-visible { outline: 2px solid #fcb24a; outline-offset: 4px; }
+
+/* ── 09 Adaptive HUD 영상 (914:7490 카드 + 914:7491 반사) ──
+   영상: adaptive-hud-high-speed-left-margin 2944×1152 (위 검은 띠 80px, 아래 81px).
+   2026-12-09 사용자 요청: UI 글자 크기를 아래 Safety Assist와 같게(카드 글자 높이 25.8 이미지 px), 아래로·오른쪽으로,
+   왼쪽 괄호·OASIS·SOFT SAND는 비스듬한 변에 잘리지 않게. → 0.61배 · left 108 · top 57.2 (이미지 px; 영상 위 끝 = 모양 위쪽 106)
+   오른쪽 괄호는 아트보드 오른쪽 끝(슬롯 x 1384) 밖으로 나가지만, 나침반·오른쪽 카드는 안에 들어옴.
+   이어서 사용자 요청으로 가로만 7% 좁힘(세로 0.61 · 가로 0.5673): left 118 → 왼쪽 괄호 안쪽 유지, 오른쪽 괄호도 다시 화면 안(x 1667).
+   → 슬롯 좌표(이미지가 cover로 0.84026배, 좌우 28.97px 잘림): left 70.18 · top 48.06 · 1403.33 × 590.47
+   영상 왼쪽 끝(이미지 x 108)과 모양 왼쪽 위(x 72) 사이 틈은 js/adaptive-hud.js가 영상 왼쪽 가장자리를 거울처럼 이어 그려 메운다.
+   숫자 덮어쓰기 좌표도 js/adaptive-hud.js와 같아야 한다. 모양은 원본 이미지의 알파로 잘라낸다. */
+[data-node-id="914:7490"],
+[data-node-id="914:7491"] [data-name="image 1809"] {
+  -webkit-mask: url(../../../desert-rover/assets/images/imgImage1807.webp) center / cover no-repeat;
+  mask: url(../../../desert-rover/assets/images/imgImage1807.webp) center / cover no-repeat;
+}
+[data-node-id="914:7491"] [data-name="image 1809"] {
+  -webkit-mask-image: url(../../../desert-rover/assets/images/imgImage1809.webp);
+  mask-image: url(../../../desert-rover/assets/images/imgImage1809.webp);
+}
+[data-node-id="914:7490"] > video.vslot,
+[data-node-id="914:7491"] video.vslot {
+  inset: auto !important;
+  left: 70.18px !important;
+  top: 48.06px !important;
+  width: 1403.33px !important;
+  height: 590.47px !important;
+  object-fit: fill !important;
+}
+
+/* ── 10 Safety Assist 영상 (914:7493 카드 + 914:7494 반사) ──
+   영상 3040×1216(위아래 검은 띠 92px)을 왜곡 없이 0.676배(이미지 px 기준)로 맞춤.
+   나침반 마름모·N·오른쪽 괄호·속도 42를 기준점으로 측정(가로 0.675~0.678, 세로 0.674) — 가운데 기준 위아래 오차 ±9px.
+   슬롯 좌표(이미지 2043×770이 cover로 0.84026배, 좌우 29px 잘림)로 환산: left 142.21 · top 18.60 · 1726.77 × 690.7.
+   영상 왼쪽 끝은 이미지 x 204부터라 사다리꼴 왼쪽 위 모서리가 비지만, 그 부분은 슬롯이 left -275px라 화면 밖. */
+[data-node-id="914:7493"],
+[data-node-id="914:7494"] [data-name="image 1811"] {
+  -webkit-mask: url(../../../desert-rover/assets/images/imgImage1810.webp) center / cover no-repeat;
+  mask: url(../../../desert-rover/assets/images/imgImage1810.webp) center / cover no-repeat;
+}
+/* 사용자 요청(2026-12-09): 왼쪽 OASIS·주의 카드가 화면에 잘 보이도록 오른쪽으로 당기고, 아래 계기판 볼록한 부분이 덜 보이게 아래로.
+   위쪽 검은 띠(영상 92px) 때문에 더 내리려면 위 끝을 마스크 위쪽(이미지 y 107)에 고정한 채 살짝 키움: 0.60 → 0.63.
+   슬롯이 left -275px라 이미지 x 362 왼쪽은 화면 밖 → 왼쪽 카드(영상 x 76)가 이미지 x 385에 오도록 left 337.
+   이미지 px: left 337 · top 49 (검은 띠 끝 107.0, 오른쪽 끝 2252 ≥ 1976)
+   → 슬롯: left 254.2 · top 41.17 · 1609.3 × 643.7 */
+[data-node-id="914:7493"] > video.vslot,
+[data-node-id="914:7494"] video.vslot {
+  inset: auto !important;
+  left: 254.2px !important;
+  top: 41.17px !important;
+  width: 1609.3px !important;
+  height: 643.7px !important;
+  object-fit: fill !important;
+}

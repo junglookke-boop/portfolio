@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공명체 共鳴體 — Joung Dahyeon</title>
+<meta name="description" content="산호백화로 조용해진 바다에 다시 울림이 번지는 뉴미디어 인터랙티브 전시 · 졸업작품 우수상 · 정다현 포트폴리오">
+<meta property="og:title" content="공명체 共鳴體 — Joung Dahyeon">
+<meta property="og:description" content="침묵하던 바다에 다시 울림이 번지는 순간">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,300;144,400&family=Inter+Tight:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
+<style>
+  /* Solito와 같은 체계: 1920 무대 × --s, 그리드 96 | 528 | 960 | 1392 | 1824, 반반(20px 사이) 둥근 판
+     색은 바다의 검정과 키워드 네 가지 색만 */
+  :root { --s:1; --bg:#fbfbfa; --fg:#121212; --sub:#8c8c8c; --line:#e4e4e1; --card:#f1f0ee;
+          --gro:"Inter Tight", Pretendard, -apple-system, sans-serif; }
+  html, body { margin:0; background:var(--bg); cursor:none; }
+  a, button { cursor:none !important; }
+  body { overflow-x:hidden; font-family:Pretendard, -apple-system, sans-serif; color:var(--fg); -webkit-font-smoothing:antialiased; }
+  img { display:block; }
+  .wrap { padding:0 calc(var(--s) * 96px); }
+  .lab { font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 16px); line-height:1.15; color:var(--fg); }
+  .lab.sub, .sub { color:var(--sub); }
+
+  /* ---------- 메뉴 (메인과 똑같이) ---------- */
+  #bar { position:fixed; left:0; right:0; top:0; height:calc(var(--s) * 120px); z-index:44; pointer-events:none; background:var(--bg); }
+  #nav { position:fixed; left:0; top:0; width:1920px; height:120px; transform-origin:0 0; z-index:45; pointer-events:none; mix-blend-mode:difference; }
+  #ui { position:absolute; inset:0; pointer-events:none; color:#fff; font-family:var(--gro);
+        font-size:16px; line-height:1.15; letter-spacing:0; text-transform:uppercase; -webkit-font-smoothing:antialiased; }
+  #ui .c { position:absolute; }
+  #ui a { color:inherit; text-decoration:none; pointer-events:auto; }
+  #ui a:hover, #ui a.hot { text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+  #dot { position:fixed; left:0; top:0; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%; background:#fff; mix-blend-mode:difference;
+         pointer-events:none; opacity:0; z-index:60; transition:opacity .25s, width .35s cubic-bezier(.2,.7,.2,1), height .35s cubic-bezier(.2,.7,.2,1), margin .35s cubic-bezier(.2,.7,.2,1); }
+  #dot.big { width:44px; height:44px; margin:-22px 0 0 -22px; }
+  #dot.drag { width:64px; height:64px; margin:-32px 0 0 -32px; }
+
+  .rise { opacity:0; transform:translateY(calc(var(--s) * 24px)) scale(1.015); filter:blur(10px);
+          transition:opacity 1.2s cubic-bezier(.2,.7,.2,1), transform 1.3s cubic-bezier(.2,.7,.2,1), filter 1.3s cubic-bezier(.2,.7,.2,1); }
+  .rise.in { opacity:1; transform:none; filter:blur(0); }
+
+  /* ---------- 머리 (Solito와 같은 짜임) ---------- */
+  #top { padding-top:calc(var(--s) * 220px); }
+  #top .back { display:inline-block; color:var(--sub); text-decoration:none; } #top .back:hover { color:var(--fg); }
+  #top .hd { display:grid; grid-template-columns:calc(var(--s) * 864px) calc(var(--s) * 432px) 1fr; align-items:end; margin-top:calc(var(--s) * 120px);
+             padding-bottom:calc(var(--s) * 40px); }
+  #top h1 { margin:0; font-weight:600; font-size:calc(var(--s) * 120px); line-height:1.1; letter-spacing:-0.05em; white-space:nowrap; }
+  #top h1 i { display:inline-block; font-style:normal; opacity:0; transform:translateY(.3em); filter:blur(12px);
+              transition:opacity 1s cubic-bezier(.2,.7,.2,1), transform 1.2s cubic-bezier(.2,.7,.2,1), filter 1.2s cubic-bezier(.2,.7,.2,1); }
+  #top h1.in i { opacity:1; transform:none; filter:blur(0); }
+  #top h1 i.sub { color:#b4b4b0; }
+  #top .d { margin:0; font-size:calc(var(--s) * 20px); line-height:1.55; letter-spacing:-0.01em; }
+  #top .meta { display:grid; grid-template-columns:auto auto; justify-content:end; column-gap:calc(var(--s) * 48px); row-gap:calc(var(--s) * 6px); text-align:right; }
+
+  /* ---------- 판 (모두 같은 둥근 모서리, 96~1824 안에서 반반) ---------- */
+  .stack { display:grid; gap:calc(var(--s) * 20px); }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:calc(var(--s) * 20px); }
+  .m { position:relative; overflow:hidden; border-radius:calc(var(--s) * 12px); background:var(--card); margin:0;
+       clip-path:inset(4% 4% 4% 4% round calc(var(--s) * 24px)); transition:clip-path 1.5s cubic-bezier(.2,.7,.2,1); }
+  .m.in { clip-path:inset(0 0 0 0 round calc(var(--s) * 12px)); }
+  .m > img { width:100%; height:100%; object-fit:cover; transform:translateY(var(--py, 0px)) scale(var(--sc, 1.12)); will-change:transform; }
+  .m.in > img { --sc:1.04; transition:transform 1.8s cubic-bezier(.2,.7,.2,1); }
+  .m.in.settled > img { transition:none; }
+  .ai { position:absolute; right:calc(var(--s) * 20px); bottom:calc(var(--s) * 18px); z-index:3; font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 13px);
+        color:#fff; padding:calc(var(--s) * 6px) calc(var(--s) * 11px); border-radius:99px; background:rgba(0,0,0,.3); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+
+  .sh { display:grid; grid-template-columns:calc(var(--s) * 432px) 1fr; padding:calc(var(--s) * 200px) 0 calc(var(--s) * 48px); }
+
+  /* ---------- 공명체: 깨어나는 산호 · 심벌 · 3D · 전시 · 굿즈 · 웹 ---------- */
+  #top h1 i.sub { color:inherit; }
+  .card { position:relative; overflow:hidden; border-radius:calc(var(--s) * 12px); background:var(--card); }
+  .card > .lab { position:absolute; left:calc(var(--s) * 32px); bottom:calc(var(--s) * 28px); z-index:2; }
+  .card > .lab.r { left:auto; right:calc(var(--s) * 32px); text-align:right; }
+  .card > .lab.t { top:calc(var(--s) * 28px); bottom:auto; }
+  .dark { background:#05070c; color:#fff; } .dark > .lab { color:#fff; } .dark > .lab.sub { color:#7d8696; }
+  .cover > img { width:100%; height:100%; object-fit:cover; display:block; }
+  .cap { display:grid; grid-template-columns:calc(var(--s) * 432px) 1fr; padding:calc(var(--s) * 28px) 0 calc(var(--s) * 120px); }
+  .cap p { margin:0; font-size:calc(var(--s) * 24px); line-height:1.5; letter-spacing:-0.02em; word-break:keep-all; }
+  .cap p small { display:block; margin-top:calc(var(--s) * 10px); font-size:calc(var(--s) * 16px); color:var(--sub); letter-spacing:0; }
+
+  /* 첫 화면: 하얀 산호 위를 손(마우스)이 지나가면 색이 깨어나고, 멈추면 다시 하얗게 */
+  .reef { aspect-ratio:1911 / 1063; background:#05070c; cursor:none; }
+  .reef img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .reef canvas { position:absolute; inset:0; width:100%; height:100%; }
+  .reef .say { position:absolute; left:50%; top:16%; transform:translateX(-50%); margin:0; z-index:2; text-align:center; color:#fff;
+               font-size:calc(var(--s) * 30px); letter-spacing:-0.02em; font-weight:500; text-shadow:0 2px 24px rgba(0,0,0,.5); transition:opacity .8s; pointer-events:none; }
+  .reef .say small { display:block; margin-top:calc(var(--s) * 10px); font-size:calc(var(--s) * 15px); font-weight:400; opacity:.7; font-family:var(--gro); text-transform:uppercase; letter-spacing:0; }
+  .reef.woke .say { opacity:0; }
+  .reef .meter { position:absolute; right:calc(var(--s) * 32px); bottom:calc(var(--s) * 28px); z-index:2; color:#fff; font-family:var(--gro); font-size:calc(var(--s) * 15px); text-align:right; }
+  .reef .meter b { display:block; font-family:"Fraunces", serif; font-weight:400; font-size:calc(var(--s) * 56px); line-height:1; letter-spacing:-0.02em; }
+  .reef .ring { position:absolute; left:0; top:0; z-index:3; width:calc(var(--s) * 120px); height:calc(var(--s) * 120px); margin:calc(var(--s) * -60px) 0 0 calc(var(--s) * -60px);
+                border:1px solid rgba(255,255,255,.6); border-radius:50%; pointer-events:none; opacity:0; transition:opacity .4s; }
+  .reef:hover .ring { opacity:1; }
+
+  /* 심벌: 올리면 기본형에서 산호가 자란다 */
+  .sym { aspect-ratio:854 / 760; display:flex; align-items:center; justify-content:center; }
+  .sym .st { position:relative; width:44%; aspect-ratio:1; }
+  .sym .st img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; transition:opacity .7s, transform 1s cubic-bezier(.2,.8,.2,1); }
+  .sym .st .g { opacity:0; transform:scale(.9); }
+  .sym:hover .st .b, .sym.grow .st .b { opacity:0; transform:scale(1.06); }
+  .sym:hover .st .g, .sym.grow .st .g { opacity:1; transform:none; }
+  .lgs { aspect-ratio:854 / 760; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:calc(var(--s) * 70px); }
+  .lgs img { width:58%; }
+
+  /* 키워드 네 개 + 콘셉트 이미지 */
+  .kw { display:grid; grid-template-columns:1fr 1fr; gap:calc(var(--s) * 20px); }
+  .kw div { border-radius:calc(var(--s) * 12px); background:var(--c); color:#fff; padding:calc(var(--s) * 32px); aspect-ratio:1 / .78; box-sizing:border-box;
+            display:flex; flex-direction:column; justify-content:space-between; transition:transform .6s cubic-bezier(.2,.8,.2,1); }
+  .kw div:hover { transform:translateY(calc(var(--s) * -8px)); }
+  .kw b { font-size:calc(var(--s) * 34px); font-weight:500; letter-spacing:-0.03em; }
+  .kw p { margin:0; font-size:calc(var(--s) * 17px); line-height:1.6; opacity:.92; word-break:keep-all; }
+  .kw .lab { color:#fff; opacity:.8; }
+  .concept { aspect-ratio:auto; }
+
+  /* 3D 요소: 올리면 살짝 떠오름 */
+  .three { display:grid; grid-template-columns:repeat(3, 1fr); gap:calc(var(--s) * 20px); }
+  .three figure { margin:0; }
+  .three .card { aspect-ratio:4 / 3; }
+  .three .card img { width:100%; height:100%; object-fit:cover; transition:transform 1s cubic-bezier(.2,.8,.2,1); }
+  .three .card:hover img { transform:scale(1.05); }
+  .three figcaption { display:flex; justify-content:space-between; gap:calc(var(--s) * 20px); padding:calc(var(--s) * 16px) 0 calc(var(--s) * 8px); font-size:calc(var(--s) * 17px); }
+  .three figcaption span:last-child { color:var(--sub); text-align:right; }
+  .wide { aspect-ratio:1728 / 760; }
+
+  /* 전시 */
+  .ex { display:grid; grid-template-columns:2fr 1fr 1fr; gap:calc(var(--s) * 20px); }
+  .ex .card { aspect-ratio:auto; height:calc(var(--s) * 760px); }
+
+  /* 웹사이트 */
+  .web { aspect-ratio:1728 / 620; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:calc(var(--s) * 30px); text-decoration:none; color:#fff; }
+  .web .bowl { width:calc(var(--s) * 120px); height:calc(var(--s) * 120px); border:1.5px solid rgba(255,255,255,.8); border-radius:50% 50% 46% 46%; position:relative; transition:transform .8s cubic-bezier(.2,.8,.2,1); }
+  .web .bowl::after { content:""; position:absolute; left:42%; top:52%; width:16%; height:10%; border-radius:50%; background:#ff8a3d; animation:swim 3.2s ease-in-out infinite; }
+  @keyframes swim { 0%, 100% { transform:translateX(-40%); } 50% { transform:translateX(40%) scaleX(-1); } }
+  .web:hover .bowl { transform:translateY(calc(var(--s) * 18px)) scale(1.08); }
+  .web p { margin:0; font-size:calc(var(--s) * 30px); letter-spacing:-0.02em; text-align:center; }
+  .web p small { display:block; margin-top:calc(var(--s) * 12px); font-size:calc(var(--s) * 16px); color:#7d8696; font-family:var(--gro); text-transform:uppercase; }
+  .two > * { min-width:0; }
+  .kw div { aspect-ratio:auto; min-height:calc(var(--s) * 330px); }
+  .lgs img { width:48%; }
+  /* ---------- 소개 · 크레딧 (Solito와 같은 짜임) ---------- */
+  .ov { display:grid; grid-template-columns:calc(var(--s) * 864px) 1fr; }
+  .ov .tx .lead { margin:0 0 calc(var(--s) * 48px); font-size:calc(var(--s) * 40px); font-weight:500; line-height:1.38; letter-spacing:-0.03em; word-break:keep-all; color:var(--fg); max-width:none; }
+  .ov .tx p { margin:0 0 calc(var(--s) * 22px); font-size:calc(var(--s) * 19px); line-height:1.8; color:#444; max-width:calc(var(--s) * 680px); word-break:keep-all; }
+  .ov dl { margin:0; display:grid; grid-template-columns:calc(var(--s) * 432px) 1fr; border-top:1px solid var(--line); }
+  .ov dt, .ov dd { margin:0; padding:calc(var(--s) * 18px) 0; border-bottom:1px solid var(--line); font-size:calc(var(--s) * 19px); line-height:1.55; }
+  .ov dt { font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 16px); color:var(--sub); }
+  .ov dd small { display:block; color:var(--sub); font-size:calc(var(--s) * 16px); }
+  .ov .tl { display:inline-flex; align-items:center; gap:calc(var(--s) * 8px); }
+  .ov .tl svg { width:calc(var(--s) * 17px); height:calc(var(--s) * 17px); fill:currentColor; }
+
+  /* ---------- 아래: 메인과 같은 푸터 ---------- */
+  #contact { margin-top:calc(var(--s) * 320px); padding:0 calc(var(--s) * 96px) calc(var(--s) * 44px); font-size:calc(var(--s) * 16px); line-height:1.6; }
+  #contact .nx { display:flex; justify-content:space-between; align-items:baseline; padding-bottom:calc(var(--s) * 160px); }
+  #contact .nx a { color:var(--fg); text-decoration:none; font-family:"Fraunces", serif; font-size:calc(var(--s) * 64px); line-height:1; letter-spacing:-0.01em; }
+  #contact .nx a:hover { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:8px; }
+  #contact .row2 { display:grid; grid-template-columns:calc(var(--s) * 432px) calc(var(--s) * 432px) calc(var(--s) * 432px) 1fr; align-items:start;
+                   border-top:1px solid var(--line); padding-top:calc(var(--s) * 28px); }
+  #contact .k { font-family:var(--gro); text-transform:uppercase; }
+  #contact .gray { color:var(--sub); }
+  #contact a { color:inherit; text-decoration:none; } #contact .row2 a:hover { text-decoration:underline; text-underline-offset:3px; }
+  #contact .r { text-align:right; }
+  #contact .foot { display:grid; grid-template-columns:1fr auto; margin-top:calc(var(--s) * 96px);
+                   font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 13px); color:var(--sub); }
+  #toast { position:fixed; left:50%; bottom:calc(var(--s) * 40px); transform:translate(-50%, 20px); opacity:0; z-index:70; pointer-events:none;
+           font-family:var(--gro); font-size:calc(var(--s) * 14px); background:var(--fg); color:#fff; padding:calc(var(--s) * 10px) calc(var(--s) * 18px); border-radius:99px;
+           transition:opacity .3s, transform .4s cubic-bezier(.2,.8,.2,1); }
+  #toast.on { opacity:1; transform:translate(-50%, 0); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ic-fg" viewBox="0 0 24 24"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.490-2.014-4.490-4.490S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></symbol></svg>
+
+
+<header id="top" class="wrap">
+  <a class="back lab rise" href="../../index.html#work">← Back to Work</a>
+  <div class="hd">
+    <h1 aria-label="공명체">공명체</h1>
+    <p class="d rise">산호백화로 조용해진 바다에,<br>다시 울림이 번지는 순간.</p>
+    <div class="meta lab rise"><span class="sub">Category</span><span>New Media · 3D</span><span class="sub">Team</span><span>8인 팀 작업</span><span class="sub">Award</span><span>졸업작품 우수상</span><span class="sub">Year</span><span>2026</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="card reef rise" id="reef">
+    <img src="img/reef-white.jpg" alt="백화된 산호초 3D 장면">
+    <canvas aria-hidden="true"></canvas>
+    <p class="say">손을 흔들어 산호를 깨워주세요<small>Move over the reef</small></p>
+    <span class="lab sub t" style="color:#9aa3b2">Interactive · 共鳴體</span>
+    <span class="lab sub" style="color:#9aa3b2">관심이 멈추면, 다시 백화가 시작됩니다</span>
+    <div class="meter"><b>0%</b>회복</div>
+    <span class="ring"></span>
+  </div>
+  <div class="cap rise"><span class="lab sub">00 — Experience</span><p>관람객이 손을 움직이면 하얗게 바랜 산호가 색과 소리, 진동을 되찾고, 관심이 멈추면 다시 백화가 시작됩니다. 전시의 이 경험을 웹에서도 마우스로 느껴 볼 수 있게 옮겨 보았습니다.</p></div>
+
+  <div class="sh" style="padding-top:0"><span class="lab sub rise">(01)</span><span class="lab rise">Symbol</span></div>
+  <div class="two rise">
+    <div class="card dark sym" id="sym"><div class="st"><img class="b" src="img/sym-1.png" alt="공명체 기본형 심벌"><img class="g" src="img/sym-2.png" alt="산호가 자란 공명체 심벌"></div>
+      <span class="lab sub t">Basic → Coral growth</span><span class="lab sub">Hover</span></div>
+    <div class="card dark lgs"><img src="img/logo-ko.png" alt="공명체 한글 로고"><img src="img/logo-hanja.png" alt="共鳴體 한자 로고"><span class="lab sub t">Logotype</span><span class="lab sub">한글 · 한자</span></div>
+  </div>
+  <div class="cap rise"><span class="lab sub">01 — Symbol</span><p>산호의 가지가 뻗어나가는 형태를 기하학적 구조로 단순화하고, 사각 픽셀과 곡선을 더해 디지털 환경과 생명력을 함께 담았습니다. 기본형에서 시작해 산호가 자라나듯 가지가 확장됩니다.<small>로고 타입은 가독성을 중심으로 획을 정돈하고, 사각 픽셀로 디지털 감각을 더했습니다</small></p></div>
+
+  <div class="sh" style="padding-top:0"><span class="lab sub rise">(02)</span><span class="lab rise">Concept</span></div>
+  <div class="two rise">
+    <div class="kw">
+      <div style="--c:#9d8cf2"><span class="lab">01</span><span><b>신비로움</b><p>깊은 청색의 여백과 수중 빛,<br>안개와 원근으로 만드는 깊이</p></span></div>
+      <div style="--c:#f2718e"><span class="lab">02</span><span><b>생동감</b><p>회복에 따라 늘어나는 색과 움직임,<br>생물마다 다른 유영 속도와 리듬</p></span></div>
+      <div style="--c:#1b58b0"><span class="lab">03</span><span><b>공명</b><p>손의 움직임이 빛·소리·진동으로 확장,<br>같은 위치의 변화가 감각적으로 연결</p></span></div>
+      <div style="--c:#3fc7c2"><span class="lab">04</span><span><b>회복과 공존</b><p>백화에서 색채로 이어지는 변화,<br>산호와 생물이 함께 살아나는 장면</p></span></div>
+    </div>
+    <div class="card dark cover concept"><img src="img/concept.jpg" alt="공명체 키 비주얼" loading="lazy"><span class="lab sub t">Key visual</span></div>
+  </div>
+  <div class="cap rise"><span class="lab sub">02 — Concept</span><p>정적에서 동적으로, 멈춘 바다가 점차 살아나는 변화. 미세한 반응에서 전체의 변화로, 작은 자극이 생태계 전반으로 번지도록 연출했습니다.</p></div>
+
+  <div class="sh" style="padding-top:0"><span class="lab sub rise">(03)</span><span class="lab rise">3D</span></div>
+  <div class="card dark cover wide rise"><img src="img/lineup.jpg" alt="해양생물 3D 라인업" loading="lazy"><span class="lab sub t" style="color:#fff">해양생물</span><span class="lab sub r" style="color:#fff">회복에 따라 개체 수 증가</span></div>
+  <div class="three" style="margin-top:calc(var(--s) * 20px)">
+    <figure class="rise"><div class="card"><img src="img/fish.jpg" alt="흰동가리 3D" loading="lazy"></div><figcaption><span>흰동가리</span><span>초기 시선 유도</span></figcaption></figure>
+    <figure class="rise"><div class="card"><img src="img/puffer.jpg" alt="복어 3D" loading="lazy"></div><figcaption><span>복어</span><span>회복률 50%에 등장</span></figcaption></figure>
+    <figure class="rise"><div class="card"><img src="img/split.jpg" alt="산호 3D" loading="lazy"></div><figcaption><span>산호</span><span>백화에서 색상 회복</span></figcaption></figure>
+    <figure class="rise"><div class="card"><img src="img/bg.jpg" alt="수중 배경 · 광원 3D" loading="lazy"></div><figcaption><span>수중 배경 · 광원</span><span>푸른 바다로 전환</span></figcaption></figure>
+    <figure class="rise"><div class="card"><img src="img/hand.jpg" alt="인터랙션 시각효과 3D" loading="lazy"></div><figcaption><span>인터랙션 시각효과</span><span>손동작에 따라 색이 번짐</span></figcaption></figure>
+    <figure class="rise"><a class="card dark cover" href="https://gongmyeong-ocean-review.iftaurrisitdo.chatgpt.site" target="_blank" rel="noopener" style="display:block"><img src="img/reef-color.jpg" alt="회복된 산호초" loading="lazy"></a><figcaption><span>회복된 바다</span><span>최종 장면</span></figcaption></figure>
+  </div>
+  <div class="cap rise"><span class="lab sub">03 — 3D</span><p>산호와 해양생물, 수중 배경과 광원까지 전시에 쓰인 3D 요소를 직접 만들었습니다. 생물마다 등장하는 시점과 역할을 정해, 회복이 진행될수록 바다가 붐비도록 설계했습니다.</p></div>
+
+  <div class="sh" style="padding-top:0"><span class="lab sub rise">(04)</span><span class="lab rise">Exhibition</span></div>
+  <div class="ex rise">
+    <div class="card cover"><img src="img/booth.jpg" alt="공명체 전시 부스 구성" loading="lazy"><span class="lab sub t">Booth</span></div>
+    <div class="card cover"><img src="img/usertest.jpg" alt="사용자 테스트" loading="lazy"><span class="lab sub t" style="color:#fff">User test</span></div>
+    <div class="card cover"><img src="img/final.jpg" alt="미디어월 최종 전시" loading="lazy"><span class="lab sub t" style="color:#fff">Final</span></div>
+  </div>
+  <div class="cap rise"><span class="lab sub">04 — Exhibition</span><p>판넬로 이해하고, 미디어월에서 체감하며, 굿즈와 웹으로 경험을 확장합니다. 블랙을 바탕으로 오묘한 포인트 컬러를 써서 깊은 바다의 분위기를 만들었습니다.<small>판넬 → 미디어월 → 굿즈 부스 · 미디어월 · Kinect · 진동 발판 · 스피커</small></p></div>
+
+  <div class="sh" style="padding-top:0"><span class="lab sub rise">(05)</span><span class="lab rise">Print &amp; Goods</span></div>
+  <div class="card dark cover rise" style="aspect-ratio:1634 / 1518"><img src="img/goods.jpg" alt="포스터 · 스티커 · 메시지 카드 · 티켓 · 스탬프 · 명함" loading="lazy"></div>
+  <div class="cap rise"><span class="lab sub">05 — Print &amp; Goods</span><p>백화 버전과 회복 버전의 포스터를 대비시켜 전시의 핵심 메시지를 보여주고, 스티커 · 메시지 카드 · 티켓 · 스탬프 · 명함까지 같은 아이덴티티로 묶었습니다.</p></div>
+
+  <div class="sh" style="padding-top:0"><span class="lab sub rise">(06)</span><span class="lab rise">Website</span></div>
+  <a class="card dark web rise" href="https://gongmyeong-ocean-review.iftaurrisitdo.chatgpt.site" target="_blank" rel="noopener"><span class="bowl"></span><p>어항을 눌러 바다로 들어가 보세요<small>Visit website ↗</small></p><span class="lab sub t">Web</span><span class="lab sub r">산호 이야기 · 전시 소개 · 캠페인</span></a>
+  <div class="cap rise"><span class="lab sub">06 — Website</span><p>전시 이후에도 관심이 이어지도록, 산호백화의 원인과 연결된 생명들, 복원 캠페인까지 살펴볼 수 있는 웹사이트를 디자인했습니다.</p></div>
+
+  <div class="sh" style="padding-top:0"><span class="lab sub rise">(07)</span><span class="lab rise">Overview</span></div>
+  <div class="ov">
+    <div class="tx rise">
+      <p class="lead">보는 문제에서,<br>경험하는 문제로.</p>
+      <p>산호가 색을 잃는다는 것은 하나의 풍경이 사라지는 것만이 아닙니다. 산호와 공생생물의 관계가 무너지면 산호초에 기대어 사는 수많은 생명의 환경이 함께 변하고, 그 영향은 결국 우리의 삶까지 이어집니다.</p>
+      <p>〈공명체〉는 산호백화로 조용해진 바다가 관람객의 움직임을 통해 다시 색과 소리, 진동을 되찾는 과정을 제안하는 인터랙티브 전시입니다.</p>
+    </div>
+    <div class="rise">
+      <dl>
+        <dt>Project</dt><dd>캡스톤 디자인 · 졸업작품<small>8인 팀 작업 · TEAM 42</small></dd>
+        <dt>Award</dt><dd>계원예술대학교 졸업작품 우수상</dd>
+        <dt>Role</dt><dd>웹디자인 · 3D 디자인 · 비주얼 디자인<small>비주얼 디자인 담당</small></dd>
+        <dt>Output</dt><dd>미디어월 인터랙티브 · 웹사이트<br>포스터 · 굿즈</dd>
+        <dt>Year</dt><dd>2026</dd>
+      </dl>
+    </div>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="nx"><span class="lab sub">Next</span><a href="../../index.html#work">All Work ↗</a></div>
+  <div class="row2">
+    <div class="k">Joung Dahyeon<br><span class="gray">Visual Designer</span></div>
+    <div><a href="mailto:junglookke@gmail.com?subject=%5B%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%5D%20%EB%AC%B8%EC%9D%98" class="mail">junglookke@gmail.com</a></div>
+    <div><a href="#">Instagram</a><br><a href="#">Behance</a></div>
+    <div class="r k"><a href="#top">Back to top ↑</a></div>
+  </div>
+  <div class="foot"><div>©2026 Joung Dahyeon</div><div>Portfolio</div></div>
+</footer>
+
+<div id="bar"></div>
+<div id="nav"><div id="ui">
+  <div class="c" style="left:96px; top:44px"><a href="../../index.html">Joung<br>Dahyeon</a></div>
+  <div class="c" style="left:528px; top:44px"><a href="../../index.html#about">[ About</a></div>
+  <div class="c" style="left:744px; top:44px"><a href="../../index.html#work" class="hot">[ Work</a></div>
+  <div class="c" style="left:1392px; top:44px">Visual<br>Designer ]</div>
+  <div class="c" style="left:1608px; top:44px"><a id="snd" role="button" tabindex="0" aria-pressed="false">Sound<br><span>Off</span></a></div>
+  <div class="c" style="right:96px; top:44px; text-align:right">Portfolio<br>©2026</div>
+</div></div>
+<div id="dot"></div>
+<div id="toast"></div>
+
+
+<script>
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.scrollTo(0, 0);
+(function(){
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fit(){ var s = document.documentElement.clientWidth / 1920; document.documentElement.style.setProperty('--s', s);
+    document.getElementById('nav').style.transform = 'scale(' + s + ')'; }
+  fit(); addEventListener('resize', fit);
+
+  // ---------- 커서 ----------
+  var dot = document.getElementById('dot');
+  addEventListener('pointermove', function(e){
+    dot.style.opacity = 1; dot.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
+    var t = e.target.closest ? e.target : document.body, cmp = !!t.closest('[data-cmp]');
+    dot.classList.toggle('drag', cmp);
+    dot.classList.toggle('big', !cmp && !!t.closest('a, button, .sym, .kw div, .three .card'));
+  });
+  addEventListener('pointerleave', function(){ dot.style.opacity = 0; });
+
+  // ---------- 소리 (메인과 같은 상태 공유) ----------
+  var sfx = { on:false, ctx:null, last:-1 };
+  function sfxInit(){ if (sfx.ctx) return; var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    sfx.ctx = new AC(); var lp = sfx.ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3800;
+    sfx.out = sfx.ctx.createGain(); sfx.out.gain.value = 0.55; lp.connect(sfx.out); sfx.out.connect(sfx.ctx.destination); sfx.lp = lp; }
+  function blip(kind){
+    if (!sfx.on || !sfx.ctx) return;
+    var c = sfx.ctx, t = c.currentTime; if (t - sfx.last < 0.085) return; sfx.last = t;
+    var base = kind === 'merge' ? 480 : 820, f0 = base * (0.85 + Math.random() * 0.3), f1 = f0 * (kind === 'merge' ? 1.9 : 2.4);
+    var dur = kind === 'merge' ? 0.12 : kind === 'click' ? 0.05 : 0.085, o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.7);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(sfx.lp); o.start(t); o.stop(t + dur + 0.02);
+  }
+  var snd = document.getElementById('snd');
+  function sndSet(v){ sfx.on = v; snd.querySelector('span').textContent = v ? 'On' : 'Off'; snd.setAttribute('aria-pressed', v);
+    try { localStorage.setItem('flex-sound', v ? '1' : '0'); } catch(e){}
+    if (v){ sfxInit(); sfx.ctx && sfx.ctx.resume(); sfx.last = -1; blip('click'); } }
+  snd.addEventListener('click', function(e){ e.preventDefault(); sndSet(!sfx.on); });
+  try { if (localStorage.getItem('flex-sound') === '1'){ snd.querySelector('span').textContent = 'On';
+    addEventListener('pointerdown', function f(){ removeEventListener('pointerdown', f); if (!sfx.on){ sfx.on = true; sfxInit(); sfx.ctx && sfx.ctx.resume(); } }); } } catch(e){}
+  addEventListener('click', function(e){ if (e.target.closest('a') && !e.target.closest('#snd')) blip('click'); }, true);
+
+  // ---------- 부드러운 스크롤 ----------
+  var sc = { y:scrollY, t:scrollY, on:false, lt:0 };
+  function maxY(){ return document.documentElement.scrollHeight - innerHeight; }
+  function glide(to){ sc.t = Math.max(0, Math.min(maxY(), to)); if (!sc.on){ sc.on = true; sc.y = scrollY; sc.lt = performance.now(); requestAnimationFrame(tick); } }
+  function tick(t){ var dt = Math.min(0.05, (t - sc.lt) / 1000); sc.lt = t; sc.y += (sc.t - sc.y) * (1 - Math.exp(-dt * 4.5));
+    if (Math.abs(sc.t - sc.y) < 0.4){ sc.y = sc.t; sc.on = false; } window.scrollTo(0, sc.y); if (sc.on) requestAnimationFrame(tick); }
+  if (!calm){
+    addEventListener('wheel', function(e){ if (e.ctrlKey) return; e.preventDefault();
+      var d = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1); glide((sc.on ? sc.t : scrollY) + d * 0.8); }, { passive:false });
+    addEventListener('scroll', function(){ if (!sc.on){ sc.y = sc.t = scrollY; } });
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){ a.addEventListener('click', function(e){
+    var h = a.getAttribute('href'); if (h === '#'){ e.preventDefault(); return; }
+    var el = document.querySelector(h); if (!el) return; e.preventDefault(); glide(el.getBoundingClientRect().top + scrollY); }); });
+
+  var toast = document.getElementById('toast');
+  function say(msg){ toast.textContent = msg; toast.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(function(){ toast.classList.remove('on'); }, 1600); }
+  document.querySelectorAll('a.mail').forEach(function(a){ a.addEventListener('click', function(){
+    var addr = a.textContent.trim(); if (a.dataset.busy) return;
+    try { navigator.clipboard && navigator.clipboard.writeText(addr).catch(function(){}); } catch(e){}
+    a.dataset.busy = '1'; a.textContent = '주소 복사됨 ✓'; setTimeout(function(){ a.textContent = addr; delete a.dataset.busy; }, 1800); }); });
+
+
+  // ---------- 제목 ----------
+  var h1 = document.querySelector('#top h1'), hn = 0;
+  h1.innerHTML = h1.textContent.split('').map(function(c){ return '<i style="transition-delay:' + (0.06 * hn++ + 0.15) + 's">' + c + '</i>'; }).join('');
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ h1.classList.add('in'); }); });
+
+  // ---------- 보이면 등장 ----------
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin:'0px 0px -12% 0px' });
+  document.querySelectorAll('.rise').forEach(function(el){ io.observe(el); });
+
+  // ---------- 심벌: 화면에 들어오면 한 번 자라 보인다 ----------
+  (function(){ var s = document.getElementById('sym'), seen = false;
+    new IntersectionObserver(function(es){ if (es[0].isIntersecting && !seen){ seen = true; setTimeout(function(){ s.classList.add('grow'); setTimeout(function(){ s.classList.remove('grow'); }, 1800); }, 700); } }, { threshold:.5 }).observe(s);
+  })();
+
+  // ---------- 산호: 손이 지나간 자리만 색이 깨어나고, 멈추면 천천히 다시 하얗게 ----------
+  (function(){
+    var box = document.getElementById('reef'), cv = box.querySelector('canvas'), ctx = cv.getContext('2d'),
+        ring = box.querySelector('.ring'), meter = box.querySelector('.meter b'),
+        col = new Image(), mk = document.createElement('canvas'), mx = mk.getContext('2d'),
+        W = 0, H = 0, MW = 192, MH = 112, pts = [], last = null, idle = 0, vis = false, t = 0, pct = 0;
+    col.src = 'img/reef-color.jpg';
+    mk.width = MW; mk.height = MH;
+    function size(){ var b = box.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.5); W = cv.width = Math.round(b.width * d); H = cv.height = Math.round(b.height * d); }
+    size(); addEventListener('resize', size);
+    new IntersectionObserver(function(es){ vis = es[0].isIntersecting; }).observe(box);
+    function dab(x, y, k){ // x, y: 0..1
+      var g = mx.createRadialGradient(x * MW, y * MH, 0, x * MW, y * MH, 15 * k);
+      g.addColorStop(0, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      mx.fillStyle = g; mx.fillRect(0, 0, MW, MH); }
+    function add(x, y, k){ if (last){ var dx = x - last[0], dy = y - last[1], n = Math.min(12, Math.ceil(Math.hypot(dx * MW, dy * MH) / 4));
+        for (var i = 1; i <= n; i++) dab(last[0] + dx * i / n, last[1] + dy * i / n, k); } else dab(x, y, k); last = [x, y]; }
+    box.addEventListener('pointermove', function(e){ var b = box.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+      ring.style.transform = 'translate(' + (e.clientX - b.left) + 'px,' + (e.clientY - b.top) + 'px)';
+      add(x, y, 1); idle = 0; if (!box.classList.contains('woke')){ box.classList.add('woke'); blip('split'); } });
+    box.addEventListener('pointerleave', function(){ last = null; });
+    function frame(){
+      requestAnimationFrame(frame); if (!vis || !col.complete) return; t++; idle++;
+      // 가만두면 보이지 않는 손이 천천히 한 바퀴 (처음 보는 사람도 알 수 있게)
+      if (idle > 150 && !calm){ var a = t / 140; add(.5 + Math.cos(a) * .34, .58 + Math.sin(a * 2) * .16, .8); } else if (idle === 150) last = null;
+      // 관심이 멈추면 다시 백화
+      mx.globalCompositeOperation = 'destination-out'; mx.fillStyle = 'rgba(0,0,0,.012)'; mx.fillRect(0, 0, MW, MH); mx.globalCompositeOperation = 'source-over';
+      ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, W, H); ctx.drawImage(col, 0, 0, W, H);
+      ctx.globalCompositeOperation = 'destination-in'; ctx.drawImage(mk, 0, 0, W, H);
+      if (t % 12 === 0){ var d = mx.getImageData(0, 0, MW, MH).data, s = 0; for (var i = 3; i < d.length; i += 16) s += d[i];
+        var p = Math.min(100, Math.round(s / (d.length / 16) / 255 * 160)); if (p !== pct){ pct = p; meter.textContent = p + '%'; } }
+    }
+    frame();
+  })();
+})();
+</script>
+</body>
+</html>
