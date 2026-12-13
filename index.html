@@ -207,6 +207,10 @@
   #bar { position:fixed; left:0; right:0; top:0; height:calc(var(--s) * 120px); z-index:44; pointer-events:none; background:var(--bg);
          opacity:0; transition:opacity .45s ease; }
   #bar.on { opacity:1; }
+  /* 사파리·아이폰(웹킷): 물방울 위에 겹친 반전·유리 효과가 매 장면을 무겁게 해서, 메인에서만 끈다 */
+  html.wk #cue { -webkit-backdrop-filter:none; backdrop-filter:none; background:rgba(255,255,255,.88); }
+  html.wk.onhero #nav { mix-blend-mode:normal; }
+  html.wk.onhero #ui { color:#121212; }
   #nav { position:fixed; left:0; top:0; width:1920px; height:120px; transform-origin:0 0; z-index:45; pointer-events:none; mix-blend-mode:difference; }
   #ui { position:absolute; inset:0; pointer-events:none; color:#fff; font-family:var(--gro);
         font-size:16px; line-height:1.15; letter-spacing:0; text-transform:uppercase; -webkit-font-smoothing:antialiased; }
@@ -1012,7 +1016,9 @@ void main(){
   // 물결 모양(바깥으로 미는 방향 + 몇 겹의 고리)은 한 번만 그려 두고, 크기·세기만 바꿔 가며 SVG 필터로 글자를 휜다.
   var RP = (function(){
     var NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('type');
-    if (!svg || matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+    // 사파리·아이폰은 SVG 물결 필터를 CPU로 그려 화면이 1초에 한 장 수준으로 멈춘다 → 웹킷에서는 끈다
+    var wk = (/AppleWebKit/.test(navigator.userAgent) && !/Chrome\/|Chromium|Firefox/.test(navigator.userAgent)) || /iP(hone|ad|od)/.test(navigator.userAgent);
+    if (!svg || wk || matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
     var S = 256, c = document.createElement('canvas'); c.width = c.height = S;
     var x2 = c.getContext('2d'), im = x2.createImageData(S, S), d = im.data;
     for (var y = 0; y < S; y++) for (var x = 0; x < S; x++){
@@ -1204,6 +1210,9 @@ void main(){
   }
 
   // ---------- 그리기 + 해상도 자동 조절 ----------
+  var WK = (/AppleWebKit/.test(navigator.userAgent) && !/Chrome\/|Chromium|Firefox/.test(navigator.userAgent)) || /iP(hone|ad|od)/.test(navigator.userAgent);
+  if (WK) document.documentElement.classList.add('wk');
+  var onHero = null;
   var last = performance.now(), ft = 0.016, fc = 0, lastAdj = 0, edgeDone = false, calDone = false, drops = 0;
   // 이 컴퓨터의 그래픽 성능을 실제로 재서 (한 장 그리는 데 걸리는 시간) 알맞은 해상도를 고른다
   function calibrate(){
@@ -1234,7 +1243,9 @@ void main(){
 
     // 메인이 화면 밖이면 그리지 않는다 (스크롤이 가볍게)
     th += (thT - th) * Math.min(1, dt * 5);
-    if (hero.getBoundingClientRect().bottom > 0) draw();
+    var hb = hero.getBoundingClientRect().bottom;
+    if (WK){ var oh = hb > 120 * SCALE; if (oh !== onHero){ onHero = oh; document.documentElement.classList.toggle('onhero', oh); } }
+    if (hb > 0) draw();
     requestAnimationFrame(frame);
   }
   function draw(){
