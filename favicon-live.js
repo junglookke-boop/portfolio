@@ -6,7 +6,7 @@
   function ss(a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
 
   // t: 시간(ms), ctx: 그릴 캔버스, N: 한 변 픽셀
-  function draw(t, ctx, N, R) {
+  function draw(t, ctx, N, R, dk) {   // dk: 어두운 탭용 (흰 외곽선)
     var img = ctx.createImageData(N, N), d = img.data, T = t * 0.001;
     var cx = 0.5, cy = 0.5 + 0.015 * Math.sin(T * 1.05);              // 아주 천천히 떠올랐다 내려옴
     // 숨 쉬듯 말랑하게: 가로로 눌렸다가 세로로 늘어난다 (약 3초 한 번)
@@ -42,9 +42,13 @@
       var bright = Math.min(1, hl * 1.1 + hl2);
       var val = (1 - dark) * (1 - bright) + bright;      // 0 검정 ~ 1 흰색
       var alpha = q < 1 ? 1 : Math.max(ss(1.1, 0.97, q), halo);
+      if (dk) {
+        // 어두운 바탕: 테두리 바깥에 또렷한 흰 링 + 은은한 흰 번짐
+        var ring = Math.exp(-Math.pow((q - 1.0) / (0.045 + px1 * 0.8 / R), 2));
+        var glow = q > 1 ? Math.exp(-Math.pow((q - 1) / 0.12, 2)) * 0.35 : 0;
+        if (q >= 0.97) { var wa = Math.max(ring, glow); val = val * (1 - ring) + ring; alpha = Math.max(q < 1 ? 1 : 0, wa); }
+      } else if (q >= 1) val = Math.min(val, 0.55 + 0.4 * (1 - rim));   // 바깥 번짐은 회색 빛
       if (alpha <= 0.003) { d[i + 3] = 0; continue; }
-      // 바깥 번짐은 회색 빛
-      if (q >= 1) val = Math.min(val, 0.55 + 0.4 * (1 - rim));
       d[i] = d[i + 1] = d[i + 2] = Math.round(255 * Math.max(0.05, Math.min(1, val)));
       d[i + 3] = Math.round(255 * alpha);
     }
@@ -57,7 +61,8 @@
   var N = 64, cv = document.createElement('canvas'); cv.width = cv.height = N;
   var ctx = cv.getContext('2d'); if (!ctx) return;
   var link = document.createElement('link'); link.rel = 'icon'; link.type = 'image/png';
-  function frame() { draw(performance.now(), ctx, N); link.href = cv.toDataURL('image/png'); }
+  var dq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  function frame() { draw(performance.now(), ctx, N, 0, dq && dq.matches); link.href = cv.toDataURL('image/png'); }
   // 초당 약 11장. 탭이 뒤로 가면 브라우저가 알아서 1초에 한 번으로 줄인다
   function start() {
     document.querySelectorAll('link[rel="icon"]').forEach(function (l) { l.remove(); });
