@@ -743,14 +743,35 @@ void main(){
   }
   // 글자 잉크(실제 획)가 왼쪽 끝부터 오른쪽 끝까지 꽉 차게, 아래에 안착 — 어디도 잘리지 않는다
   var TEXT_BOTTOM = 40;   // 글자 아래 여백 (무대 px)
+  // 글자 잉크의 실제 끝(왼쪽·오른쪽·아래)을 픽셀로 잰다.
+  // (사파리는 measureText의 actualBoundingBoxLeft를 0으로 돌려줘서, 그 값을 쓰면 왼쪽이 비고 글자가 작아진다)
+  var inkCache = {};
+  function inkBox(f){
+    var key = f.css + f.w + (f.stretch || '') + word(f);
+    if (inkCache[key]) return inkCache[key];
+    var S = 400, c = document.createElement('canvas'), x = c.getContext('2d');
+    setFont(x, f, S);
+    var adv = x.measureText(word(f)).width;
+    c.width = Math.ceil(adv + S * 2); c.height = Math.ceil(S * 2);
+    var ox = S, oy = Math.round(S * 1.3);
+    setFont(x, f, S); x.textBaseline = 'alphabetic'; x.fillStyle = '#000'; x.fillText(word(f), ox, oy);
+    var d = x.getImageData(0, 0, c.width, c.height).data, cw = c.width, ch = c.height;
+    var minX = cw, maxX = -1, maxY = -1;
+    for (var yy = 0; yy < ch; yy++) for (var xx = 0; xx < cw; xx++){
+      if (d[(yy * cw + xx) * 4 + 3] > 100){ if (xx < minX) minX = xx; if (xx > maxX) maxX = xx; if (yy > maxY) maxY = yy; }
+    }
+    var r = (maxX < 0) ? null : { l:(ox - minX) / S, r:(maxX + 1 - ox) / S, d:(maxY + 1 - oy) / S };
+    if (r) inkCache[key] = r;
+    return r;
+  }
   function layoutText(){
-    var f = FONTS[font], bleed = -2;
-    setFont(ix, f, 100);
-    var m = ix.measureText(word(f));
-    var px = 100 * (W + bleed * 2) / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight);
-    setFont(ix, f, px);
-    m = ix.measureText(word(f));
-    return { f:f, px:px, x:m.actualBoundingBoxLeft - bleed, y:H - TEXT_BOTTOM - m.actualBoundingBoxDescent };
+    var f = FONTS[font], bleed = -2, b = inkBox(f);
+    if (!b){                                   // 혹시 잴 수 없으면 예전 방식
+      setFont(ix, f, 100); var m = ix.measureText(word(f));
+      b = { l:m.actualBoundingBoxLeft / 100, r:m.actualBoundingBoxRight / 100, d:m.actualBoundingBoxDescent / 100 };
+    }
+    var px = (W + bleed * 2) / (b.l + b.r);
+    return { f:f, px:px, x:b.l * px - bleed, y:H - TEXT_BOTTOM - b.d * px };
   }
   function paintText(c, k, fg, L){
     c.setTransform(k,0,0,k,0,0);
@@ -787,7 +808,7 @@ void main(){
   function pickFont(i){ font = i; drawInk(); }
   pickFont(font);
   if (document.fonts && document.fonts.load){
-    Promise.all(FONTS.map(function(f){ return document.fonts.load((f.stretch ? f.stretch + ' ' : '') + f.w + ' 100px ' + f.css, 'FLEXIBLE Flexible'); })).then(function(){ drawInk(); }).catch(function(){});
+    Promise.all(FONTS.map(function(f){ return document.fonts.load((f.stretch ? f.stretch + ' ' : '') + f.w + ' 100px ' + f.css, 'FLEXIBLE Flexible'); })).then(function(){ inkCache = {}; drawInk(); }).catch(function(){});
   }
   setRes();
   addEventListener('resize', function(){ fit(); setRes(); });
