@@ -962,7 +962,7 @@ void main(){
   });
 
   // ---------- 물방울 소리 ----------
-  // 파일 없이 브라우저에서 바로 만드는 작은 '뽁' 소리. 기본은 꺼짐, 켜면 기억한다.
+  // 파일 없이 브라우저에서 바로 만드는 작은 '뽁' 소리. 처음엔 켜짐으로 시작한다.
   var sfx = { on:false, ctx:null, out:null, last:-1, poke:-9, pair:{} };
   var sndBtn = document.getElementById('snd');
   function sfxInit(){
@@ -1007,10 +1007,23 @@ void main(){
   }
   sndBtn.addEventListener('click', function(e){ e.preventDefault(); sndSet(!sfx.on); });
   sndBtn.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); sndSet(!sfx.on); } });
-  try { if (localStorage.getItem('flex-sound') === '1'){   // 켜 둔 적 있으면: 첫 클릭 때 다시 켠다 (브라우저 자동재생 규칙)
-    sndBtn.querySelector('span').textContent = 'On';
-    addEventListener('pointerdown', function first(){ removeEventListener('pointerdown', first); if (!sfx.on) { sfx.on = true; sfxInit(); sfx.ctx && sfx.ctx.resume(); } });
-  } } catch(e){}
+  // 처음 들어오면 어느 브라우저든 소리 켜짐으로 시작한다.
+  // (브라우저 규칙상 실제 소리는 화면을 한 번 누르거나·터치하거나·키를 누른 순간부터 나온다)
+  sfx.on = true;
+  sndBtn.querySelector('span').textContent = 'On';
+  sndBtn.setAttribute('aria-pressed', 'true');
+  try { sfxInit(); if (sfx.ctx && sfx.ctx.state !== 'running') sfx.ctx.resume().catch(function(){}); } catch(e){}
+  var unlockEv = ['pointerdown', 'touchstart', 'touchend', 'mousedown', 'click', 'keydown'];
+  function unlock(){
+    if (!sfx.ctx) sfxInit();
+    if (sfx.ctx && sfx.ctx.state !== 'running') sfx.ctx.resume().catch(function(){});
+    if (sfx.ctx && !sfx.primed){                       // 아이폰: 무음 한 번을 재생해야 소리가 풀린다
+      sfx.primed = true;
+      try { var b = sfx.ctx.createBuffer(1, 1, 22050), src = sfx.ctx.createBufferSource(); src.buffer = b; src.connect(sfx.ctx.destination); src.start(0); } catch(e){}
+    }
+    if (sfx.ctx && sfx.ctx.state === 'running') unlockEv.forEach(function(n){ removeEventListener(n, unlock, true); });
+  }
+  unlockEv.forEach(function(n){ addEventListener(n, unlock, true); });
   // 거품끼리 붙었다 떨어지는 순간을 찾아 소리를 낸다 (사용자가 움직일 때만)
   function sfxContacts(live){
     var snd = sfx.on && sfx.ctx;   // 소리는 켰을 때만, 물결은 항상

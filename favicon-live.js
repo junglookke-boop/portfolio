@@ -6,13 +6,13 @@
   function ss(a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
 
   // t: 시간(ms), ctx: 그릴 캔버스, N: 한 변 픽셀
-  function draw(t, ctx, N) {
+  function draw(t, ctx, N, R) {
     var img = ctx.createImageData(N, N), d = img.data, T = t * 0.001;
     var cx = 0.5, cy = 0.5 + 0.015 * Math.sin(T * 1.05);              // 아주 천천히 떠올랐다 내려옴
     // 숨 쉬듯 말랑하게: 가로로 눌렸다가 세로로 늘어난다 (약 3초 한 번)
     var sq = 0.075 * Math.sin(T * 2.1), sa = 0.6;
     var ca = Math.cos(sa), sn = Math.sin(sa);
-    var R = 0.36;
+    R = R || 0.41;                                       // 방울 반지름 (칸 대비)
     var px1 = 1 / N;
     for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
       var u0 = (x + 0.5) / N - cx, v0 = (y + 0.5) / N - cy, i = (y * N + x) * 4;
