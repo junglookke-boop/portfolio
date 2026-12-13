@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Joung Dahyeon — Portfolio 2026</title>
+<link rel="icon" href="img/favicon-64.png" sizes="64x64" type="image/png"><script src="favicon-live.js" defer></script><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="description" content="비주얼 디자이너 정다현의 포트폴리오 — Adapt with Flexibility, Design with Identity.">
 <meta property="og:title" content="Joung Dahyeon — Portfolio 2026">
 <meta property="og:description" content="비주얼 디자이너 정다현의 포트폴리오">
@@ -42,7 +43,7 @@
   #concept .tag span { display:block; will-change:transform; }
   /* 제목을 누르면 설명 속 단어가 커지며 옆 글자를 밀어냈다가, 글자가 돌아올 때 같이 줄어든다 */
   #concept .txt .em { font-size:1em; transition:font-size .6s cubic-bezier(.2,.8,.2,1), color .4s; }
-  #concept .txt .em.big { font-size:2.1em; color:var(--fg); font-weight:500; letter-spacing:-0.02em; }
+  #concept .txt .em.big { font-size:1.7em; color:var(--fg); font-weight:500; letter-spacing:-0.02em; }
   /* (CLICK) 안내 */
   #concept .tag .l1, #concept .tag .l2 { position:relative; }
   #concept .tag .ck { position:absolute; left:0; top:calc(var(--s) * -18px); font-family:var(--gro); font-style:normal; text-transform:uppercase;
@@ -172,6 +173,15 @@
   #contact .k { font-family:var(--gro); text-transform:uppercase; }
   #contact a { color:inherit; text-decoration:none; } #contact a:hover { text-decoration:underline; text-underline-offset:3px; }
   #contact .r { text-align:right; }
+  /* 아직 연결 안 한 SNS: 누르면 옆에 작게 '준비 중' */
+  #contact a.soon { position:relative; }
+  #contact a.soon::after { content:"아직 연결 전이에요"; position:absolute; left:calc(100% + 10px); top:50%; transform:translate(-4px,-50%);
+    white-space:nowrap; font-family:Pretendard, -apple-system, sans-serif; text-transform:none; font-size:calc(var(--s) * 12px); color:var(--sub);
+    opacity:0; transition:opacity .3s, transform .3s; pointer-events:none; }
+  #contact a.soon.say::after { opacity:1; transform:translate(0,-50%); }
+  #contact a.soon:hover { text-decoration:none; }
+  /* 날짜·시간: Back to top 밑에 작게, 초까지 */
+  #clk { font-size:calc(var(--s) * 13px); font-variant-numeric:tabular-nums; letter-spacing:.02em; }
   #contact .foot { display:grid; grid-template-columns:1fr auto; margin-top:calc(var(--s) * 96px);
                    font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 13px); color:var(--sub); }
   /* 스크롤 안내: 가운데 아래, 물방울이 선을 타고 내려간다 */
@@ -211,7 +221,30 @@
   #dot { position:fixed; left:0; top:0; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%; background:#fff; mix-blend-mode:difference;
          pointer-events:none; opacity:0; z-index:60; transition:opacity .25s, width .35s cubic-bezier(.2,.7,.2,1), height .35s cubic-bezier(.2,.7,.2,1), margin .35s cubic-bezier(.2,.7,.2,1); }
   #dot.big { width:44px; height:44px; margin:-22px 0 0 -22px; }
-</style>
+
+  /* PDF 미리보기: 뒤는 노이즈 낀 어둠, 오른쪽 절반에 화면 높이 그대로 PDF, 위에 다운로드 / 닫기 */
+  #pv { position:fixed; inset:0; z-index:9000; cursor:auto; visibility:hidden; transition:visibility 0s .5s; }
+  #pv.on { visibility:visible; transition:none; }
+  #pv * { cursor:auto; } #pv a, #pv button { cursor:pointer; }
+  #pv .dim { position:absolute; inset:0; background:rgba(14,14,14,.55); backdrop-filter:blur(6px) grayscale(.4); -webkit-backdrop-filter:blur(6px) grayscale(.4); opacity:0; transition:opacity .45s; }
+  #pv .dim::after { content:""; position:absolute; inset:-50%; opacity:.22; mix-blend-mode:overlay; pointer-events:none;
+        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.2 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        animation:pvN .9s steps(6) infinite; }
+  @keyframes pvN { 0%{transform:translate(0,0)} 20%{transform:translate(-6%,4%)} 40%{transform:translate(5%,-7%)} 60%{transform:translate(-3%,8%)} 80%{transform:translate(7%,2%)} 100%{transform:translate(0,0)} }
+  #pv.on .dim { opacity:1; }
+  #pv .pane { position:absolute; top:0; right:0; width:50vw; height:100vh; display:flex; flex-direction:column; background:#f6f6f6; box-shadow:-30px 0 80px rgba(0,0,0,.25);
+        transform:translateX(100%); transition:transform .6s cubic-bezier(.2,.8,.2,1); }
+  #pv.on .pane { transform:none; }
+  #pv .bar { flex:none; display:flex; align-items:center; justify-content:space-between; height:64px; padding:0 20px 0 28px; color:#121212; font-family:Pretendard, sans-serif; border-bottom:1px solid #dedede; }
+  #pv .bar b { font-weight:500; font-size:15px; }
+  #pv .bar div { display:flex; gap:8px; }
+  #pv .bar a, #pv .bar button { display:inline-flex; align-items:center; height:36px; padding:0 16px; border:1px solid #121212; border-radius:999px; background:transparent; color:#121212;
+        font:500 12px/1 Pretendard, sans-serif; text-decoration:none; text-transform:uppercase; letter-spacing:.04em; transition:background .25s, color .25s; }
+  #pv .bar a { background:#121212; color:#f6f6f6; }
+  #pv .bar a:hover { background:transparent; color:#121212; } #pv .bar button:hover { background:#121212; color:#f6f6f6; }
+  #pv .doc { flex:1; min-height:0; background:#e9e9e9; }
+  #pv iframe { width:100%; height:100%; border:0; display:block; }
+</style></style>
 </head>
 <body>
 <!-- 툴 아이콘: Simple Icons (CC0) -->
@@ -248,8 +281,8 @@
         <div><dt>E-mail</dt><dd><a href="mailto:junglookke@gmail.com?subject=%5B%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%5D%20%EB%AC%B8%EC%9D%98" class="mail" title="메일 보내기">junglookke@gmail.com</a></dd></div>
       </dl>
       <div class="dl">
-        <a href="files/JoungDahyeon_Resume.pdf" target="_blank" rel="noopener"><span>Resume<small>이력서 PDF</small></span><i>↗</i></a>
-        <a href="files/JoungDahyeon_CoverLetter.pdf" target="_blank" rel="noopener"><span>Cover Letter<small>자기소개서 PDF</small></span><i>↗</i></a>
+        <a href="files/JoungDahyeon_Resume.pdf" target="_blank" rel="noopener" data-pdf="이력서" data-name="정다현_이력서.pdf"><span>Resume<small>이력서 PDF</small></span><i>↗</i></a>
+        <a href="files/JoungDahyeon_CoverLetter.pdf" target="_blank" rel="noopener" data-pdf="자기소개서" data-name="정다현_자기소개서.pdf"><span>Cover Letter<small>자기소개서 PDF</small></span><i>↗</i></a>
       </div>
     </div>
     <div class="cv rise">
@@ -313,13 +346,13 @@
   </div>
 </section>
 
-<!-- ⑤ Contact -->
+<!-- ⑤ Contact --><!-- ⑤ Contact -->
 <footer id="contact" class="sec">
   <div class="row">
     <div class="k">Joung Dahyeon<br><span class="gray">Visual Designer</span></div>
     <div><a href="mailto:junglookke@gmail.com?subject=%5B%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%5D%20%EB%AC%B8%EC%9D%98" class="mail" title="메일 보내기">junglookke@gmail.com</a></div>
-    <div><a href="#">Instagram</a><br><a href="#">Behance</a></div>
-    <div class="r k"><a href="#hero">Back to top ↑</a></div>
+    <div><a href="#" class="soon">Instagram</a><br><a href="#" class="soon">Behance</a></div>
+    <div class="r k"><a href="#hero">Back to top ↑</a><br><span id="clk" class="gray"></span></div>
   </div>
   <div class="foot"><div>©2026 Joung Dahyeon</div><div>Portfolio</div></div>
 </footer>
@@ -409,6 +442,7 @@ float map(vec3 p){
     vec4 b = uB[i];
     if (b.w < 0.002) continue;
     vec3 q = w - b.xyz;
+    if (length(q) * 0.75 - b.w > d + uK) continue;   // 확실히 멀리 있는 방울만 계산 생략 (모양은 그대로)
     vec3 v = uV[i].xyz;
     float sp = length(v);
     if (sp > 0.02){
@@ -523,14 +557,26 @@ vec4 render(vec2 frag){
   if (h > 0.0){
     h = sqrt(h);
     float t = max(-bb - h, 0.0), tEnd = -bb + h;
+    // 방울마다 (늘어남·흐름·합쳐짐 여유를 더한) 구와 만나는 구간을 모아, 그 사이만 걷는다
+    float ts = 1e5, te = -1e5, mg = uK + 0.5 * uWarp + 0.03;
+    for (int i=0; i<N; i++){
+      vec4 b = uB[i];
+      if (b.w < 0.002) continue;
+      float R = b.w * 1.4 + mg;
+      vec3 o2 = ro - b.xyz;
+      float b2 = dot(o2, rd), h2 = b2*b2 - (dot(o2, o2) - R*R);
+      if (h2 > 0.0){ h2 = sqrt(h2); ts = min(ts, -b2 - h2); te = max(te, -b2 + h2); }
+    }
+    t = max(t, ts); tEnd = min(tEnd, te);
+    if (te < ts) tEnd = -1.0;
     float md = 1e5; bool hit = false;
     for (int i=0; i<160; i++){
       vec3 p = ro + rd*t;
       float d = map(p);
       md = min(md, d);
+      if (t > tEnd) break;
       if (d < 0.0004) { hit = true; break; }
       t += d * 0.6;
-      if (t > tEnd) break;
     }
     if (!hit && md < pw * 3.0) gEdge = 1.0;
     if (hit){
@@ -547,10 +593,10 @@ vec4 render(vec2 frag){
       vec3 r1 = refract(rd, n, 1.0/IOR);
       vec3 q = p - n*0.004;
       float ti = 0.0;
-      for (int j=0; j<96; j++){
+      for (int j=0; j<56; j++){
         float d = -map(q + r1*ti);
         if (d < 0.0005 && ti > 0.006) break;
-        ti += max(d * 0.7, 0.0022);
+        ti += max(d * 0.9, 0.004);
       }
       vec3 pe = q + r1*ti;
       vec3 ne = calcN(pe);
@@ -665,7 +711,7 @@ void main(){
     stage.style.transform = 'scale(' + SCALE + ')';
     document.getElementById('nav').style.transform = 'scale(' + SCALE + ')';
     document.documentElement.style.setProperty('--s', SCALE);
-    DISP = Math.min(1.3, SCALE * (window.devicePixelRatio || 1));
+    DISP = Math.min(1.2, SCALE * (window.devicePixelRatio || 1));
     drawType();
   }
   function setRes(){
@@ -1158,19 +1204,32 @@ void main(){
   }
 
   // ---------- 그리기 + 해상도 자동 조절 ----------
-  var last = performance.now(), ft = 0.016, fc = 0, lastAdj = 0, edgeDone = false;
+  var last = performance.now(), ft = 0.016, fc = 0, lastAdj = 0, edgeDone = false, calDone = false, drops = 0;
+  // 이 컴퓨터의 그래픽 성능을 실제로 재서 (한 장 그리는 데 걸리는 시간) 알맞은 해상도를 고른다
+  function calibrate(){
+    calDone = true;
+    var px = new Uint8Array(4), ms = 0, n = 4;
+    draw(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);   // 준비
+    var t0 = performance.now();
+    for (var i = 0; i < n; i++){ draw(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); }
+    ms = (performance.now() - t0) / n;
+    var target = 6.5;                                   // 가만히 있을 때 6.5ms → 갈라져도 60fps 안쪽
+    var k = Math.max(0.55, Math.min(RS, RS * Math.sqrt(target / Math.max(ms, 0.1))));
+    if (Math.abs(k - RS) > 0.02){ RS = k; setRes(); }
+    window.__flexCal = { ms: +ms.toFixed(2), RS: +RS.toFixed(2), size: [canvas.width, canvas.height] };
+  }
   function frame(t){
     var raw = (t - last) / 1000; last = t;
     var dt = Math.min(0.04, raw);
     now += dt;
     step(dt);
 
-    if (raw < 0.25){
-      ft = ft * 0.93 + raw * 0.07; fc++;
-      if (fc > 60 && now - lastAdj > 2){
-        if (ft > 0.021 && RS > 0.5){ RS = Math.max(0.5, RS - 0.08); setRes(); lastAdj = now; fc = 0; }
-        else if (ft < 0.0145 && RS < 1.0){ RS = Math.min(1.0, RS + 0.05); setRes(); lastAdj = now; fc = 0; }
-      }
+    // 화질은 처음 한 번만 정한다: 움직이는 도중에 해상도가 바뀌면 화면이 깨져 보인다
+    if (!calDone && now > 0.7) calibrate();
+    // 안전장치: 처음 잰 값과 달리 계속 버거우면(사파리 등) 딱 두 번까지만 한 단계 낮춘다
+    if (calDone && raw < 0.25){
+      ft = ft * 0.95 + raw * 0.05; fc++;
+      if (fc > 120 && ft > 0.022 && drops < 2 && RS > 0.5){ RS = Math.max(0.5, RS * 0.82); setRes(); drops++; fc = 0; ft = 0.016; }
     }
 
     // 메인이 화면 밖이면 그리지 않는다 (스크롤이 가볍게)
@@ -1460,6 +1519,44 @@ void main(){
     },
     jump:function(sec){ for (var i = 0; i < sec*60; i++){ now += 1/60; step(1/60); } draw(); }
   };
+})();
+</script>
+<div id="pv" role="dialog" aria-modal="true" aria-label="PDF 미리보기" aria-hidden="true">
+  <div class="dim"></div>
+  <div class="pane">
+    <div class="bar"><b id="pvT">이력서</b><div><a id="pvD" href="#" download>다운로드 ↓</a><button type="button" id="pvX">닫기 ✕</button></div></div>
+    <div class="doc"><iframe id="pvF" title="PDF 미리보기"></iframe></div>
+  </div>
+</div>
+<script>
+(function(){
+  var pv = document.getElementById('pv'), F = document.getElementById('pvF'), D = document.getElementById('pvD'), T = document.getElementById('pvT');
+  function close(){ pv.classList.remove('on'); pv.setAttribute('aria-hidden', 'true'); document.documentElement.style.overflow = ''; setTimeout(function(){ if (!pv.classList.contains('on')) F.removeAttribute('src'); }, 600); }
+  document.querySelectorAll('a[data-pdf]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      if (matchMedia('(max-width: 700px)').matches) return;   // 휴대폰은 기본 PDF 보기로
+      e.preventDefault(); e.stopPropagation();
+      T.textContent = a.dataset.pdf; D.href = a.getAttribute('href'); D.setAttribute('download', a.dataset.name);
+      F.src = a.getAttribute('href') + '#toolbar=0&navpanes=0&view=FitH';
+      pv.classList.add('on'); pv.setAttribute('aria-hidden', 'false'); document.documentElement.style.overflow = 'hidden';
+    }, true);
+  });
+  document.getElementById('pvX').addEventListener('click', close);
+  pv.addEventListener('click', function(e){ if (e.target.classList.contains('dim')) close(); });
+  addEventListener('keydown', function(e){ if (e.key === 'Escape' && pv.classList.contains('on')) close(); });
+  pv.addEventListener('wheel', function(e){ e.stopPropagation(); }, { passive: true });
+})();
+</script>
+<script>
+/* 연결 전 SNS 안내 + 푸터 시계 */
+(function(){
+  document.querySelectorAll('#contact a.soon').forEach(function(a){
+    var t; a.addEventListener('click', function(e){ e.preventDefault(); a.classList.add('say'); clearTimeout(t); t=setTimeout(function(){ a.classList.remove('say'); }, 1800); });
+  });
+  var c=document.getElementById('clk'); if(!c) return;
+  function z(n){ return (n<10?'0':'')+n; }
+  function tick(){ var d=new Date(); c.textContent=d.getFullYear()+'.'+z(d.getMonth()+1)+'.'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds()); }
+  tick(); setInterval(tick, 1000);
 })();
 </script>
 </body>
