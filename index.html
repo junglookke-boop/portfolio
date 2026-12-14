@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Joung Dahyeon — Portfolio 2026</title>
 <link rel="icon" href="img/favicon-64.png" sizes="64x64" type="image/png"><script src="favicon-live.js" defer></script><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="description" content="비주얼 디자이너 정다현의 포트폴리오 — Adapt with Flexibility, Design with Identity.">
@@ -10,8 +10,19 @@
 <meta property="og:description" content="비주얼 디자이너 정다현의 포트폴리오">
 <meta property="og:url" content="https://joungdahyeon.com/">
 <meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,300;144,400&family=Inter+Tight:wght@400;500&display=swap">
+<!-- 영문 서체(Fraunces · Inter Tight)는 사이트 안에 직접 넣었다: 구글 폰트 서버가 느리거나 막혀도 어디서나 같은 서체로 -->
+<link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 300; font-display: block; src: url(fonts/fraunces-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 300; font-display: block; src: url(fonts/fraunces-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/fraunces-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/fraunces-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/intertight-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/intertight-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500; font-display: block; src: url(fonts/intertight-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500; font-display: block; src: url(fonts/intertight-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
 <style>
     :root { --bg:#f6f6f6; --fg:#121212; --sub:#8c8c8c; --line:#dedede; --ph:#e3e3e3; }
@@ -68,7 +79,7 @@
   /* About: 4칸 그리드 (96 · 528 | 960 · 1392)
      왼쪽 절반 = 사진(96) + 인사·기본정보·다운로드(528) / 오른쪽 절반 = 이력 두 단(960, 1392) */
   #about { padding-top:calc(var(--s) * 400px); padding-bottom:0; }
-  #about .g { display:grid; grid-template-columns:repeat(4, calc(var(--s) * 384px)); column-gap:calc(var(--s) * 48px); align-items:start; }
+  #about .g { display:grid; grid-template-columns:repeat(4, calc(var(--s) * 384px)); column-gap:calc(var(--s) * 48px); align-items:end; }   /* 네 칸 모두 아랫선(사진 아래 끝)에 맞춘다 */
   #about .photo { margin:0; aspect-ratio:4 / 5; overflow:hidden; background:var(--ph); }
   #about .photo img { width:100%; height:100%; object-fit:cover; display:block; }
   #about .hello { margin:0; font-size:calc(var(--s) * 24px); font-weight:500; line-height:1.6; letter-spacing:-0.01em; word-break:keep-all; }
@@ -89,6 +100,7 @@
   #about .cv h3 { margin:0; font-family:var(--gro); font-weight:400; text-transform:uppercase; font-size:calc(var(--s) * 14px); color:var(--sub);
                   padding-bottom:calc(var(--s) * 12px); border-bottom:1px solid var(--line); }
   #about .cv h3 + ul { margin-bottom:calc(var(--s) * 56px); }
+  #about .cv h3 + ul:last-child { margin-bottom:0; }   /* 마지막 목록은 여백 없이: Skills·Awards 맨 아랫선이 사진·PDF 버튼 아랫줄과 같은 높이 */
   #about .cv ul { list-style:none; margin:0; padding:0; }
   #about .cv li { display:grid; grid-template-columns:calc(var(--s) * 96px) 1fr; padding:calc(var(--s) * 13px) 0; border-bottom:1px solid var(--line); font-size:calc(var(--s) * 16px); line-height:1.5; word-break:keep-all; }
   #about .cv li .d { font-family:var(--gro); font-size:calc(var(--s) * 14px); color:var(--sub); padding-top:calc(var(--s) * 2px); }
@@ -117,6 +129,20 @@
                          transition:opacity .4s, transform .5s cubic-bezier(.2,.7,.2,1); }
   #about .cv .sk li.open .sd { grid-template-rows:1fr; }
   #about .cv .sk li.open .sd p { opacity:1; transform:none; padding:calc(var(--s) * 8px) 0 calc(var(--s) * 26px) calc(var(--s) * 10px); transition-delay:.08s; }   /* 칸 끝까지 넓게, 위아래 여유 더 */
+  /* 세 칸 가로줄 맞추기: 모든 줄을 같은 높이(--row)로, 아랫선부터 쌓아서 칸이 달라도 선이 같은 높이에 온다
+     정보 4줄 + 버튼 묶음(2줄 높이) / 스킬 5줄(생성형 AI만 2줄 높이) / 수상 4줄 */
+  #about { --row:calc(var(--s) * 52px); }
+  #about .info { border-bottom:0; border-top:1px solid var(--line); }
+  #about .info div { box-sizing:border-box; height:var(--row); padding:0; align-content:center; border-top:0; border-bottom:1px solid var(--line); }   /* 선을 줄 아래쪽에: 옆 칸과 같은 자리 */
+  #about .dl a { box-sizing:border-box; }   /* 테두리까지 포함해 높이 60 */
+  /* 소갯말: 첫 줄 글자 윗선을 사진 윗선에 맞춘다 (가운데 칸을 사진 높이만큼 늘리고, 소갯말은 위·정보와 버튼은 아래로) */
+  html:not(.compact) #about .g > div:nth-child(2) { align-self:stretch; display:flex; flex-direction:column; }
+  html:not(.compact) #about .hello { margin-top:-0.36em; margin-bottom:auto; }   /* 줄 위 여백(0.36em)만큼 올려서 글자 윗선 = 사진 윗선 */
+  html:not(.compact) #about .info { margin-top:calc(var(--s) * 16px); }
+  #about .dl { margin-top:calc(var(--row) * 2 - var(--s) * 60px); }
+  #about .cv li { box-sizing:border-box; min-height:var(--row); padding:0; align-content:center; }
+  #about .cv .sk .sh { min-height:calc(var(--row) - 1px); padding:0; align-content:center; }
+  #about .cv .sk li:last-child .sh { min-height:calc(var(--row) * 2 - 1px); }
   /* ---------- Work: 레퍼런스처럼 3열 정사각 카드 ---------- */
   #work { padding-top:calc(var(--s) * 600px); }   /* About과 Work 사이는 특히 넉넉하게 */
   #work .head { display:grid; grid-template-columns:1fr 1fr; column-gap:calc(var(--s) * 20px); align-items:start;
@@ -267,6 +293,10 @@
 
   html.compact .sec { padding-left:20px; padding-right:20px; padding-top:140px; overflow-x:clip; }   /* 옆으로 밀려 들어오는 제목이 화면 폭을 넓히지 않게 */
   #pv { overflow:hidden; }
+  /* 화면 확대 금지: 두 손가락 확대·두 번 톡 확대를 막고 위아래·옆 스크롤만 */
+  html, body { touch-action:pan-x pan-y; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  /* 사진을 길게 누르거나 끌어도 크게 열리거나 따로 떠다니지 않게 */
+  img, .card .img > i { -webkit-touch-callout:none; -webkit-user-drag:none; user-drag:none; -webkit-user-select:none; user-select:none; }
   /* Concept: 첫 줄은 왼쪽, 둘째 줄은 오른쪽 끝 — 엇갈린 두 줄 그대로 */
   html.compact #concept { padding-top:200px; padding-bottom:180px; }
   html.compact #concept .tag { font-size:clamp(30px, 8.4vw, 66px); line-height:1.15; }
@@ -281,6 +311,8 @@
   html.compact #about .g { grid-template-columns:1fr; row-gap:48px; }
   html.compact #about .photo { max-width:300px; }
   html.compact #about .hello { font-size:19px; }
+  html.compact #about .dl { margin-top:calc(var(--s) * 24px); }                 /* 칸이 위아래로 쌓이는 화면에선 줄 맞춤용 여백이 필요 없다 */
+  html.compact #about .cv .sk li:last-child .sh { min-height:calc(var(--row) - 1px); padding:calc(var(--s) * 13px) 0; }
   /* Work: 카드 한 줄에 하나, 필터는 옆으로 밀어서 */
   html.compact #work { padding-top:200px; }
   html.compact #work .head { display:block; margin-bottom:36px; }
@@ -364,7 +396,7 @@
       <h3>Awards</h3>
       <ul>
         <li><span class="d">2026.11</span><span>계원예술대학교 졸업작품 &lt;공명체&gt; 우수상</span></li>
-        <li><span class="d">2026.10</span><span>강원디자인진흥원 공모전 특선 1건 · 입선 2건</span></li>
+        <li><span class="d">2026.10</span><span>강원디자인진흥원 공모전 특선 1건 · 입선 4건</span></li>
         <li><span class="d">2024.12</span><span>학과 3D 부문 우수작 선정</span></li>
         <li><span class="d">2024.03</span><span>계원예술대학교 수시 입학 장학생</span></li>
       </ul>
@@ -604,6 +636,7 @@ vec4 render(vec2 frag){
   // 바탕과 큰 글자는 아래 캔버스가 선명하게 그린다 → 여기선 거품과 그림자만
   vec3 col = vec3(0.0);
   float dark = 0.0, lite = 0.0; bool any = false;
+  float cov = 1.0;   // 이 픽셀을 거품이 덮는 정도 (윤곽에 걸친 픽셀은 0~1)
 
   // 뒤 벽의 아주 옅은 그림자 (빛은 왼쪽 위에서)
   // (거품에 가려지는 픽셀은 계산하지 않도록 아래에서 거품에 안 맞았을 때만 구한다)
@@ -629,19 +662,32 @@ vec4 render(vec2 frag){
     }
     t = max(t, ts); tEnd = min(tEnd, te);
     if (te < ts) tEnd = -1.0;
-    float md = 1e5; bool hit = false;
+    float md = 1e5, tm = t; bool hit = false;
     for (int i=0; i<160; i++){
       vec3 p = ro + rd*t;
       float d = map(p);
-      md = min(md, d);
+      if (d < md){ md = d; tm = t; }
       if (t > tEnd) break;
       if (d < 0.0004) { hit = true; break; }
       t += d * 0.6;
     }
+    // 아깝게 스친 광선: 가장 가까웠던 자리 앞뒤를 촘촘히 다시 재서 진짜 최소 거리를 구한다
+    // (성긴 걸음으로 잰 값은 픽셀마다 들쭉날쭉해서 윤곽선이 점선처럼 끊겨 보였다)
+    if (!hit && md < pw * 4.0){
+      float s0 = tm - md * 1.2, ds = md * 0.2;
+      for (int i=0; i<13; i++){ md = min(md, map(ro + rd * (s0 + ds * float(i)))); }
+    }
     if (!hit && md < pw * 3.0) gEdge = 1.0;
+    // 윤곽에 걸친 픽셀: '맞았다/안 맞았다' 둘 중 하나로 정하면 가는 윤곽선이 점선처럼 끊긴다
+    // → 가장 가까이 스친 자리의 표면 색을 칠하고, 걸친 만큼(cov)만 섞는다
+    vec3 ph = ro + rd*t;
+    if (!hit){
+      dark = 1.0 - (1.0 - dark) * (1.0 - 0.132 * smoothstep(pw * 1.6, 0.0, md));   // 실루엣 바깥의 옅은 테두리
+      if (md < pw){ vec3 pc = ro + rd*tm; ph = pc - calcN(pc) * md; cov = 1.0 - md / pw; hit = true; }
+    }
     if (hit){
       any = true;
-      vec3 p = ro + rd*t;
+      vec3 p = ph;
       vec3 n = calcN(p);
       float ndv = clamp(dot(n, -rd), 0.0, 1.0);
       if (ndv < 0.32) gEdge = 1.0;
@@ -661,15 +707,21 @@ vec4 render(vec2 frag){
       vec3 pe = q + r1*ti;
       vec3 ne = calcN(pe);
       // 나올 때 한 번 더 꺾인다 (각이 크면 안에서 반사)
-      vec3 r2 = refract(r1, -ne, IOR);
-      vec3 refr;
-      if (dot(r2, r2) < 0.001){
+      // 빠져나가느냐(굴절) 안에서 반사되느냐(전반사)의 경계: 뚝 끊기면 계단처럼 갈라져 보여서 좁은 폭으로 부드럽게 섞는다
+      float cn = dot(-ne, r1);
+      float kT = 1.0 - IOR * IOR * (1.0 - cn * cn);       // 0보다 작으면 전반사
+      float wR = smoothstep(0.0, 0.07, kT);
+      if (kT < 0.07) gEdge = 1.0;
+      vec3 refr = vec3(0.0);
+      if (wR < 1.0){
         vec3 r3 = reflect(r1, -ne);
-        refr = mix(envR(r3) * 0.92, INK, ink(p, normalize(rd + (r3 - rd) * 0.08)) * 0.85);
-      } else {
+        refr = mix(envR(r3) * 0.92, INK, ink(p, normalize(rd + (r3 - rd) * 0.08)) * 0.85) * (1.0 - wR);
+      }
+      if (wR > 0.0){
+        vec3 r2 = refract(r1, -ne, IOR);
         float Fi = 0.04 + 0.96 * pow(1.0 - clamp(dot(ne, r1), 0.0, 1.0), 5.0);
         vec3 rl = normalize(mix(rd, r2, 0.14));   // 글자는 덜 꺾어 비춰서 형태가 읽히게 (볼록렌즈처럼 살짝 커지고 휨)
-        refr = mix(mix(envR(r2), envR(reflect(r1, -ne)) * 0.92, Fi * 0.6), INK, ink(p, rl) * 0.94);   // 비친 글자는 안쪽 반사에 묻히지 않게 맨 위에
+        refr += mix(mix(envR(r2), envR(reflect(r1, -ne)) * 0.92, Fi * 0.6), INK, ink(p, rl) * 0.94) * wR;   // 비친 글자는 안쪽 반사에 묻히지 않게 맨 위에
       }
       refr *= exp(-ti * vec3(0.012, 0.010, 0.009)); // 거의 없는 두께감 (맑게)
 
@@ -714,13 +766,10 @@ vec4 render(vec2 frag){
       col = mix(col, vec3(1.0), clamp(hl2, 0.0, 1.0));
       // 반짝이는 점
       col += pow(max(dot(rr, normalize(vec3(-0.52, 0.60, 0.60))), 0.0), 1200.0) * 1.6;
-    } else {
-      // 실루엣 경계를 부드럽게
-      dark = 1.0 - (1.0 - dark) * (1.0 - 0.132 * smoothstep(pw * 1.6, 0.0, md));
     }
   }
 
-  if (!any){
+  if (!any || cov < 1.0){
     vec2 wp = uv * (CZ / FL);
     float wr = length(wp - uBound.xy);
     if (wr < uBound.w + 0.9){
@@ -734,9 +783,10 @@ vec4 render(vec2 frag){
   // 메인 아래 끝에서 그림자가 뚝 잘려 경계가 보이지 않게, 바닥 근처에서 서서히 사라지게
   float fadeB = smoothstep(0.0, 0.14, frag.y / uRes.y);
   dark *= fadeB; lite *= fadeB;
-  if (!any) return vec4(vec3(lite), dark);                         // 미리 곱한 알파: 그림자는 어둡게, 모인 빛은 밝게
+  vec4 bgc = vec4(vec3(lite), dark);                                // 미리 곱한 알파: 그림자는 어둡게, 모인 빛은 밝게
+  if (!any) return bgc;
   if (!(col.r >= 0.0 && col.r <= 10.0)) col = vec3(envBase(rd));   // 계산 오류로 생기는 검은 얼룩 방지
-  return vec4(clamp(col, 0.0, 1.0), 1.0);
+  return mix(bgc, vec4(clamp(col, 0.0, 1.0), 1.0), cov);
 }
 
 void main(){
@@ -1377,7 +1427,7 @@ void main(){
     if (w4 > BUDGET){ SS = 2; w2 = measure(); }
     if (SS === 2 && w2 > BUDGET){
       var k2 = Math.sqrt(BUDGET / w2);
-      if (k2 >= 0.75){ RS = k2; setRes(); }                       // 해상도를 살짝만 낮추고 매끈함은 지킨다
+      if (k2 >= 0.62){ RS = k2; setRes(); }                       // 해상도를 살짝만 낮추고 매끈함은 지킨다
       else { SS = 1; w1 = measure(); if (w1 > BUDGET){ RS = Math.max(0.5, Math.sqrt(BUDGET / w1)); setRes(); } }
     }
     window.__flexCal = { worst4: w4 && +w4.toFixed(2), worst2: w2 && +w2.toFixed(2), worst1: w1 && +w1.toFixed(2), SS: SS, RS: +RS.toFixed(2), size: [canvas.width, canvas.height] };
@@ -1751,6 +1801,31 @@ void main(){
   pv.addEventListener('click', function(e){ if (e.target.classList.contains('dim')) close(); });
   addEventListener('keydown', function(e){ if (e.key === 'Escape' && pv.classList.contains('on')) close(); });
   pv.addEventListener('wheel', function(e){ e.stopPropagation(); }, { passive: true });
+})();
+</script>
+<script>
+/* 화면 확대 금지 (PC·휴대폰 모두): 확대하면 거품 화면·사진이 깨져 보여서 */
+(function(){
+  // PC: Ctrl/⌘ + 휠, 트랙패드 두 손가락 벌리기
+  addEventListener('wheel', function(e){ if (e.ctrlKey || e.metaKey) e.preventDefault(); }, { passive:false, capture:true });
+  // PC: Ctrl/⌘ + '+' '-' '0'
+  addEventListener('keydown', function(e){
+    if ((e.ctrlKey || e.metaKey) && ['+', '=', '-', '_', '0'].indexOf(e.key) >= 0 || ((e.ctrlKey || e.metaKey) && /^(Equal|Minus|Digit0|NumpadAdd|NumpadSubtract|Numpad0)$/.test(e.code))) e.preventDefault();
+  }, true);
+  // 사파리(맥·아이폰): 확대 제스처
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function(n){ document.addEventListener(n, function(e){ e.preventDefault(); }, { passive:false }); });
+  // 휴대폰: 두 손가락
+  document.addEventListener('touchmove', function(e){ if (e.touches.length > 1) e.preventDefault(); }, { passive:false });
+  // 휴대폰: 두 번 톡 → 확대 (링크·버튼은 그대로 눌리게)
+  var lastT = 0;
+  document.addEventListener('touchend', function(e){
+    var t = Date.now();
+    if (t - lastT < 320 && !(e.target.closest && e.target.closest('a, button, [role="button"]'))) e.preventDefault();
+    lastT = t;
+  }, { passive:false });
+  // 사진 끌기·길게 눌러 메뉴 열기 막기
+  document.querySelectorAll('img').forEach(function(im){ im.setAttribute('draggable', 'false'); });
+  document.addEventListener('contextmenu', function(e){ if (e.target.tagName === 'IMG' || (e.target.closest && e.target.closest('.card .img, #about .photo'))) e.preventDefault(); });
 })();
 </script>
 <script>
