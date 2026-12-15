@@ -101,11 +101,11 @@
   /* 포스터 카드: 가운데 → 왼쪽 반의 가운데로 이동, 오른쪽 반에 설명 */
   .rows.r2 .pc > img { left:50%; transition:left 1.1s cubic-bezier(.65,0,.25,1); }
   .rows.r2 .pc.go > img { left:calc(25% - var(--gap) / 4); }
-  .pc .pd { position:absolute; left:calc(50% + var(--gap) / 2); right:calc(var(--s) * 56px); top:50%; transform:translateY(calc(-50% + var(--s) * 14px)); opacity:0; transition:opacity .8s ease .7s, transform .9s ease .7s; }
-  .pc.go .pd { opacity:1; transform:translateY(-50%); }
+  .pc .pd { position:absolute; left:calc(50% + var(--gap) / 2); right:calc(var(--s) * 56px); bottom:8%; transform:translateY(calc(var(--s) * 14px)); opacity:0; transition:opacity .8s ease .7s, transform .9s ease .7s; }
+  .pc.go .pd { opacity:1; transform:none; }
   .pc .pd .lab { display:block; margin:0 0 calc(var(--s) * 10px); }
   .pc .pd b { display:block; font-size:var(--f24); font-weight:500; letter-spacing:-0.02em; line-height:1.35; }
-  .pc .pd .tx { display:block; margin-top:calc(var(--s) * 16px); max-width:calc(var(--s) * 560px); font-size:var(--f16); line-height:1.75; color:#555; word-break:keep-all; }
+  .pc .pd .tx { display:block; margin:calc(var(--s) * 16px) 0 calc(var(--s) * -6px); max-width:calc(var(--s) * 560px); font-size:var(--f16); line-height:1.75; color:#555; word-break:keep-all; }
   @media (prefers-reduced-motion: reduce) { .rows.r2 .pc > img, .pc .pd { transition:none; } }
   /* 포스터 한 장 그대로 (자르지 않음) + 수상 표시 */
   .rows .poster { display:grid; place-items:center; }
