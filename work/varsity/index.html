@@ -2,31 +2,51 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>DMD Varsity — Joung Dahyeon</title>
 <link rel="icon" href="../../img/favicon-64.png" sizes="64x64" type="image/png"><script src="../../favicon-live.js" defer></script><link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
-<meta name="description" content="계원예술대학교 디지털미디어디자인학과 과잠 리디자인 · 정다현 포트폴리오">
+<meta name="description" content="계원예술대학교 디지털미디어디자인학과 과잠 · 브랜딩 · 어패럴 디자인 · 정다현 포트폴리오">
 <meta property="og:title" content="DMD Varsity — Joung Dahyeon">
-<meta property="og:description" content="계원예술대학교 디지털미디어디자인학과 단체복 리디자인">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,300;144,400&family=Inter+Tight:wght@400;500&display=swap">
+<meta property="og:description" content="계원예술대학교 디지털미디어디자인학과 과잠 · 브랜딩 · 어패럴 디자인 · 정다현 포트폴리오">
+<link rel="preload" href="../../fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
 <style>
-  /* Solito와 같은 체계: 1920 무대 × --s, 그리드 96 | 528 | 960 | 1392 | 1824, 반반(20px 사이) 둥근 판
-     색은 검정과 흰색만 */
-  :root { --s:1; --bg:#fbfbfa; --fg:#121212; --sub:#8c8c8c; --line:#e4e4e1; --card:#f1f0ee;
-          --gro:"Inter Tight", Pretendard, -apple-system, sans-serif; }
-  html, body { margin:0; background:var(--bg); cursor:none; }
+  @font-face { font-family:"Inter Tight"; font-style:normal; font-weight:400 500; font-display:block;
+    src:url(../../fonts/intertight-latin.woff2) format("woff2");
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family:"Inter Tight"; font-style:normal; font-weight:400 500; font-display:block;
+    src:url(../../fonts/intertight-latin-ext.woff2) format("woff2");
+    unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+
+  /* ================================================================
+     작업 페이지 공통 틀 (모든 작업물이 같은 값을 쓴다)
+     - 그리드: 5:5 반반 (96–952 | 968–1824), 무대 1920 × --s
+     - 글꼴: Pretendard · Inter Tight 두 가지만 / 크기: 메인과 같은 13 · 16 · 24 / 굵기 400 · 500
+     - 대표 이미지: 실사 한 장, 화면 꽉 채움, 글자 없음
+     - 메뉴: 스크롤하면 위로 숨고, 화면 맨 위에 마우스를 대면 다시 나옴
+     - 움직임: 보일 때 조용히 나타나는 것만
+     ================================================================ */
+  :root { --s:1; --bg:#fbfbfa; --fg:#121212; --sub:#8c8c8c; --line:#e4e4e1; --card:#efeeec;
+          --gro:"Inter Tight", Pretendard, -apple-system, sans-serif;
+          --f13:calc(var(--s) * 13px); --f16:calc(var(--s) * 16px); --f24:calc(var(--s) * 24px);
+          --gap:calc(var(--s) * 16px); }
+  html, body { margin:0; background:var(--bg); cursor:none; touch-action:pan-x pan-y; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   a, button { cursor:none !important; }
   body { overflow-x:hidden; font-family:Pretendard, -apple-system, sans-serif; color:var(--fg); -webkit-font-smoothing:antialiased; }
-  img { display:block; }
+  img { display:block; -webkit-user-drag:none; user-select:none; -webkit-touch-callout:none; }
+  figure { margin:0; }
   .wrap { padding:0 calc(var(--s) * 96px); }
-  .lab { font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 16px); line-height:1.15; color:var(--fg); }
-  .lab.sub, .sub { color:var(--sub); }
+  .half { display:grid; grid-template-columns:1fr 1fr; column-gap:var(--gap); }
+  .lab { font-family:var(--gro); text-transform:uppercase; font-size:var(--f13); line-height:1.4; letter-spacing:0.01em; }
+  .sub { color:var(--sub); }
 
-  /* ---------- 메뉴 (메인과 똑같이) ---------- */
-  #bar { position:fixed; left:0; right:0; top:0; height:calc(var(--s) * 120px); z-index:44; pointer-events:none; background:var(--bg); }
-  #nav { position:fixed; left:0; top:0; width:1920px; height:120px; transform-origin:0 0; z-index:45; pointer-events:none; mix-blend-mode:difference; }
+  /* ---------- 메뉴 (메인과 같은 모양 + 숨김) ---------- */
+  #bar { position:fixed; left:0; right:0; top:0; height:calc(var(--s) * 120px); z-index:44; pointer-events:none; background:var(--bg);
+         transition:translate .5s cubic-bezier(.2,.7,.2,1), opacity .3s; }
+  #nav { position:fixed; left:0; top:0; width:1920px; height:120px; transform-origin:0 0; z-index:45; pointer-events:none; mix-blend-mode:difference;
+         transition:translate .5s cubic-bezier(.2,.7,.2,1); }
+  body.at-top #bar { opacity:0; }
+  body.nav-off #bar, body.nav-off #nav { translate:0 -101%; }
   #ui { position:absolute; inset:0; pointer-events:none; color:#fff; font-family:var(--gro);
         font-size:16px; line-height:1.15; letter-spacing:0; text-transform:uppercase; -webkit-font-smoothing:antialiased; }
   #ui .c { position:absolute; }
@@ -35,234 +55,208 @@
   #dot { position:fixed; left:0; top:0; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%; background:#fff; mix-blend-mode:difference;
          pointer-events:none; opacity:0; z-index:60; transition:opacity .25s, width .35s cubic-bezier(.2,.7,.2,1), height .35s cubic-bezier(.2,.7,.2,1), margin .35s cubic-bezier(.2,.7,.2,1); }
   #dot.big { width:44px; height:44px; margin:-22px 0 0 -22px; }
-  #dot.drag { width:64px; height:64px; margin:-32px 0 0 -32px; }
 
-  .rise { opacity:0; transform:translateY(calc(var(--s) * 24px)) scale(1.015); filter:blur(10px);
-          transition:opacity 1.2s cubic-bezier(.2,.7,.2,1), transform 1.3s cubic-bezier(.2,.7,.2,1), filter 1.3s cubic-bezier(.2,.7,.2,1); }
-  .rise.in { opacity:1; transform:none; filter:blur(0); }
+  /* 보일 때 조용히 나타나기 (움직임은 이것 하나) */
+  .rise { opacity:0; transition:opacity 1.1s ease; }
+  .rise.in { opacity:1; }
 
-  /* ---------- 머리 (Solito와 같은 짜임) ---------- */
-  #top { padding-top:calc(var(--s) * 220px); }
-  #top .back { display:inline-block; color:var(--sub); text-decoration:none; } #top .back:hover { color:var(--fg); }
-  #top .hd { display:grid; grid-template-columns:calc(var(--s) * 864px) calc(var(--s) * 432px) 1fr; align-items:end; margin-top:calc(var(--s) * 120px);
-             padding-bottom:calc(var(--s) * 40px); }
-  #top h1 { margin:0; font-weight:600; font-size:calc(var(--s) * 120px); line-height:1.1; letter-spacing:-0.05em; white-space:nowrap; }
-  #top h1 i { display:inline-block; font-style:normal; opacity:0; transform:translateY(.3em); filter:blur(12px);
-              transition:opacity 1s cubic-bezier(.2,.7,.2,1), transform 1.2s cubic-bezier(.2,.7,.2,1), filter 1.2s cubic-bezier(.2,.7,.2,1); }
-  #top h1.in i { opacity:1; transform:none; filter:blur(0); }
-  #top h1 i.sub { color:#b4b4b0; }
-  #top .d { margin:0; font-size:calc(var(--s) * 20px); line-height:1.55; letter-spacing:-0.01em; }
-  #top .meta { display:grid; grid-template-columns:auto auto; justify-content:end; column-gap:calc(var(--s) * 48px); row-gap:calc(var(--s) * 6px); text-align:right; }
+  /* ---------- 대표 이미지: 실사 한 장, 화면 꽉 ---------- */
+  #hero { height:100vh; height:100svh; overflow:hidden; background:var(--card); }
+  #hero img { width:100%; height:100%; object-fit:cover; }
 
-  /* ---------- 판 (모두 같은 둥근 모서리, 96~1824 안에서 반반) ---------- */
-  .stack { display:grid; gap:calc(var(--s) * 20px); }
-  .two { display:grid; grid-template-columns:1fr 1fr; gap:calc(var(--s) * 20px); }
-  .m { position:relative; overflow:hidden; border-radius:calc(var(--s) * 12px); background:var(--card); margin:0;
-       clip-path:inset(4% 4% 4% 4% round calc(var(--s) * 24px)); transition:clip-path 1.5s cubic-bezier(.2,.7,.2,1); }
-  .m.in { clip-path:inset(0 0 0 0 round calc(var(--s) * 12px)); }
-  .m > img { width:100%; height:100%; object-fit:cover; transform:translateY(var(--py, 0px)) scale(var(--sc, 1.12)); will-change:transform; }
-  .m.in > img { --sc:1.04; transition:transform 1.8s cubic-bezier(.2,.7,.2,1); }
-  .m.in.settled > img { transition:none; }
-  .ai { position:absolute; right:calc(var(--s) * 20px); bottom:calc(var(--s) * 18px); z-index:3; font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 13px);
-        color:#fff; padding:calc(var(--s) * 6px) calc(var(--s) * 11px); border-radius:99px; background:rgba(0,0,0,.3); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+  /* ---------- 소개 (5:5) : 왼쪽 정보 / 오른쪽 제목과 이야기 ---------- */
+  #intro { padding-top:calc(var(--s) * 72px); align-items:start; }
+  #intro .bk { color:var(--sub); text-decoration:none; } #intro .bk:hover { color:var(--fg); }
+  #intro dl { margin:calc(var(--s) * 28px) 0 0; display:grid; grid-template-columns:calc(var(--s) * 120px) 1fr; row-gap:calc(var(--s) * 6px); }
+  #intro dt, #intro dd { margin:0; }
+  #intro dd { font-family:Pretendard, sans-serif; text-transform:none; letter-spacing:0; }
+  #intro h1 { margin:0; font-size:var(--f24); font-weight:500; line-height:1.35; letter-spacing:-0.02em; }
+  #intro p { margin:calc(var(--s) * 14px) 0 0; font-size:var(--f16); line-height:1.75; color:#444; max-width:calc(var(--s) * 640px); word-break:keep-all; }
+  #intro p:first-of-type { margin-top:calc(var(--s) * 18px); }
 
-  .sh { display:grid; grid-template-columns:calc(var(--s) * 432px) 1fr; padding:calc(var(--s) * 200px) 0 calc(var(--s) * 48px); }
+  /* ---------- 장면: 작은 글 한 덩어리(왼쪽 반) → 반반 이미지 ---------- */
+  .sc { margin-top:calc(var(--s) * 120px); }
+  .cap { padding-bottom:calc(var(--s) * 36px); }
+  .cap > div { max-width:calc(var(--s) * 560px); }
+  .cap h2 { margin:calc(var(--s) * 6px) 0 0; font-size:var(--f16); font-weight:500; letter-spacing:-0.01em; line-height:1.5; }
+  .cap p { margin:calc(var(--s) * 6px) 0 0; font-size:var(--f16); line-height:1.65; color:#555; word-break:keep-all; }
+  .cap .lab { display:block; margin-top:calc(var(--s) * 10px); }
+  .rows { display:grid; row-gap:var(--gap); }
+  .rows figure { position:relative; overflow:hidden; background:var(--card); }
+  .rows .half > figure { aspect-ratio:4 / 5; }
+  .rows .wide { aspect-ratio:16 / 9; }
+  .rows figure > img { width:100%; height:100%; object-fit:cover; }
+  /* 포스터 한 장 그대로 (자르지 않음) + 수상 표시 */
+  .rows .poster { display:grid; place-items:center; }
+  .rows .poster > img { position:absolute; left:50%; top:7%; width:auto; height:90%; translate:-50% 0; object-fit:contain; box-shadow:0 calc(var(--s)*20px) calc(var(--s)*44px) rgba(0,0,0,.10); }
+  .rows .poster .aw { position:absolute; left:calc(var(--s) * 24px); top:calc(var(--s) * 20px); display:flex; align-items:center; gap:calc(var(--s) * 10px);
+                     font-size:var(--f13); line-height:1; color:var(--sub); }
+  .rows .poster .aw b { font-size:var(--f16); font-weight:500; color:#fff; background:var(--fg); border-radius:999px; padding:calc(var(--s) * 7px) calc(var(--s) * 14px); letter-spacing:-0.01em; }
+  .rows .frame { display:grid; place-items:center; }
+  .rows .frame > img { width:62%; height:auto; box-shadow:0 calc(var(--s)*20px) calc(var(--s)*44px) rgba(0,0,0,.08); }
 
-  /* ---------- DMD Varsity: 사진 · 엠블럼 · 스케치 · 로고 후보 · 과잠 시안 ---------- */
-  .card { position:relative; overflow:hidden; border-radius:calc(var(--s) * 12px); background:var(--card); }
-  .card > .lab { position:absolute; left:calc(var(--s) * 32px); bottom:calc(var(--s) * 28px); z-index:2; }
-  .card > .lab.r { left:auto; right:calc(var(--s) * 32px); text-align:right; }
-  .card > .lab.t { top:calc(var(--s) * 28px); bottom:auto; }
-  .dark { background:#0e0e0e; color:#fff; } .dark > .lab { color:#fff; } .dark > .lab.sub { color:#8a8a8a; }
+  /* ---------- 마지막: 다섯 장이 상자를 꽉 채운 채 천천히 흘러감 ---------- */
+  .marq { margin-top:calc(var(--s) * 120px); aspect-ratio:16 / 9; overflow:hidden; background:var(--card); }
+  .marq { touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+  .marq .track { display:flex; gap:var(--gap); height:100%; width:max-content; will-change:transform; }
+  .marq img { height:100%; width:auto; pointer-events:none; }
 
-  /* 첫 사진: 스크롤하면 천천히 줌 아웃 */
-  .hero { aspect-ratio:1808 / 1009; }
-  .hero img { width:100%; height:100%; object-fit:cover; transform:scale(var(--z, 1.08)); transition:opacity 1.2s; }
+  /* ---------- 소개 · 크레딧 (5:5) ---------- */
+  .ov { margin-top:calc(var(--s) * 120px); border-top:1px solid var(--line); padding-top:calc(var(--s) * 20px); align-items:start; }
+  .ov .lead { margin:0 0 calc(var(--s) * 24px); font-size:var(--f24); font-weight:500; line-height:1.45; letter-spacing:-0.02em; word-break:keep-all; }
+  .ov p:not(.lead) { margin:0 0 calc(var(--s) * 14px); font-size:var(--f16); line-height:1.75; color:#444; max-width:calc(var(--s) * 640px); word-break:keep-all; }
+  .ov dl { margin:calc(var(--s) * 40px) 0 0; display:grid; grid-template-columns:calc(var(--s) * 160px) 1fr; border-top:1px solid var(--line); }
+  .ov dt, .ov dd { margin:0; padding:calc(var(--s) * 14px) 0; border-bottom:1px solid var(--line); font-size:var(--f16); line-height:1.55; }
+  .ov dt { font-family:var(--gro); text-transform:uppercase; font-size:var(--f13); color:var(--sub); }
+  .ov dd small { display:block; color:var(--sub); font-size:var(--f13); }
 
-  .front { aspect-ratio:854 / 900; }
-  .front img { width:100%; height:100%; object-fit:cover; }
-
-  /* 엠블럼: 자수 와펜처럼 마우스 쪽으로 기운다 */
-  .patch { aspect-ratio:854 / 900; display:flex; align-items:center; justify-content:center; perspective:calc(var(--s) * 1400px); }
-  .patch img { width:58%; transform:rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition:transform .9s cubic-bezier(.2,.8,.2,1); filter:invert(1) brightness(3); mix-blend-mode:screen; }
-  .patch .glint { position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .6s;
-                  background:radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.07), transparent 42%); }
-  .patch:hover .glint { opacity:1; }
-
-  /* 스케치 */
-  .sk { aspect-ratio:1728 / 900; display:flex; align-items:center; justify-content:center; gap:calc(var(--s) * 140px); }
-  .sk img { height:68%; border-radius:calc(var(--s) * 4px); box-shadow:0 calc(var(--s) * 30px) calc(var(--s) * 60px) rgba(0,0,0,.5);
-            opacity:0; transform:translateY(calc(var(--s) * 60px)) rotate(var(--r)); transition:opacity 1s, transform 1.3s cubic-bezier(.2,.8,.2,1); }
-  .sk img + img { transition-delay:.15s; }
-  .sk.in img { opacity:1; transform:rotate(var(--r)); }
-  .sk.in img:hover { transform:rotate(0deg) scale(1.03); transition:transform .6s cubic-bezier(.2,.8,.2,1); }
-
-  /* 고르는 버튼 (Serif / Sans · ver) */
-  .pick { display:flex; gap:calc(var(--s) * 8px); }
-  .pick button { all:unset; cursor:pointer; font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 14px); line-height:1;
-                 padding:calc(var(--s) * 10px) calc(var(--s) * 18px); border-radius:99px; border:1px solid currentColor; opacity:.45; transition:opacity .3s, background .3s, color .3s; }
-  .pick button:hover { opacity:.8; }
-  .pick button.on { opacity:1; background:var(--fg); color:var(--bg); border-color:var(--fg); }
-  .dark .pick button.on { background:#fff; color:#0e0e0e; border-color:#fff; }
-  .card > .pick { position:absolute; top:calc(var(--s) * 28px); right:calc(var(--s) * 32px); z-index:3; }
-
-  /* 로고 후보 세 개 */
-  .lg { aspect-ratio:1728 / 820; background:#202020; display:grid; grid-template-columns:repeat(3, 1fr); align-items:center;
-        padding:0 calc(var(--s) * 140px); box-sizing:border-box; gap:calc(var(--s) * 40px); }
-  .lg figure { margin:0; display:flex; flex-direction:column; align-items:center; gap:calc(var(--s) * 20px); }
-  .lg .ims { position:relative; width:84%; aspect-ratio:640 / 829; }
-  .lg .ims img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0;
-                 transition:opacity .45s ease; }
-  .lg .ims img.on { opacity:1; }
-  .lg .ims img[data-s=serif] { object-position:50% 29%; }
-  .lg figure:nth-child(2) img { transition-delay:.06s; } .lg figure:nth-child(3) img { transition-delay:.12s; }
-  .lg figcaption { font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 14px); color:#8a8a8a; }
-
-  /* 과잠 시안: 앞 · 뒤 */
-  .jk { aspect-ratio:1728 / 900; display:grid; grid-template-columns:1fr 1fr; align-items:center; padding:calc(var(--s) * 80px) calc(var(--s) * 100px); box-sizing:border-box; gap:calc(var(--s) * 40px); }
-  .jk .ims { position:relative; width:100%; aspect-ratio:1200 / 1040; }
-  .jk .ims.bk { aspect-ratio:840 / 720; }
-  .jk .ims img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; mix-blend-mode:multiply; opacity:0; transition:opacity .45s ease; }
-  .jk .ims img.on { opacity:1; }
-    .jk .ctl { position:absolute; top:calc(var(--s) * 28px); right:calc(var(--s) * 32px); display:flex; gap:calc(var(--s) * 20px); z-index:3; }
-  .cap { display:grid; grid-template-columns:calc(var(--s) * 432px) 1fr; padding:calc(var(--s) * 28px) 0 calc(var(--s) * 120px); }
-  .cap p { margin:0; font-size:calc(var(--s) * 24px); line-height:1.5; letter-spacing:-0.02em; word-break:keep-all; }
-  .cap p small { display:block; margin-top:calc(var(--s) * 10px); font-size:calc(var(--s) * 16px); color:var(--sub); letter-spacing:0; }
-
-  /* 제목: 영문은 Solito처럼 Fraunces 세리프 · 한 가지 색 */
-  #top h1 { font-family:"Fraunces", Pretendard, serif; font-weight:400; font-size:calc(var(--s) * 140px); line-height:.9; letter-spacing:-0.02em; padding-bottom:.08em; }
-  #top h1 i.sub { color:inherit; }
-  .ref { aspect-ratio:1728 / 620; background:#fff; display:flex; align-items:center; justify-content:center; }
-  .ref img { width:78%; mix-blend-mode:multiply; }
-  .jk3 { margin-top:calc(var(--s) * 20px); aspect-ratio:1728 / 640; display:grid; grid-template-columns:repeat(3, 1fr); align-items:center; gap:calc(var(--s) * 30px); padding:calc(var(--s) * 70px) calc(var(--s) * 70px) calc(var(--s) * 40px); box-sizing:border-box; }
-  .jk3 figure { margin:0; display:flex; flex-direction:column; align-items:center; gap:calc(var(--s) * 14px); }
-  .jk3 img { width:100%; mix-blend-mode:multiply; transition:transform .6s cubic-bezier(.2,.8,.2,1); }
-  .jk3 figure:hover img { transform:translateY(calc(var(--s) * -8px)); }
-  .jk3 figcaption { font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 14px); color:var(--sub); }
-  .jk3 { margin-top:0; }
-  .jk3 figure { opacity:.45; transition:opacity .5s; } .jk3 figure.pick2, .jk3:hover figure:hover { opacity:1; }
-  .jk3 figure.pick2 figcaption { color:var(--fg); }
-  .fin { aspect-ratio:854 / 720; display:flex; align-items:center; justify-content:center; }
-  .fin:not(.cover) img { width:74%; mix-blend-mode:multiply; }
-  .mk { aspect-ratio:1672 / 941; }
-  .pt { margin-top:calc(var(--s) * 20px); aspect-ratio:1826 / 1073; } .pt img { width:100%; height:100%; object-fit:contain; }
-  .fin.cover img { object-position:100% 50%; }
-  /* ---------- 소개 · 크레딧 (Solito와 같은 짜임) ---------- */
-  .ov { display:grid; grid-template-columns:calc(var(--s) * 864px) 1fr; }
-  .ov .tx .lead { margin:0 0 calc(var(--s) * 48px); font-size:calc(var(--s) * 40px); font-weight:500; line-height:1.38; letter-spacing:-0.03em; word-break:keep-all; color:var(--fg); max-width:none; }
-  .ov .tx p { margin:0 0 calc(var(--s) * 22px); font-size:calc(var(--s) * 19px); line-height:1.8; color:#444; max-width:calc(var(--s) * 680px); word-break:keep-all; }
-  .ov dl { margin:0; display:grid; grid-template-columns:calc(var(--s) * 432px) 1fr; border-top:1px solid var(--line); }
-  .ov dt, .ov dd { margin:0; padding:calc(var(--s) * 18px) 0; border-bottom:1px solid var(--line); font-size:calc(var(--s) * 19px); line-height:1.55; }
-  .ov dt { font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 16px); color:var(--sub); }
-  .ov dd small { display:block; color:var(--sub); font-size:calc(var(--s) * 16px); }
-  .ov .tl { display:inline-flex; align-items:center; gap:calc(var(--s) * 8px); }
-  .ov .tl svg { width:calc(var(--s) * 17px); height:calc(var(--s) * 17px); fill:currentColor; }
-
-  /* ---------- 아래: 메인과 같은 푸터 ---------- */
-  #contact { margin-top:calc(var(--s) * 320px); padding:0 calc(var(--s) * 96px) calc(var(--s) * 44px); font-size:calc(var(--s) * 16px); line-height:1.6; }
-  #contact .nx { display:flex; justify-content:space-between; align-items:baseline; padding-bottom:calc(var(--s) * 160px); }
-  #contact .nx a { color:var(--fg); text-decoration:none; font-family:"Fraunces", serif; font-size:calc(var(--s) * 64px); line-height:1; letter-spacing:-0.01em; }
-  #contact .nx a:hover { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:8px; }
-  #contact .row2 { display:grid; grid-template-columns:calc(var(--s) * 432px) calc(var(--s) * 432px) calc(var(--s) * 432px) 1fr; align-items:start;
+  /* ---------- 아래 ---------- */
+  #contact { margin-top:calc(var(--s) * 240px); padding:0 calc(var(--s) * 96px) calc(var(--s) * 44px); font-size:var(--f16); line-height:1.6; }
+  #contact .nx { display:flex; justify-content:space-between; align-items:baseline; padding-bottom:calc(var(--s) * 120px); }
+  #contact .nx a { color:var(--fg); text-decoration:none; font-size:var(--f24); font-weight:500; letter-spacing:-0.02em; }
+  #contact .nx a:hover { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px; }
+  #contact .row2 { display:grid; grid-template-columns:repeat(4, 1fr); column-gap:var(--gap); align-items:start;
                    border-top:1px solid var(--line); padding-top:calc(var(--s) * 28px); }
   #contact .k { font-family:var(--gro); text-transform:uppercase; }
   #contact .gray { color:var(--sub); }
   #contact a { color:inherit; text-decoration:none; } #contact .row2 a:hover { text-decoration:underline; text-underline-offset:3px; }
   #contact .r { text-align:right; }
   #contact .foot { display:grid; grid-template-columns:1fr auto; margin-top:calc(var(--s) * 96px);
-                   font-family:var(--gro); text-transform:uppercase; font-size:calc(var(--s) * 13px); color:var(--sub); }
-  #toast { position:fixed; left:50%; bottom:calc(var(--s) * 40px); transform:translate(-50%, 20px); opacity:0; z-index:70; pointer-events:none;
-           font-family:var(--gro); font-size:calc(var(--s) * 14px); background:var(--fg); color:#fff; padding:calc(var(--s) * 10px) calc(var(--s) * 18px); border-radius:99px;
-           transition:opacity .3s, transform .4s cubic-bezier(.2,.8,.2,1); }
-  #toast.on { opacity:1; transform:translate(-50%, 0); }
+                   font-family:var(--gro); text-transform:uppercase; font-size:var(--f13); color:var(--sub); }
+
+
+  /* ---------- 좁은 화면 ---------- */
+  @media (max-width: 820px) {
+    :root { --f13:11px; --f16:13px; --f24:18px; --gap:6px; }
+    .wrap { padding:0 16px; }
+    #hero { height:auto; aspect-ratio:4 / 5; }
+    #intro, .ov { grid-template-columns:1fr; row-gap:28px; }
+    #intro { padding-top:36px; }
+    #intro dl { grid-template-columns:84px 1fr; }
+    #intro p, .ov p:not(.lead), .cap > div { max-width:none; }
+    .sc { margin-top:80px; } .cap { padding-bottom:18px; }
+    .rows .poster .aw { left:10px; top:8px; gap:6px; font-size:11px; }
+    .rows .poster .aw b { font-size:12px; padding:4px 9px; }
+    .rows .poster > img { top:15%; height:80%; }
+    .marq { margin-top:80px; aspect-ratio:4 / 3; }
+    .ov { margin-top:80px; } .ov dl { grid-template-columns:96px 1fr; margin-top:24px; }
+    #contact { margin-top:96px; padding:0 16px 24px; } #contact .nx { padding-bottom:48px; }
+    #contact .row2 { grid-template-columns:1fr 1fr; row-gap:14px; }
+    #contact .foot { margin-top:40px; }
+  }
+
+  /* ---------- 공통 추가: 화면·로고처럼 자르면 안 되는 이미지 ---------- */
+  .rows .fit { display:grid; place-items:center; }
+  .rows .fit > img { width:auto; height:auto; max-width:76%; max-height:84%; object-fit:contain; }
+  .rows .fit > img[src$=".svg"] { width:34%; height:auto; }
+  .rows .fit.sh > img { box-shadow:0 calc(var(--s)*20px) calc(var(--s)*44px) rgba(0,0,0,.10); }
+  .rows .dk { background:#121212; }
+  .rows .set { aspect-ratio:16 / 9; display:flex; justify-content:center; align-items:center; gap:calc(var(--s) * 40px); padding:0 calc(var(--s) * 64px); box-sizing:border-box; }
+  .rows .set > div { display:flex; flex-direction:column; align-items:center; gap:calc(var(--s) * 14px); height:74%; min-width:0; }
+  .rows .set img { height:100%; width:auto; max-width:100%; object-fit:contain; }
+  .rows .set.sh img { box-shadow:0 calc(var(--s)*16px) calc(var(--s)*36px) rgba(0,0,0,.10); border-radius:calc(var(--s) * 10px); }
+  .rows .set span { font-family:var(--gro); font-size:var(--f13); color:var(--sub); text-transform:uppercase; white-space:nowrap; }
+  .rows .set.dk span { color:#8c8c8c; }
+  .rows .tg { position:absolute; left:calc(var(--s) * 24px); top:calc(var(--s) * 20px); z-index:1; font-size:var(--f13); line-height:1; color:var(--sub);
+              display:flex; align-items:center; gap:calc(var(--s) * 10px); }
+  .rows .tg b { font-size:var(--f16); font-weight:500; color:#fff; background:var(--fg); border-radius:999px; padding:calc(var(--s) * 7px) calc(var(--s) * 14px); letter-spacing:-0.01em; }
+  .rows .dk .tg b, .rows .ph .tg b { color:var(--fg); background:#fff; }
+  .rows .ph .tg { color:rgba(255,255,255,.85); }
+  .rows a.lk { position:absolute; inset:0; z-index:2; }
+  .rows .sw { aspect-ratio:16 / 9; display:grid; grid-template-columns:repeat(4, 1fr); }
+  .rows .sw > div { display:flex; align-items:flex-end; padding:calc(var(--s) * 24px); font-family:var(--gro); font-size:var(--f13); }
+  .cap a { color:var(--fg); }
+  .rows figure > video { width:100%; height:100%; object-fit:cover; display:block; }
+  @media (max-width: 820px) {
+    .rows .set { gap:10px; padding:0 14px; } .rows .set > div { gap:6px; height:76%; }
+    .rows .tg { left:10px; top:8px; gap:6px; font-size:11px; } .rows .tg b { font-size:12px; padding:4px 9px; }
+    .rows .sw > div { padding:8px; }
+  }
 </style>
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ic-fg" viewBox="0 0 24 24"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.490-2.014-4.490-4.490S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></symbol></svg>
+<body class="at-top">
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ic-ai" viewBox="0 0 24 24"><path d="M5 2h14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zm0 1.6A1.4 1.4 0 0 0 3.6 5v14A1.4 1.4 0 0 0 5 20.4h14a1.4 1.4 0 0 0 1.4-1.4V5A1.4 1.4 0 0 0 19 3.6H5zm4.1 3.3h1.8l3.1 9.6h-1.7l-.8-2.6H8.4l-.8 2.6H6zm.9 1.9-1.2 3.7h2.4zm5.2 1.5h1.6v6.2h-1.6zm.8-2.9a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9z"/></symbol></svg>
+<figure id="hero"><img src="img/photo-back.jpg" alt="DMD 과잠 등판" fetchpriority="high"></figure>
 
-<header id="top" class="wrap">
-  <a class="back lab rise" href="../../index.html#work">← Back to Work</a>
-  <div class="hd">
-    <h1 aria-label="DMD Varsity">DMD|Varsity</h1>
-    <p class="d rise">계원예술대학교 디지털미디어디자인학과,<br>과잠을 다시 디자인했습니다.</p>
-    <div class="meta lab rise"><span class="sub">Category</span><span>Branding · Apparel</span><span class="sub">Team</span><span>3인 팀 작업</span><span class="sub">Year</span><span>2025</span></div>
+<header id="intro" class="wrap half">
+  <div class="rise">
+    <a class="lab bk" href="../../index.html#work">← Back to Work</a>
+    <dl class="lab">
+      <dt class="sub">Category</dt><dd>Branding · Apparel</dd>
+      <dt class="sub">Team</dt><dd>3인 팀 작업</dd>
+      <dt class="sub">Role</dt><dd>스케치 · 일러스트 · 자수/원단</dd>
+      <dt class="sub">Year</dt><dd>2025</dd>
+    </dl>
+  </div>
+  <div class="rise">
+    <h1>DMD Varsity — 계원예술대학교 디지털미디어디자인학과, 과잠을 다시 디자인했습니다</h1>
+    <p>학교의 상징인 월계수 장식으로 전통성을, 그 안의 DMD 타이포그래피와 원형 프레임으로 기획 · 디자인 · 프로그래밍이라는 세 가지 요소가 유기적으로 이어져 있음을 드러냈습니다.</p>
+    <p>디지털과 아날로그, 창의성과 기술이 어우러지며 끊임없이 발전하는 디지털미디어디자인과의 비전을 한 벌의 과잠에 담고자 했습니다.</p>
   </div>
 </header>
 
 <main class="wrap">
-  <div class="stack">
-    <div class="card hero rise" id="hero"><img src="img/photo-back.jpg" alt="DMD 과잠 뒷면을 입은 모습"></div>
-    <div class="two rise">
-      <div class="card front"><img src="img/photo-front.jpg" alt="DMD 과잠 앞면" loading="lazy"><span class="lab sub t">Front</span></div>
-      <div class="card dark patch" id="patch"><img src="img/emblem.png" alt="DMD 엠블럼" loading="lazy"><span class="glint"></span>
-        <span class="lab sub t">Emblem</span><span class="lab sub">Since 1993</span><span class="lab sub r">Kaywon University<br>of Art &amp; Design</span></div>
+
+  <section class="sc">
+    <div class="cap rise"><div><span class="lab sub" style="margin:0">01</span><h2>Reference · 월계수와 원형 엠블럼</h2>
+      <p>디지털미디어디자인과의 특징인 기획 · 디자인 · 프로그래밍을 살릴 수 있도록, 전통 있는 대학 엠블럼의 원형 구조와 월계수 장식을 레퍼런스로 삼았습니다.</p><span class="lab sub">Since 1993 · Kaywon University of Art & Design</span></div></div>
+    <div class="rows">
+      <div class="half">
+      <figure class="rise"><img src="img/photo-front.jpg" alt="DMD 과잠 앞면" loading="lazy"></figure>
+      <figure class="fit dk rise"><img src="img/emblem.png" alt="DMD 엠블럼" loading="lazy"></figure>
+      </div>
+      <figure class="wide fit rise"><img src="img/ref.jpg" alt="대학 엠블럼 레퍼런스" loading="lazy"></figure>
     </div>
-  </div>
+  </section>
 
-  <div class="sh"><span class="lab sub rise">(01)</span><span class="lab rise">Reference</span></div>
-  <div class="card ref rise"><img src="img/ref.jpg" alt="대학 엠블럼 레퍼런스" loading="lazy"><span class="lab sub t">Reference</span><span class="lab sub r">월계수 · 원형 엠블럼</span></div>
-  <div class="cap rise"><span class="lab sub">01 — Reference</span><p>디지털미디어디자인과의 특징인 기획 · 디자인 · 프로그래밍을 살릴 수 있도록, 전통 있는 대학 엠블럼의 원형 구조와 월계수 장식을 레퍼런스로 삼았습니다.</p></div>
-
-  <div class="sh" style="padding-top:0"><span class="lab sub rise">(02)</span><span class="lab rise">Sketch</span></div>
-  <div class="card dark sk" id="sk">
-    <img src="img/sketch-1.jpg" alt="엠블럼 손 스케치 1" style="--r:-3deg" loading="lazy">
-    <img src="img/sketch-2.jpg" alt="엠블럼 손 스케치 2" style="--r:2.5deg" loading="lazy">
-    <span class="lab sub">월계수 · 원형 프레임 · DMD 모노그램</span><span class="lab sub r">Hand sketch</span>
-  </div>
-  <div class="cap rise"><span class="lab sub">02 — Sketch</span><p>학교의 상징인 월계수와 원형 프레임, 그 안의 DMD 모노그램을 손으로 먼저 그려 보며 엠블럼의 뼈대를 잡았습니다.<small>초기 디자인 스케치 직접 작업</small></p></div>
-
-  <div class="sh" style="padding-top:0"><span class="lab sub rise">(03)</span><span class="lab rise">Logo</span></div>
-  <div class="card dark lg rise">
-    <figure><div class="ims"><img class="on" data-s="sans" src="img/sans-1.jpg" alt="DMD 로고 ver1"></div><figcaption>ver 1.</figcaption></figure>
-    <figure><div class="ims"><img class="on" data-s="sans" src="img/sans-2.jpg" alt="DMD 로고 ver2"></div><figcaption>ver 2.</figcaption></figure>
-    <figure><div class="ims"><img class="on" data-s="sans" src="img/sans-3.jpg" alt="DMD 로고 ver3"></div><figcaption>ver 3.</figcaption></figure>
-    <span class="lab sub t">Logo</span>
-  </div>
-  <div class="cap rise"><span class="lab sub">03 — Logo</span><p>스케치를 바탕으로 DMD 로고를 다듬고, 세 가지 스타일로 적용해 보았습니다.</p></div>
-
-  <div class="sh" style="padding-top:0"><span class="lab sub rise">(04)</span><span class="lab rise">Jacket</span></div>
-  <div class="card jk3 rise">
-    <figure><img src="img/bk-sans-1.jpg" alt="뒷면 시안 ver1" loading="lazy"><figcaption>ver 1.</figcaption></figure>
-    <figure class="pick2"><img src="img/bk-sans-2.jpg" alt="뒷면 시안 ver2" loading="lazy"><figcaption>ver 2. — Selected</figcaption></figure>
-    <figure><img src="img/bk-sans-3.jpg" alt="뒷면 시안 ver3" loading="lazy"><figcaption>ver 3.</figcaption></figure>
-    <span class="lab sub t">Back · 3 versions</span><span class="lab sub r">ver 2 선정</span>
-  </div>
-  <div class="cap rise"><span class="lab sub">04 — Jacket</span><p>세 가지 등판 시안 가운데, 엠블럼을 가장 깔끔하게 정리한 두 번째 시안이 최종 디자인으로 선정되었습니다.</p></div>
-
-  <div class="sh" style="padding-top:0"><span class="lab sub rise">(05)</span><span class="lab rise">Final</span></div>
-  <div class="two rise">
-    <div class="card fin"><img src="img/final-front.jpg" alt="최종 과잠 앞면 디자인" loading="lazy"><span class="lab sub t">Final · Front</span></div>
-    <div class="card cover fin"><img src="img/mock-detail.jpg" alt="K 아플리케와 소매 패치 디테일" loading="lazy"><span class="lab sub t" style="color:#fff">Detail</span></div>
-  </div>
-  <div class="card dark pt rise"><img src="img/patches.jpg" alt="자수 사양: 25 · K · 등판 엠블럼 · 소매 패치" loading="lazy"><span class="lab sub t">Embroidery</span></div>
-  <div class="cap rise"><span class="lab sub">05 — Final</span><p>선정된 디자인을 바탕으로 앞면까지 깔끔하게 다시 그리고, 자리마다 어울리는 자수 방식과 원단을 조합했습니다.<small>오른쪽 소매 25 · 컴퓨터 자수 (Roboto Black) / 왼가슴 K · 아플리케 자수 / 등판 엠블럼 · 컴퓨터 자수 / 왼쪽 소매 · 패치 자수</small></p></div>
-
-  <div class="sh" style="padding-top:0"><span class="lab sub rise">(06)</span><span class="lab rise">Mockup</span></div>
-  <div class="stack rise">
-    <div class="card cover mk"><img src="img/mock-flat.jpg" alt="최종 과잠 목업" loading="lazy"></div>
-  </div>
-  <div class="cap rise"><span class="lab sub">06 — Mockup</span><p>울 몸판과 가죽 소매, 흑백 스트라이프 립 위에 자수와 패치를 올려 실제로 입었을 때의 모습을 확인했습니다.</p></div>
-
-  <div class="sh" style="padding-top:0"><span class="lab sub rise">(07)</span><span class="lab rise">Overview</span></div>
-  <div class="ov">
-    <div class="tx rise">
-      <p class="lead">학교의 전통 위에,<br>우리 과의 이야기를 새겼습니다.</p>
-      <p>학교의 상징인 월계수 장식으로 전통성을, 그 안의 DMD 타이포그래피와 원형 프레임으로 기획 · 디자인 · 프로그래밍이라는 세 가지 요소가 유기적으로 이어져 있음을 드러냈습니다.</p>
-      <p>디지털과 아날로그, 창의성과 기술이 어우러지며 끊임없이 발전하는 디지털미디어디자인과의 비전을 한 벌의 과잠에 담고자 했습니다.</p>
+  <section class="sc">
+    <div class="cap rise"><div><span class="lab sub" style="margin:0">02</span><h2>Sketch · 손으로 먼저</h2>
+      <p>학교의 상징인 월계수와 원형 프레임, 그 안의 DMD 모노그램을 손으로 먼저 그려 보며 엠블럼의 뼈대를 잡았습니다.</p><span class="lab sub">초기 디자인 스케치 직접 작업</span></div></div>
+    <div class="rows">
+      <div class="half">
+      <figure class="rise"><img src="img/sketch-1.jpg" alt="엠블럼 손 스케치 1" loading="lazy"></figure>
+      <figure class="rise"><img src="img/sketch-2.jpg" alt="엠블럼 손 스케치 2" loading="lazy"></figure>
+      </div>
     </div>
+  </section>
+
+  <section class="sc">
+    <div class="cap rise"><div><span class="lab sub" style="margin:0">03</span><h2>Logo · Jacket · 세 가지 시안</h2>
+      <p>스케치를 바탕으로 DMD 로고를 다듬어 세 가지 스타일로 적용했고, 등판 시안 가운데 엠블럼을 가장 깔끔하게 정리한 두 번째 시안이 최종으로 선정되었습니다.</p><span class="lab sub">ver 2 선정</span></div></div>
+    <div class="rows">
+      <figure class="set dk rise"><div><img src="img/sans-1.jpg" alt="ver 1." loading="lazy"><span>ver 1.</span></div><div><img src="img/sans-2.jpg" alt="ver 2." loading="lazy"><span>ver 2.</span></div><div><img src="img/sans-3.jpg" alt="ver 3." loading="lazy"><span>ver 3.</span></div></figure>
+      <figure class="set  rise"><div><img src="img/bk-sans-1.jpg" alt="ver 1." loading="lazy"><span>ver 1.</span></div><div><img src="img/bk-sans-2.jpg" alt="ver 2. — Selected" loading="lazy"><span>ver 2. — Selected</span></div><div><img src="img/bk-sans-3.jpg" alt="ver 3." loading="lazy"><span>ver 3.</span></div></figure>
+    </div>
+  </section>
+
+  <section class="sc">
+    <div class="cap rise"><div><span class="lab sub" style="margin:0">04</span><h2>Final · 자수와 원단</h2>
+      <p>선정된 디자인으로 앞면까지 다시 그리고, 자리마다 어울리는 자수 방식과 원단을 조합했습니다. 울 몸판과 가죽 소매, 흑백 스트라이프 립 위에 자수와 패치를 올렸습니다.</p><span class="lab sub">오른쪽 소매 25 · 컴퓨터 자수 / 왼가슴 K · 아플리케 / 등판 엠블럼 · 컴퓨터 자수 / 왼쪽 소매 · 패치</span></div></div>
+    <div class="rows">
+      <div class="half">
+      <figure class="rise"><img src="img/final-front.jpg" alt="최종 앞면" loading="lazy"></figure>
+      <figure class="rise"><img src="img/mock-detail.jpg" alt="과잠 디테일" loading="lazy"></figure>
+      </div>
+      <figure class="wide rise"><img src="img/patches.jpg" alt="자수와 패치" loading="lazy"></figure>
+      <figure class="wide rise"><img src="img/mock-flat.jpg" alt="과잠 목업" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="ov half">
+    <div class="rise"><span class="lab sub">Overview</span></div>
     <div class="rise">
+      <p class="lead">학교의 전통 위에, 우리 과의 이야기를 새겼습니다.</p>
+      <p>레퍼런스 조사에서 손 스케치, 로고, 세 가지 등판 시안을 거쳐 두 번째 시안을 최종으로 정하고, 자수와 원단을 조합해 목업으로 완성했습니다.</p>
       <dl>
         <dt>Project</dt><dd>학과 과잠 제안<small>3인 팀 작업</small></dd>
         <dt>For</dt><dd>계원예술대학교<br>디지털미디어디자인학과<small>Since 1993</small></dd>
         <dt>Role</dt><dd>초기 디자인 스케치 · 일러스트 작업<br>자수와 원단을 어울리게 조합한 디자인<small>3인 팀 중 담당한 부분</small></dd>
         <dt>Process</dt><dd>레퍼런스 → 손 스케치 → 로고 → 시안 3종 (ver 2 선정) → 자수 · 원단 → 목업</dd>
-        <dt>Tools</dt><dd><span class="tl"><svg aria-hidden="true"><use href="#ic-ai"/></svg>Illustrator</span>&nbsp;&nbsp;&nbsp;<span class="tl"><svg aria-hidden="true"><use href="#ic-fg"/></svg>Figma</span></dd>
+        <dt>Tools</dt><dd>Illustrator · Figma</dd>
         <dt>Year</dt><dd>2025</dd>
       </dl>
     </div>
-  </div>
+  </section>
 </main>
 
 <footer id="contact">
@@ -271,7 +265,7 @@
     <div class="k">Joung Dahyeon<br><span class="gray">Visual Designer</span></div>
     <div><a href="mailto:junglookke@gmail.com?subject=%5B%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%5D%20%EB%AC%B8%EC%9D%98" class="mail">junglookke@gmail.com</a></div>
     <div><a href="#">Instagram</a><br><a href="#">Behance</a></div>
-    <div class="r k"><a href="#top">Back to top ↑</a></div>
+    <div class="r k"><a href="#hero">Back to top ↑</a></div>
   </div>
   <div class="foot"><div>©2026 Joung Dahyeon</div><div>Portfolio</div></div>
 </footer>
@@ -286,25 +280,47 @@
   <div class="c" style="right:96px; top:44px; text-align:right">Portfolio<br>©2026</div>
 </div></div>
 <div id="dot"></div>
-<div id="toast"></div>
-
 
 <script>
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 window.scrollTo(0, 0);
 (function(){
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function fit(){ var s = document.documentElement.clientWidth / 1920; document.documentElement.style.setProperty('--s', s);
-    document.getElementById('nav').style.transform = 'scale(' + s + ')'; }
+  var navEl = document.getElementById('nav');
+  function fit(){ var s = document.documentElement.clientWidth / 1920; document.documentElement.style.setProperty('--s', s); navEl.style.transform = 'scale(' + s + ')'; }
   fit(); addEventListener('resize', fit);
+
+  // ---------- 메뉴 숨김: 내려가면 숨고, 맨 위에 마우스를 대거나(폰은 위로 올리면) 다시 나옴 ----------
+  var b = document.body, off = false, hover = false, lastY = scrollY, touch = matchMedia('(hover: none)').matches;
+  function navUpdate(){
+    var y = scrollY, o = y > 8 && !hover;
+    if (touch){ if (y < lastY - 4) o = false; else if (y <= lastY + 4) o = off && y > 8; }
+    lastY = y; if (o !== off){ off = o; b.classList.toggle('nav-off', off); }
+    b.classList.toggle('at-top', y < 8);
+  }
+  addEventListener('scroll', navUpdate, { passive:true });
+  addEventListener('pointermove', function(e){
+    if (e.pointerType !== 'mouse') return;
+    var s = document.documentElement.clientWidth / 1920, h = e.clientY < (off ? 28 : 120 * s);
+    if (h !== hover){ hover = h; navUpdate(); }
+  });
+  document.documentElement.addEventListener('mouseleave', function(){ if (hover){ hover = false; navUpdate(); } });
+
+  // ---------- 확대 막기 (메인과 같게) ----------
+  addEventListener('wheel', function(e){ if (e.ctrlKey || e.metaKey) e.preventDefault(); }, { passive:false });
+  addEventListener('keydown', function(e){ if ((e.ctrlKey || e.metaKey) && /^(=|\+|-|_|0)$/.test(e.key)) e.preventDefault(); });
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function(t){ addEventListener(t, function(e){ e.preventDefault(); }, { passive:false }); });
+  addEventListener('touchmove', function(e){ if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive:false });
+  var lastTap = 0;
+  addEventListener('touchend', function(e){ var n = Date.now(); if (n - lastTap < 320 && !e.target.closest('a, button')) e.preventDefault(); lastTap = n; }, { passive:false });
+  addEventListener('contextmenu', function(e){ if (e.target.tagName === 'IMG') e.preventDefault(); });
 
   // ---------- 커서 ----------
   var dot = document.getElementById('dot');
   addEventListener('pointermove', function(e){
+    if (e.pointerType !== 'mouse') return;
     dot.style.opacity = 1; dot.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
-    var t = e.target.closest ? e.target : document.body, cmp = !!t.closest('[data-cmp]');
-    dot.classList.toggle('drag', cmp);
-    dot.classList.toggle('big', !cmp && !!t.closest('a, button, .patch, .sk img'));
+    dot.classList.toggle('big', !!(e.target.closest && e.target.closest('a, button, .marq')));
   });
   addEventListener('pointerleave', function(){ dot.style.opacity = 0; });
 
@@ -313,11 +329,10 @@ window.scrollTo(0, 0);
   function sfxInit(){ if (sfx.ctx) return; var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     sfx.ctx = new AC(); var lp = sfx.ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3800;
     sfx.out = sfx.ctx.createGain(); sfx.out.gain.value = 0.55; lp.connect(sfx.out); sfx.out.connect(sfx.ctx.destination); sfx.lp = lp; }
-  function blip(kind){
+  function blip(){
     if (!sfx.on || !sfx.ctx) return;
     var c = sfx.ctx, t = c.currentTime; if (t - sfx.last < 0.085) return; sfx.last = t;
-    var base = kind === 'merge' ? 480 : 820, f0 = base * (0.85 + Math.random() * 0.3), f1 = f0 * (kind === 'merge' ? 1.9 : 2.4);
-    var dur = kind === 'merge' ? 0.12 : kind === 'click' ? 0.05 : 0.085, o = c.createOscillator(), g = c.createGain();
+    var f0 = 820 * (0.85 + Math.random() * 0.3), f1 = f0 * 2.4, dur = 0.05, o = c.createOscillator(), g = c.createGain();
     o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.7);
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g); g.connect(sfx.lp); o.start(t); o.stop(t + dur + 0.02);
@@ -325,11 +340,11 @@ window.scrollTo(0, 0);
   var snd = document.getElementById('snd');
   function sndSet(v){ sfx.on = v; snd.querySelector('span').textContent = v ? 'On' : 'Off'; snd.setAttribute('aria-pressed', v);
     try { localStorage.setItem('flex-sound', v ? '1' : '0'); } catch(e){}
-    if (v){ sfxInit(); sfx.ctx && sfx.ctx.resume(); sfx.last = -1; blip('click'); } }
+    if (v){ sfxInit(); sfx.ctx && sfx.ctx.resume(); sfx.last = -1; blip(); } }
   snd.addEventListener('click', function(e){ e.preventDefault(); sndSet(!sfx.on); });
   try { if (localStorage.getItem('flex-sound') === '1'){ snd.querySelector('span').textContent = 'On';
     addEventListener('pointerdown', function f(){ removeEventListener('pointerdown', f); if (!sfx.on){ sfx.on = true; sfxInit(); sfx.ctx && sfx.ctx.resume(); } }); } } catch(e){}
-  addEventListener('click', function(e){ if (e.target.closest('a') && !e.target.closest('#snd')) blip('click'); }, true);
+  addEventListener('click', function(e){ if (e.target.closest('a') && !e.target.closest('#snd')) blip(); }, true);
 
   // ---------- 부드러운 스크롤 ----------
   var sc = { y:scrollY, t:scrollY, on:false, lt:0 };
@@ -338,7 +353,7 @@ window.scrollTo(0, 0);
   function tick(t){ var dt = Math.min(0.05, (t - sc.lt) / 1000); sc.lt = t; sc.y += (sc.t - sc.y) * (1 - Math.exp(-dt * 4.5));
     if (Math.abs(sc.t - sc.y) < 0.4){ sc.y = sc.t; sc.on = false; } window.scrollTo(0, sc.y); if (sc.on) requestAnimationFrame(tick); }
   if (!calm){
-    addEventListener('wheel', function(e){ if (e.ctrlKey) return; e.preventDefault();
+    addEventListener('wheel', function(e){ if (e.ctrlKey || e.metaKey) return; e.preventDefault();
       var d = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1); glide((sc.on ? sc.t : scrollY) + d * 0.8); }, { passive:false });
     addEventListener('scroll', function(){ if (!sc.on){ sc.y = sc.t = scrollY; } });
   }
@@ -346,37 +361,37 @@ window.scrollTo(0, 0);
     var h = a.getAttribute('href'); if (h === '#'){ e.preventDefault(); return; }
     var el = document.querySelector(h); if (!el) return; e.preventDefault(); glide(el.getBoundingClientRect().top + scrollY); }); });
 
-  var toast = document.getElementById('toast');
-  function say(msg){ toast.textContent = msg; toast.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(function(){ toast.classList.remove('on'); }, 1600); }
   document.querySelectorAll('a.mail').forEach(function(a){ a.addEventListener('click', function(){
     var addr = a.textContent.trim(); if (a.dataset.busy) return;
     try { navigator.clipboard && navigator.clipboard.writeText(addr).catch(function(){}); } catch(e){}
     a.dataset.busy = '1'; a.textContent = '주소 복사됨 ✓'; setTimeout(function(){ a.textContent = addr; delete a.dataset.busy; }, 1800); }); });
 
-
-  // ---------- 제목: 글자가 하나씩 맺힌다 (둘째 줄은 회색) ----------
-  var h1 = document.querySelector('#top h1'), hl = h1.textContent.split('|'), hn = 0;
-  h1.innerHTML = hl.map(function(line, k){ return line.split('').map(function(c){ return '<i' + (k ? ' class="sub"' : '') + ' style="transition-delay:' + (0.06 * hn++ + 0.15) + 's">' + c + '</i>'; }).join(''); }).join('<br>');
-  requestAnimationFrame(function(){ requestAnimationFrame(function(){ h1.classList.add('in'); }); });
-
-  // ---------- 보이면 등장 ----------
-  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin:'0px 0px -12% 0px' });
-  document.querySelectorAll('.rise, #sk').forEach(function(el){ io.observe(el); });
-
-  // ---------- 엠블럼: 마우스 쪽으로 기울고 빛이 따라온다 ----------
-  (function(){ var p = document.getElementById('patch'), im = p.querySelector('img');
-    p.addEventListener('pointermove', function(e){ var b = p.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
-      im.style.setProperty('--ry', ((x - .5) * 22).toFixed(2) + 'deg'); im.style.setProperty('--rx', ((.5 - y) * 22).toFixed(2) + 'deg');
-      p.style.setProperty('--gx', (x * 100).toFixed(1) + '%'); p.style.setProperty('--gy', (y * 100).toFixed(1) + '%'); });
-    p.addEventListener('pointerleave', function(){ im.style.removeProperty('--rx'); im.style.removeProperty('--ry'); });
+  // ---------- 마지막 포스터 줄: 천천히 흐르고, 꾹 눌러 좌우로 끌 수 있음 (놓으면 미끄러지다 다시 흐름) ----------
+  (function(){
+    var m = document.querySelector('.marq'); if (!m) return; var tr = m.querySelector('.track');
+    var x = 0, v = 0, drag = false, over = false, seen = false, running = false, lx = 0, lt = 0, last = 0;
+    function auto(){ return calm ? 0 : -m.clientWidth / 40; }          // 화면 폭의 1/40 만큼 1초에
+    function half(){ return (tr.scrollWidth + parseFloat(getComputedStyle(tr).columnGap || 0)) / 2; }
+    function wrap(){ var h = half(); if (h > 0){ while (x <= -h) x += h; while (x > 0) x -= h; } }
+    function frame(t){
+      var dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
+      if (!drag){ var target = over ? 0 : auto(); v += (target - v) * (1 - Math.exp(-dt * 3.2)); x += v * dt; }
+      wrap(); tr.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+      if (seen) requestAnimationFrame(frame); else { last = 0; running = false; }
+    }
+    new IntersectionObserver(function(es){ seen = es[0].isIntersecting; if (seen && !running){ running = true; requestAnimationFrame(frame); } }).observe(m);
+    m.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse'){ over = true; dot.classList.add('big'); } });
+    m.addEventListener('pointerleave', function(e){ if (e.pointerType === 'mouse'){ over = false; dot.classList.remove('big'); } });
+    m.addEventListener('pointerdown', function(e){ drag = true; lx = e.clientX; lt = performance.now(); v = 0; try { m.setPointerCapture(e.pointerId); } catch(_){} });
+    m.addEventListener('pointermove', function(e){ if (!drag) return; var n = performance.now(), dx = e.clientX - lx;
+      x += dx; var iv = dx / Math.max(0.008, (n - lt) / 1000); v = v * 0.6 + iv * 0.4; lx = e.clientX; lt = n; });
+    function up(){ if (!drag) return; drag = false; if (performance.now() - lt > 80) v = 0; }
+    m.addEventListener('pointerup', up); m.addEventListener('pointercancel', up);
   })();
 
-  // ---------- 첫 사진: 스크롤하면 천천히 줌 아웃 ----------
-  var hero = document.querySelector('#hero img');
-  function frame(){ var b = hero.parentNode.getBoundingClientRect(), vh = innerHeight;
-    if (b.bottom > 0 && b.top < vh){ var q = Math.max(0, Math.min(1, (vh - b.top) / (vh + b.height))); hero.style.setProperty('--z', (1.12 - q * 0.12).toFixed(4)); }
-    requestAnimationFrame(frame); }
-  if (!calm) frame(); else hero.style.setProperty('--z', 1);
+  // ---------- 보이면 조용히 나타남 ----------
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin:'0px 0px -8% 0px' });
+  document.querySelectorAll('.rise').forEach(function(el){ io.observe(el); });
 })();
 </script>
 </body>
