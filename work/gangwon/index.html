@@ -86,6 +86,20 @@
   .rows .half > figure { aspect-ratio:4 / 5; }
   .rows .wide { aspect-ratio:16 / 9; }
   .rows figure > img { width:100%; height:100%; object-fit:cover; }
+  /* ---------- 강원 장면 (Frame 42): 둥근 모서리, 넓은 사진 + 반반 ---------- */
+  .rows.r2 figure { border-radius:calc(var(--s) * 27px); }
+  .rows.r2 .half > figure { aspect-ratio:1 / 1; }
+  .rows.r2 .w1 { aspect-ratio:1756 / 742; }
+  .rows.r2 .w2 { aspect-ratio:1769 / 850; }
+  .rows.r2 .aw { position:absolute; z-index:1; left:calc(var(--s) * 24px); top:calc(var(--s) * 20px); display:flex; align-items:center; gap:calc(var(--s) * 10px); font-size:var(--f13); color:var(--fg); background:rgba(255,255,255,.88); border-radius:999px; padding:calc(var(--s) * 4px) calc(var(--s) * 14px) calc(var(--s) * 4px) calc(var(--s) * 4px); }
+  .rows.r2 .aw b { font-size:var(--f16); font-weight:500; color:#fff; background:var(--fg); border-radius:999px; padding:calc(var(--s) * 7px) calc(var(--s) * 14px); letter-spacing:-0.01em; }
+  .rows.r2 .pc { aspect-ratio:16 / 9; background:var(--card); }
+  .rows.r2 .pc > img { position:absolute; left:50%; top:50%; width:auto; height:84%; transform:translate(-50%,-50%); object-fit:contain; border-radius:0; box-shadow:0 calc(var(--s) * 18px) calc(var(--s) * 40px) rgba(0,0,0,.12); }
+  .endw { margin-top:var(--gap); border-radius:calc(var(--s) * 27px); overflow:hidden; aspect-ratio:1536 / 1152; }
+  .endw img { width:100%; height:100%; object-fit:cover; }
+  .marq { border-radius:calc(var(--s) * 27px); }
+  #intro .award { display:inline-flex; align-items:center; gap:calc(var(--s) * 10px); margin:0 0 calc(var(--s) * 22px); padding:calc(var(--s) * 7px) calc(var(--s) * 16px) calc(var(--s) * 7px) calc(var(--s) * 8px); border-radius:99px; background:#111; color:#fff; font-size:var(--f13); line-height:1.4; max-width:none; }
+  #intro .award i { font-style:normal; font-family:var(--gro); background:#fff; color:#111; border-radius:99px; padding:calc(var(--s) * 2px) calc(var(--s) * 10px); }
   /* 포스터 한 장 그대로 (자르지 않음) + 수상 표시 */
   .rows .poster { display:grid; place-items:center; }
   .rows .poster > img { position:absolute; left:50%; top:7%; width:auto; height:90%; translate:-50% 0; object-fit:contain; box-shadow:0 calc(var(--s)*20px) calc(var(--s)*44px) rgba(0,0,0,.10); }
@@ -135,6 +149,7 @@
     #intro dl { grid-template-columns:84px 1fr; }
     #intro p, .ov p:not(.lead), .cap > div { max-width:none; }
     .sc { margin-top:80px; } .cap { padding-bottom:18px; }
+    .rows.r2 figure, .endw, .marq { border-radius:12px; } #intro .award { padding:5px 12px 5px 5px; gap:8px; margin-bottom:12px; font-size:11px; } #intro .award i { padding:1px 8px; } .rows.r2 .aw { left:10px; top:8px; gap:6px; font-size:11px; } .rows.r2 .aw { padding:3px 10px 3px 3px; } .rows.r2 .aw b { font-size:12px; padding:3px 9px; }
     .rows .poster .aw { left:10px; top:8px; gap:6px; font-size:11px; }
     .rows .poster .aw b { font-size:12px; padding:4px 9px; }
     .rows .poster > img { top:15%; height:80%; }
@@ -162,6 +177,7 @@
     </dl>
   </div>
   <div class="rise">
+    <div class="award"><i>Award</i>강원디자인진흥원 공모전 · 특선 1 · 입선 4</div>
     <h1>10 Storytelling — 강원의 다섯 장면</h1>
     <p>10 Storytelling은 하나의 주제를 정하여 자신의 이야기를 시각적으로 표현하는 수업입니다. 저는 이 수업을 강원디자인진흥원 공모전 참가와 엮어, ‘강원을 바라보는 나만의 시선’을 이야기로 담았습니다.</p>
     <p>공모전에 낼 수 있는 분량에 맞춰 강원을 대표하는 다섯 장면 — 단오제, 설악산, 대관령, 중앙시장, 강원공예 — 으로 좁혔고, 장면마다 한 가지 색과 그곳을 즐기는 인물 하나를 정해 다섯 장이 하나의 시리즈로 읽히도록 했습니다. 그 결과 다섯 점 모두 수상했습니다.</p>
@@ -173,14 +189,12 @@
   <section class="sc">
     <div class="cap rise"><div><span class="lab sub" style="margin:0">01</span><h2>단오제 · 흥겨운 강원</h2>
       <p>전통이 살아나는 날, 사람과 사람이 어우러지는 강릉의 여름.</p><span class="lab sub">음력 5월 5일 · 강릉 단오</span></div></div>
-    <div class="rows">
+    <div class="rows r2">
+      <figure class="wide pc rise"><span class="aw"><b>입선</b>강원디자인진흥원</span><img src="img/p-dano.jpg" alt="단오제 포스터" loading="lazy"></figure>
+      <figure class="wide w1 rise"><img src="img/dano-wide.jpg" alt="강릉 단오제 마당에서 리본을 휘감으며 춤추는 사람" loading="lazy"></figure>
       <div class="half">
-        <figure class="poster rise"><span class="aw"><b>입선</b>강원디자인진흥원</span><img src="img/dano-4.jpg" alt="단오제 포스터" loading="lazy"></figure>
-        <figure class="rise"><img src="img/dano-5.jpg" alt="벽에 붙인 단오제 포스터" loading="lazy"></figure>
-      </div>
-      <div class="half">
-        <figure class="rise"><img src="img/pt-dano.jpg" alt="단오제 사진 위 타이틀" loading="lazy"></figure>
-        <figure class="rise"><img src="img/dano-1.jpg" alt="단오제 사진" loading="lazy"></figure>
+        <figure class="rise"><img src="img/dano-wall.jpg" alt="벽에 붙인 단오제 포스터" loading="lazy"></figure>
+        <figure class="rise"><img src="img/dano-ground.jpg" alt="바닥에 앉아 리본을 날리는 단오제 춤꾼" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -188,61 +202,49 @@
   <section class="sc">
     <div class="cap rise"><div><span class="lab sub" style="margin:0">02</span><h2>설악산 · 활기찬 강원</h2>
       <p>한 걸음씩 산길을 오르며 만나는 바람과 숲, 그리고 설악의 깊은 풍경.</p><span class="lab sub">해발 1,708m · 대청봉</span></div></div>
-    <div class="rows">
+    <div class="rows r2">
+      <figure class="wide pc rise"><span class="aw"><b>입선</b>강원디자인진흥원</span><img src="img/p-seorak.jpg" alt="설악산 포스터" loading="lazy"></figure>
       <div class="half">
-        <figure class="poster rise"><span class="aw"><b>입선</b>강원디자인진흥원</span><img src="img/seorak-2.jpg" alt="설악산 포스터" loading="lazy"></figure>
-        <figure class="rise"><img src="img/seorak-5.jpg" alt="거리 광고판 속 설악산 포스터" loading="lazy"></figure>
+        <figure class="rise"><img src="img/seorak-board.jpg" alt="거리 광고판 속 설악산 포스터" loading="lazy"></figure>
+        <figure class="rise"><img src="img/seorak-hike.jpg" alt="설악산 산행 사진" loading="lazy"></figure>
       </div>
-      <figure class="wide rise"><img src="img/seorak-1.jpg?v=2" alt="설악산 능선 풍경" loading="lazy"></figure>
-      <div class="half">
-        <figure class="rise"><img src="img/pt-seorak.jpg" alt="설악산 사진 위 타이틀" loading="lazy"></figure>
-        <figure class="rise"><img src="img/seorak-4.jpg" alt="설악산 산행 사진" loading="lazy"></figure>
-      </div>
+      <figure class="wide w2 rise"><img src="img/seorak-mount.jpg" alt="설악산 능선 풍경" loading="lazy"></figure>
     </div>
   </section>
 
   <section class="sc">
     <div class="cap rise"><div><span class="lab sub" style="margin:0">03</span><h2>대관령 · 편안한 강원</h2>
       <p>드넓은 초원과 시원한 바람 사이, 잠시 걸음을 늦추는 대관령의 쉼.</p><span class="lab sub">해발 1,157m · 선자령</span></div></div>
-    <div class="rows">
+    <div class="rows r2">
+      <figure class="wide pc rise"><span class="aw"><b>특선</b>강원디자인진흥원</span><img src="img/p-daegwan.jpg" alt="대관령 포스터" loading="lazy"></figure>
       <div class="half">
-        <figure class="poster rise"><span class="aw"><b>특선</b>강원디자인진흥원</span><img src="img/daegwan-2.jpg" alt="대관령 포스터" loading="lazy"></figure>
         <figure class="rise"><img src="img/daegwan-5.jpg" alt="태블릿 속 대관령 포스터" loading="lazy"></figure>
-      </div>
-      <figure class="wide rise"><img src="img/daegwan-3.jpg" alt="대관령 목장 풍경" loading="lazy"></figure>
-      <div class="half">
-        <figure class="rise"><img src="img/pt-daegwan.jpg" alt="대관령 사진 위 타이틀" loading="lazy"></figure>
         <figure class="rise"><img src="img/daegwan-4.jpg" alt="대관령 양 사진" loading="lazy"></figure>
       </div>
+      <figure class="wide w2 rise"><img src="img/daegwan-3.jpg" alt="대관령 목장 풍경" loading="lazy"></figure>
     </div>
   </section>
 
   <section class="sc">
     <div class="cap rise"><div><span class="lab sub" style="margin:0">04</span><h2>중앙시장 · 맛있는 강원</h2>
       <p>고소한 냄새와 정겨운 사람들 사이, 강릉의 맛을 만나는 시장 골목.</p><span class="lab sub">강원 강릉시 금성로 21</span></div></div>
-    <div class="rows">
+    <div class="rows r2">
+      <figure class="wide pc rise"><span class="aw"><b>입선</b>강원디자인진흥원</span><img src="img/p-market.jpg" alt="중앙시장 포스터" loading="lazy"></figure>
       <div class="half">
-        <figure class="poster rise"><span class="aw"><b>입선</b>강원디자인진흥원</span><img src="img/market-4.jpg" alt="중앙시장 포스터" loading="lazy"></figure>
         <figure class="rise"><img src="img/market-3.jpg" alt="건물 외벽의 중앙시장 포스터" loading="lazy"></figure>
-      </div>
-      <figure class="wide rise"><img src="img/market-w.jpg?v=2" alt="불 켜진 시장 골목" loading="lazy"></figure>
-      <div class="half">
-        <figure class="rise"><img src="img/pt-market.jpg" alt="중앙시장 사진 위 타이틀" loading="lazy"></figure>
         <figure class="rise"><img src="img/market-2.jpg" alt="중앙시장 상점가 사진" loading="lazy"></figure>
       </div>
+      <figure class="wide w2 rise"><img src="img/market-w.jpg?v=2" alt="불 켜진 시장 골목" loading="lazy"></figure>
     </div>
   </section>
 
   <section class="sc">
     <div class="cap rise"><div><span class="lab sub" style="margin:0">05</span><h2>강원공예 · 우아한 강원</h2>
       <p>흙을 빚고 무늬를 새기는 손끝에서 태어나는 강원의 오래된 멋.</p><span class="lab sub">600년의 백자 · 오늘의 손길</span></div></div>
-    <div class="rows">
+    <div class="rows r2">
+      <figure class="wide pc rise"><span class="aw"><b>입선</b>강원디자인진흥원</span><img src="img/p-craft.jpg" alt="강원공예 포스터" loading="lazy"></figure>
       <div class="half">
-        <figure class="poster rise"><span class="aw"><b>입선</b>강원디자인진흥원</span><img src="img/craft-2.jpg" alt="강원공예 포스터" loading="lazy"></figure>
         <figure class="rise"><img src="img/craft-8.jpg" alt="거리 벽면의 강원공예 포스터" loading="lazy"></figure>
-      </div>
-      <div class="half">
-        <figure class="rise"><img src="img/pt-craft.jpg" alt="강원공예 사진 위 타이틀" loading="lazy"></figure>
         <figure class="rise"><img src="img/craft-4.jpg" alt="도자기 작업 사진" loading="lazy"></figure>
       </div>
     </div>
@@ -251,9 +253,10 @@
   <!-- 다섯 장이 상자를 꽉 채운 채 천천히 흘러감 -->
   <figure class="marq rise" aria-label="포스터 다섯 장">
     <div class="track">
-      <img src="img/dano-4.jpg" alt="단오제 포스터" loading="lazy"><img src="img/seorak-2.jpg" alt="설악산 포스터" loading="lazy"><img src="img/daegwan-2.jpg" alt="대관령 포스터" loading="lazy"><img src="img/market-4.jpg" alt="중앙시장 포스터" loading="lazy"><img src="img/craft-2.jpg" alt="강원공예 포스터" loading="lazy"><img src="img/dano-4.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/seorak-2.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/daegwan-2.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/market-4.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/craft-2.jpg" alt="" aria-hidden="true" loading="lazy">
+      <img src="img/p-dano.jpg" alt="단오제 포스터" loading="lazy"><img src="img/p-seorak.jpg" alt="설악산 포스터" loading="lazy"><img src="img/p-daegwan.jpg" alt="대관령 포스터" loading="lazy"><img src="img/p-market.jpg" alt="중앙시장 포스터" loading="lazy"><img src="img/p-craft.jpg" alt="강원공예 포스터" loading="lazy"><img src="img/p-dano.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/p-seorak.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/p-daegwan.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/p-market.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/p-craft.jpg" alt="" aria-hidden="true" loading="lazy">
     </div>
   </figure>
+  <figure class="endw rise"><img src="img/street-wall.jpg" alt="거리 벽에 나란히 붙은 강원 포스터 다섯 장" loading="lazy"></figure>
 
   <section class="ov half">
     <div class="rise"><span class="lab sub">Overview</span></div>
