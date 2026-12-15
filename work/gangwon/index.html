@@ -95,11 +95,18 @@
   .rows.r2 .aw b { font-size:var(--f16); font-weight:500; color:#fff; background:var(--fg); border-radius:999px; padding:calc(var(--s) * 7px) calc(var(--s) * 14px); letter-spacing:-0.01em; }
   .rows.r2 .pc { aspect-ratio:16 / 9; background:var(--card); }
   .rows.r2 .pc > img { position:absolute; left:50%; top:50%; width:auto; height:84%; transform:translate(-50%,-50%); object-fit:contain; border-radius:0; box-shadow:0 calc(var(--s) * 18px) calc(var(--s) * 40px) rgba(0,0,0,.12); }
-  .endw { margin-top:var(--gap); border-radius:calc(var(--s) * 27px); overflow:hidden; aspect-ratio:1536 / 1152; }
-  .endw img { width:100%; height:100%; object-fit:cover; }
   .marq { border-radius:calc(var(--s) * 27px); }
   #intro .award { display:inline-flex; align-items:center; gap:calc(var(--s) * 10px); margin:0 0 calc(var(--s) * 22px); padding:calc(var(--s) * 7px) calc(var(--s) * 16px) calc(var(--s) * 7px) calc(var(--s) * 8px); border-radius:99px; background:#111; color:#fff; font-size:var(--f13); line-height:1.4; max-width:none; }
   #intro .award i { font-style:normal; font-family:var(--gro); background:#fff; color:#111; border-radius:99px; padding:calc(var(--s) * 2px) calc(var(--s) * 10px); }
+  /* 포스터 카드: 가운데 → 왼쪽 반의 가운데로 이동, 오른쪽 반에 설명 */
+  .rows.r2 .pc > img { left:50%; transition:left 1.1s cubic-bezier(.65,0,.25,1); }
+  .rows.r2 .pc.go > img { left:calc(25% - var(--gap) / 4); }
+  .pc .pd { position:absolute; left:calc(50% + var(--gap) / 2); right:calc(var(--s) * 56px); top:50%; transform:translateY(calc(-50% + var(--s) * 14px)); opacity:0; transition:opacity .8s ease .7s, transform .9s ease .7s; }
+  .pc.go .pd { opacity:1; transform:translateY(-50%); }
+  .pc .pd .lab { display:block; margin:0 0 calc(var(--s) * 10px); }
+  .pc .pd b { display:block; font-size:var(--f24); font-weight:500; letter-spacing:-0.02em; line-height:1.35; }
+  .pc .pd .tx { display:block; margin-top:calc(var(--s) * 16px); max-width:calc(var(--s) * 560px); font-size:var(--f16); line-height:1.75; color:#555; word-break:keep-all; }
+  @media (prefers-reduced-motion: reduce) { .rows.r2 .pc > img, .pc .pd { transition:none; } }
   /* 포스터 한 장 그대로 (자르지 않음) + 수상 표시 */
   .rows .poster { display:grid; place-items:center; }
   .rows .poster > img { position:absolute; left:50%; top:7%; width:auto; height:90%; translate:-50% 0; object-fit:contain; box-shadow:0 calc(var(--s)*20px) calc(var(--s)*44px) rgba(0,0,0,.10); }
@@ -149,7 +156,11 @@
     #intro dl { grid-template-columns:84px 1fr; }
     #intro p, .ov p:not(.lead), .cap > div { max-width:none; }
     .sc { margin-top:80px; } .cap { padding-bottom:18px; }
-    .rows.r2 figure, .endw, .marq { border-radius:12px; } #intro .award { padding:5px 12px 5px 5px; gap:8px; margin-bottom:12px; font-size:11px; } #intro .award i { padding:1px 8px; } .rows.r2 .aw { left:10px; top:8px; gap:6px; font-size:11px; } .rows.r2 .aw { padding:3px 10px 3px 3px; } .rows.r2 .aw b { font-size:12px; padding:3px 9px; }
+    .rows.r2 .pc { aspect-ratio:auto; display:flex; flex-direction:column; align-items:center; padding:44px 18px 22px; }
+    .rows.r2 .pc > img, .rows.r2 .pc.go > img { position:static; transform:none; height:auto; width:58%; transition:none; }
+    .pc .pd, .pc.go .pd { position:static; transform:none; opacity:1; transition:none; margin-top:20px; align-self:stretch; }
+    .pc .pd .lab { margin-bottom:6px; } .pc .pd .tx { margin-top:8px; }
+    .rows.r2 figure, .marq { border-radius:12px; } #intro .award { padding:5px 12px 5px 5px; gap:8px; margin-bottom:12px; font-size:11px; } #intro .award i { padding:1px 8px; } .rows.r2 .aw { left:10px; top:8px; gap:6px; font-size:11px; } .rows.r2 .aw { padding:3px 10px 3px 3px; } .rows.r2 .aw b { font-size:12px; padding:3px 9px; }
     .rows .poster .aw { left:10px; top:8px; gap:6px; font-size:11px; }
     .rows .poster .aw b { font-size:12px; padding:4px 9px; }
     .rows .poster > img { top:15%; height:80%; }
@@ -190,7 +201,7 @@
     <div class="cap rise"><div><span class="lab sub" style="margin:0">01</span><h2>단오제 · 흥겨운 강원</h2>
       <p>전통이 살아나는 날, 사람과 사람이 어우러지는 강릉의 여름.</p><span class="lab sub">음력 5월 5일 · 강릉 단오</span></div></div>
     <div class="rows r2">
-      <figure class="wide pc rise"><span class="aw"><b>입선</b>강원디자인진흥원</span><img src="img/p-dano.jpg" alt="단오제 포스터" loading="lazy"></figure>
+      <figure class="wide pc rise"><span class="aw"><b>입선</b>강원디자인진흥원</span><img src="img/p-dano.jpg" alt="단오제 포스터" loading="lazy"><figcaption class="pd"><span class="lab sub">01</span><b>단오제, 흥겨운 강원</b><span class="tx">전통과 현대가 어우러지는 강릉단오제를 젊은 세대의 시선으로 재해석했습니다. 축제를 즐기는 인물들의 역동적인 움직임과 다채로운 장면을 경쾌한 색채로 표현해 단오제의 활기와 에너지를 담았습니다.</span></figcaption></figure>
       <figure class="wide w1 rise"><img src="img/dano-wide.jpg" alt="강릉 단오제 마당에서 리본을 휘감으며 춤추는 사람" loading="lazy"></figure>
       <div class="half">
         <figure class="rise"><img src="img/dano-wall.jpg" alt="벽에 붙인 단오제 포스터" loading="lazy"></figure>
@@ -203,7 +214,7 @@
     <div class="cap rise"><div><span class="lab sub" style="margin:0">02</span><h2>설악산 · 활기찬 강원</h2>
       <p>한 걸음씩 산길을 오르며 만나는 바람과 숲, 그리고 설악의 깊은 풍경.</p><span class="lab sub">해발 1,708m · 대청봉</span></div></div>
     <div class="rows r2">
-      <figure class="wide pc rise"><span class="aw"><b>입선</b>강원디자인진흥원</span><img src="img/p-seorak.jpg" alt="설악산 포스터" loading="lazy"></figure>
+      <figure class="wide pc rise"><span class="aw"><b>입선</b>강원디자인진흥원</span><img src="img/p-seorak.jpg" alt="설악산 포스터" loading="lazy"><figcaption class="pd"><span class="lab sub">02</span><b>설악산, 활기찬 강원</b><span class="tx">도전과 성취의 순간을 설악산의 풍경과 함께 담았습니다. 산을 오르는 인물과 겹겹이 이어지는 산의 능선을 표현해, 자연을 마주하며 한 걸음씩 나아가는 즐거움과 성취감을 전합니다.</span></figcaption></figure>
       <div class="half">
         <figure class="rise"><img src="img/seorak-board.jpg" alt="거리 광고판 속 설악산 포스터" loading="lazy"></figure>
         <figure class="rise"><img src="img/seorak-hike.jpg" alt="설악산 산행 사진" loading="lazy"></figure>
@@ -216,7 +227,7 @@
     <div class="cap rise"><div><span class="lab sub" style="margin:0">03</span><h2>대관령 · 편안한 강원</h2>
       <p>드넓은 초원과 시원한 바람 사이, 잠시 걸음을 늦추는 대관령의 쉼.</p><span class="lab sub">해발 1,157m · 선자령</span></div></div>
     <div class="rows r2">
-      <figure class="wide pc rise"><span class="aw"><b>특선</b>강원디자인진흥원</span><img src="img/p-daegwan.jpg" alt="대관령 포스터" loading="lazy"></figure>
+      <figure class="wide pc rise"><span class="aw"><b>특선</b>강원디자인진흥원</span><img src="img/p-daegwan.jpg" alt="대관령 포스터" loading="lazy"><figcaption class="pd"><span class="lab sub">03</span><b>대관령, 편안한 강원</b><span class="tx">대관령의 넓은 초원에서 누리는 여유로운 휴식을 표현했습니다. 드넓은 풍경 속 인물을 중심에 두고 따뜻한 색채와 탁 트인 구성을 더해, 일상에서 벗어나 자연 속에서 쉬어 가는 여행의 기분을 담았습니다.</span></figcaption></figure>
       <div class="half">
         <figure class="rise"><img src="img/daegwan-5.jpg" alt="태블릿 속 대관령 포스터" loading="lazy"></figure>
         <figure class="rise"><img src="img/daegwan-4.jpg" alt="대관령 양 사진" loading="lazy"></figure>
@@ -229,7 +240,7 @@
     <div class="cap rise"><div><span class="lab sub" style="margin:0">04</span><h2>중앙시장 · 맛있는 강원</h2>
       <p>고소한 냄새와 정겨운 사람들 사이, 강릉의 맛을 만나는 시장 골목.</p><span class="lab sub">강원 강릉시 금성로 21</span></div></div>
     <div class="rows r2">
-      <figure class="wide pc rise"><span class="aw"><b>입선</b>강원디자인진흥원</span><img src="img/p-market.jpg" alt="중앙시장 포스터" loading="lazy"></figure>
+      <figure class="wide pc rise"><span class="aw"><b>입선</b>강원디자인진흥원</span><img src="img/p-market.jpg" alt="중앙시장 포스터" loading="lazy"><figcaption class="pd"><span class="lab sub">04</span><b>중앙시장, 맛있는 강원</b><span class="tx">다양한 먹거리와 사람들의 활기로 가득한 강릉중앙시장을 젊은 감각으로 담았습니다. 시장을 둘러보는 인물과 주변 풍경을 생동감 있게 구성해, 먹거리를 발견하고 즐기는 재미와 시장의 활기를 표현했습니다.</span></figcaption></figure>
       <div class="half">
         <figure class="rise"><img src="img/market-3.jpg" alt="건물 외벽의 중앙시장 포스터" loading="lazy"></figure>
         <figure class="rise"><img src="img/market-2.jpg" alt="중앙시장 상점가 사진" loading="lazy"></figure>
@@ -242,7 +253,7 @@
     <div class="cap rise"><div><span class="lab sub" style="margin:0">05</span><h2>강원공예 · 우아한 강원</h2>
       <p>흙을 빚고 무늬를 새기는 손끝에서 태어나는 강원의 오래된 멋.</p><span class="lab sub">600년의 백자 · 오늘의 손길</span></div></div>
     <div class="rows r2">
-      <figure class="wide pc rise"><span class="aw"><b>입선</b>강원디자인진흥원</span><img src="img/p-craft.jpg" alt="강원공예 포스터" loading="lazy"></figure>
+      <figure class="wide pc rise"><span class="aw"><b>입선</b>강원디자인진흥원</span><img src="img/p-craft.jpg" alt="강원공예 포스터" loading="lazy"><figcaption class="pd"><span class="lab sub">05</span><b>강원공예, 우아한 강원</b><span class="tx">강원 공예의 섬세한 손길과 창작의 매력을 젊은 세대의 시선으로 재해석했습니다. 도자기를 빚는 인물과 작품을 중심으로 포근한 색채를 더해, 작품으로 완성되는 과정과 공예에 담긴 정성을 표현했습니다.</span></figcaption></figure>
       <div class="half">
         <figure class="rise"><img src="img/craft-8.jpg" alt="거리 벽면의 강원공예 포스터" loading="lazy"></figure>
         <figure class="rise"><img src="img/craft-4.jpg" alt="도자기 작업 사진" loading="lazy"></figure>
@@ -256,13 +267,12 @@
       <img src="img/p-dano.jpg" alt="단오제 포스터" loading="lazy"><img src="img/p-seorak.jpg" alt="설악산 포스터" loading="lazy"><img src="img/p-daegwan.jpg" alt="대관령 포스터" loading="lazy"><img src="img/p-market.jpg" alt="중앙시장 포스터" loading="lazy"><img src="img/p-craft.jpg" alt="강원공예 포스터" loading="lazy"><img src="img/p-dano.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/p-seorak.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/p-daegwan.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/p-market.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/p-craft.jpg" alt="" aria-hidden="true" loading="lazy">
     </div>
   </figure>
-  <figure class="endw rise"><img src="img/street-wall.jpg" alt="거리 벽에 나란히 붙은 강원 포스터 다섯 장" loading="lazy"></figure>
 
   <section class="ov half">
     <div class="rise"><span class="lab sub">Overview</span></div>
     <div class="rise">
       <p class="lead">MZ의 시각으로, 강원의 멋을 다시 그렸습니다.</p>
-      <p>익숙한 강원의 장면들을 지금 세대의 눈으로 다시 바라보고, 장면마다 그곳을 즐기는 인물을 그려 넣었습니다. 흥겨운 · 활기찬 · 편안한 · 맛있는 · 우아한 강원 — 장면마다 한 가지 색과 한 가지 표정을 정해, 따로 보아도 함께 보아도 하나의 이야기로 읽히도록 했습니다.</p>
+      <p>강원의 지역 문화와 자연, 시장, 공예를 젊은 세대의 시선으로 재해석한 일러스트 포스터 ‘청춘이 즐기는 강원 시리즈’입니다. 각 장소와 문화를 즐기는 인물을 중심에 두고, 강원에서 경험할 수 있는 도전과 휴식, 축제의 활기, 먹거리의 즐거움, 창작의 매력을 경쾌한 색채와 역동적인 구성으로 표현했습니다.</p>
       <dl>
         <dt>Award</dt><dd>강원디자인진흥원 · 다섯 점 모두 수상<small>대관령 「편안한 강원」 특선 · 나머지 네 점 입선</small></dd>
         <dt>Series</dt><dd>단오제 · 설악산 · 대관령 · 중앙시장 · 강원공예</dd>
@@ -405,6 +415,9 @@ window.scrollTo(0, 0);
   })();
 
   // ---------- 보이면 조용히 나타남 ----------
+  // ---------- 포스터 카드: 화면에 반쯤 들어오면 왼쪽으로 이동 + 설명 ----------
+  var pio = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ setTimeout(function(){ e.target.classList.add('go'); }, 350); pio.unobserve(e.target); } }); }, { threshold:.55 });
+  document.querySelectorAll('.pc').forEach(function(f){ pio.observe(f); });
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin:'0px 0px -8% 0px' });
   document.querySelectorAll('.rise').forEach(function(el){ io.observe(el); });
 })();
