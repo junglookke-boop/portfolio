@@ -101,6 +101,10 @@
   /* 포스터 카드: 가운데 → 왼쪽 반의 가운데로 이동, 오른쪽 반에 설명 */
   .rows.r2 .pc > img { left:50%; transition:left 1.1s cubic-bezier(.65,0,.25,1); }
   .rows.r2 .pc.go > img { left:calc(25% - var(--gap) / 4); }
+  .figma-mockup { position:relative; width:100%; height:100%; overflow:hidden; }
+  .figma-mockup > img { position:absolute; display:block; max-width:none; object-fit:fill; }
+  .figma-mockup.dano > img:first-child { left:0; top:0; width:100%; height:181.17%; }
+  .figma-mockup.dano > img:last-child { left:27.81%; top:18.03%; width:44.38%; height:63.93%; object-fit:cover; box-shadow:-8px 9px 10.3px rgba(0,0,0,.25); }
   .pc .pd { position:absolute; left:calc(50% + var(--gap) / 2); right:calc(var(--s) * 56px); bottom:8%; transform:translateY(calc(var(--s) * 14px)); opacity:0; transition:opacity .8s ease .7s, transform .9s ease .7s; }
   .pc.go .pd { opacity:1; transform:none; }
   .pc .pd .lab { display:block; margin:0 0 calc(var(--s) * 10px); }
@@ -204,7 +208,7 @@
       <figure class="wide pc rise"><span class="aw"><b>입선</b>강원디자인진흥원</span><img src="img/p-dano.jpg" alt="단오제 포스터" loading="lazy"><figcaption class="pd"><span class="lab sub">01</span><b>단오제, 흥겨운 강원</b><span class="tx">전통과 현대가 어우러지는 강릉단오제를 젊은 세대의 시선으로 재해석했습니다. 축제를 즐기는 인물들의 역동적인 움직임과 다채로운 장면을 경쾌한 색채로 표현해 단오제의 활기와 에너지를 담았습니다.</span></figcaption></figure>
       <figure class="wide w1 rise"><img src="img/dano-wide.jpg" alt="강릉 단오제 마당에서 리본을 휘감으며 춤추는 사람" loading="lazy"></figure>
       <div class="half">
-        <figure class="rise"><img src="img/dano-wall.jpg" alt="벽에 붙인 단오제 포스터" loading="lazy"></figure>
+        <figure class="rise"><div class="figma-mockup dano" aria-label="벽에 붙인 단오제 포스터"><img src="img/figma/dano-background.png" alt="" loading="lazy"><img src="img/figma/dano-poster.png" alt="" loading="lazy"></div></figure>
         <figure class="rise"><img src="img/dano-ground.jpg" alt="바닥에 앉아 리본을 날리는 단오제 춤꾼" loading="lazy"></figure>
       </div>
     </div>
@@ -216,7 +220,7 @@
     <div class="rows r2">
       <figure class="wide pc rise"><span class="aw"><b>입선</b>강원디자인진흥원</span><img src="img/p-seorak.jpg" alt="설악산 포스터" loading="lazy"><figcaption class="pd"><span class="lab sub">02</span><b>설악산, 활기찬 강원</b><span class="tx">도전과 성취의 순간을 설악산의 풍경과 함께 담았습니다. 산을 오르는 인물과 겹겹이 이어지는 산의 능선을 표현해, 자연을 마주하며 한 걸음씩 나아가는 즐거움과 성취감을 전합니다.</span></figcaption></figure>
       <div class="half">
-        <figure class="rise"><img src="img/seorak-board.jpg" alt="거리 광고판 속 설악산 포스터" loading="lazy"></figure>
+        <figure class="rise"><img src="img/figma/seorak-mockup.png" alt="거리 광고판 속 설악산 포스터" loading="lazy"></figure>
         <figure class="rise"><img src="img/seorak-hike.jpg" alt="설악산 산행 사진" loading="lazy"></figure>
       </div>
       <figure class="wide w2 rise"><img src="img/seorak-mount.jpg" alt="설악산 능선 풍경" loading="lazy"></figure>
@@ -228,11 +232,11 @@
       <p>드넓은 초원과 시원한 바람 사이, 잠시 걸음을 늦추는 대관령의 쉼.</p><span class="lab sub">해발 1,157m · 선자령</span></div></div>
     <div class="rows r2">
       <figure class="wide pc rise"><span class="aw"><b>특선</b>강원디자인진흥원</span><img src="img/p-daegwan.jpg" alt="대관령 포스터" loading="lazy"><figcaption class="pd"><span class="lab sub">03</span><b>대관령, 편안한 강원</b><span class="tx">대관령의 넓은 초원에서 누리는 여유로운 휴식을 표현했습니다. 드넓은 풍경 속 인물을 중심에 두고 따뜻한 색채와 탁 트인 구성을 더해, 일상에서 벗어나 자연 속에서 쉬어 가는 여행의 기분을 담았습니다.</span></figcaption></figure>
+      <figure class="wide w2 rise"><img src="img/daegwan-3.jpg" alt="대관령 목장 풍경" loading="lazy"></figure>
       <div class="half">
-        <figure class="rise"><img src="img/daegwan-5.jpg" alt="태블릿 속 대관령 포스터" loading="lazy"></figure>
+        <figure class="rise"><img src="img/figma/daegwan-mockup.png" alt="태블릿 속 대관령 포스터" loading="lazy"></figure>
         <figure class="rise"><img src="img/daegwan-4.jpg" alt="대관령 양 사진" loading="lazy"></figure>
       </div>
-      <figure class="wide w2 rise"><img src="img/daegwan-3.jpg" alt="대관령 목장 풍경" loading="lazy"></figure>
     </div>
   </section>
 
@@ -242,7 +246,7 @@
     <div class="rows r2">
       <figure class="wide pc rise"><span class="aw"><b>입선</b>강원디자인진흥원</span><img src="img/p-market.jpg" alt="중앙시장 포스터" loading="lazy"><figcaption class="pd"><span class="lab sub">04</span><b>중앙시장, 맛있는 강원</b><span class="tx">다양한 먹거리와 사람들의 활기로 가득한 강릉중앙시장을 젊은 감각으로 담았습니다. 시장을 둘러보는 인물과 주변 풍경을 생동감 있게 구성해, 먹거리를 발견하고 즐기는 재미와 시장의 활기를 표현했습니다.</span></figcaption></figure>
       <div class="half">
-        <figure class="rise"><img src="img/market-3.jpg" alt="건물 외벽의 중앙시장 포스터" loading="lazy"></figure>
+        <figure class="rise"><img src="img/figma/market-mockup.png" alt="건물 외벽의 중앙시장 포스터" loading="lazy"></figure>
         <figure class="rise"><img src="img/market-2.jpg" alt="중앙시장 상점가 사진" loading="lazy"></figure>
       </div>
       <figure class="wide w2 rise"><img src="img/market-w.jpg?v=2" alt="불 켜진 시장 골목" loading="lazy"></figure>

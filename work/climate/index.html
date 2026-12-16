@@ -191,20 +191,21 @@
   .pc h3 { margin:calc(var(--s) * 12px) 0 0; font-size:var(--f16); font-weight:600; }
   .pc p { margin:calc(var(--s) * 8px) 0 calc(var(--s) * 32px); font-size:var(--f13); line-height:1.75; color:#555; word-break:keep-all; }
   .pc img { display:block; width:58%; margin:auto auto 0; border-radius:calc(var(--s) * 14px) calc(var(--s) * 14px) 0 0; box-shadow:0 calc(var(--s)*10px) calc(var(--s)*30px) rgba(0,0,0,.08); aspect-ratio:325 / 420; object-fit:cover; object-position:top; }
-  .key { margin-top:var(--gap); border-radius:calc(var(--s) * 12px); background:var(--blue); color:#fff; padding:calc(var(--s) * 48px) calc(var(--s) * 64px); text-align:center; }
+  .key { margin-top:var(--gap); border-radius:calc(var(--s) * 12px); background:var(--blue); color:#fff; padding:calc(var(--s) * 32px) calc(var(--s) * 64px) calc(var(--s) * 38px); text-align:center; }
   .key .lab { color:rgba(255,255,255,.7); }
-  .key p { margin:calc(var(--s) * 14px) auto calc(var(--s) * 28px); font-size:var(--f24); line-height:1.5; letter-spacing:-0.02em; word-break:keep-all; }
-  .key p b { font-weight:600; } .key .chips { justify-content:center; }
+  .key p { margin:calc(var(--s) * 12px) auto calc(var(--s) * 22px); font-size:var(--f24); line-height:1.45; letter-spacing:-0.02em; word-break:keep-all; }
+  .key p b { font-weight:600; } .key .chips { justify-content:center; gap:calc(var(--s) * 8px); }
   /* 02 페르소나 */
   .pes { align-items:stretch; }
-  .pe { background:var(--card); border-radius:calc(var(--s) * 12px); padding:calc(var(--s) * 32px); display:flex; flex-direction:column; gap:calc(var(--s) * 18px); }
+  .pe { background:var(--card); border-radius:calc(var(--s) * 12px); padding:calc(var(--s) * 26px); display:flex; flex-direction:column; gap:calc(var(--s) * 16px); }
   .pe-hd { display:flex; align-items:center; gap:calc(var(--s) * 14px); }
-  .pe-hd img { width:calc(var(--s) * 56px); height:calc(var(--s) * 56px); border-radius:50%; object-fit:cover; }
-  .pe-hd b { display:block; font-size:var(--f16); font-weight:600; } .pe-hd span { font-size:var(--f13); color:var(--sub); }
-  .pe .q { margin:0; font-size:var(--f16); font-weight:500; line-height:1.6; color:var(--blue); word-break:keep-all; }
-  .pe dl { margin:0; display:grid; grid-template-columns:calc(var(--s) * 96px) 1fr; row-gap:calc(var(--s) * 10px); border-top:1px solid #dcdcd8; padding-top:calc(var(--s) * 18px); }
-  .pe dt { font-family:var(--gro); font-size:var(--f13); text-transform:uppercase; color:var(--sub); }
-  .pe dd { margin:0; font-size:var(--f13); line-height:1.7; color:#444; word-break:keep-all; }
+  .pe-hd img { width:calc(var(--s) * 60px); height:calc(var(--s) * 60px); border-radius:50%; object-fit:cover; }
+  .pe-hd b { display:block; font-size:calc(var(--s) * 18px); font-weight:600; } .pe-hd span { font-size:calc(var(--s) * 15px); color:var(--sub); }
+  .pe .q { margin:0; font-size:calc(var(--s) * 18px); font-weight:500; line-height:1.5; color:var(--blue); word-break:keep-all; }
+  .pe .chips span { font-size:calc(var(--s) * 15px); padding:calc(var(--s) * 9px) calc(var(--s) * 13px); }
+  .pe dl { margin:0; display:grid; grid-template-columns:calc(var(--s) * 108px) 1fr; row-gap:calc(var(--s) * 9px); border-top:1px solid #dcdcd8; padding-top:calc(var(--s) * 16px); }
+  .pe dt { font-family:var(--gro); font-size:calc(var(--s) * 14px); text-transform:uppercase; color:var(--sub); }
+  .pe dd { margin:0; font-size:calc(var(--s) * 15px); line-height:1.6; color:#444; word-break:keep-all; }
   /* 03 정보 구조 */
   .ia { display:grid; grid-template-columns:repeat(4, 1fr); column-gap:var(--gap); background:var(--card); border-radius:calc(var(--s) * 12px); padding:calc(var(--s) * 48px) calc(var(--s) * 40px); }
   .iac { display:flex; flex-direction:column; gap:calc(var(--s) * 8px); }
@@ -222,9 +223,11 @@
   .dc > div { background:var(--card); border-radius:calc(var(--s) * 12px); padding:calc(var(--s) * 32px); display:flex; flex-direction:column; gap:calc(var(--s) * 28px); min-height:calc(var(--s) * 260px); }
   .sw4 { display:grid; grid-template-columns:repeat(4, 1fr); gap:calc(var(--s) * 6px); flex:1; }
   .sw4 i { font-style:normal; border-radius:calc(var(--s) * 8px); color:#fff; font-family:var(--gro); font-size:var(--f13); display:flex; align-items:flex-end; padding:calc(var(--s) * 12px); }
-  .ft { display:flex; align-items:flex-end; justify-content:space-between; flex:1; }
-  .ft p { margin:0; display:grid; row-gap:calc(var(--s) * 8px); font-size:var(--f16); }
-  .ft b { font-size:calc(var(--s) * 150px); line-height:.8; font-weight:600; }
+  .ft { display:grid; grid-template-columns:repeat(3, 1fr); flex:1; }
+  .ft > div { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:calc(var(--s) * 14px); min-width:0; }
+  .ft > div + div { border-left:1px solid #d6d6d3; }
+  .ft b { font-size:calc(var(--s) * 150px); line-height:1; }
+  .ft span { font-size:var(--f16); }
   /* 화면 이미지: 폰 전체가 보이게, 그림자는 폰 모양을 따라 */
   .rows .fit { position:relative; }
   .rows .fit > img { position:absolute; left:50%; top:54%; transform:translate(-50%, -50%); height:80%; width:auto; max-width:none; max-height:none; box-shadow:none !important; filter:drop-shadow(0 calc(var(--s)*16px) calc(var(--s)*28px) rgba(0,0,0,.10)); }
@@ -234,13 +237,13 @@
     .cs { margin-top:72px; } .ch { margin-bottom:20px; } .ch p { margin-top:8px; max-width:none; }
     .pcs, .bms, .ia, .dc, .pes { grid-template-columns:1fr; row-gap:var(--gap); } .pc { padding:20px 20px 0; } .pc img { width:46%; }
     .ia { padding:20px; row-gap:24px; } .pe, .bmc { padding:20px; } .pe-hd img { width:44px; height:44px; } .bmc img { width:48px; height:48px; }
-    .key { padding:28px 20px; } .ft b { font-size:88px; } .sw4 i { min-height:90px; } .pe dl { grid-template-columns:84px 1fr; }
+    .key { padding:24px 20px 30px; } .ft b { font-size:72px; } .ft > div { gap:8px; } .sw4 i { min-height:90px; } .pe dl { grid-template-columns:84px 1fr; }
   }
 </style>
 </head>
 <body class="at-top">
 
-<figure id="hero"><img src="img/cover.jpg" alt="기후행동기회소득 리디자인 대표 이미지" fetchpriority="high"></figure>
+<figure id="hero"><img src="img/cover-recycle.png" alt="숲 위에 이끼로 형상화한 재활용 표식" fetchpriority="high"></figure>
 
 <header id="intro" class="wrap half">
   <div class="rise">
@@ -347,13 +350,13 @@
     </div>
     <div class="dc rise">
       <div><span class="lab sub">Color</span><div class="sw4"><i style="background:#5999EA">#5999EA</i><i style="background:#015AB5">#015AB5</i><i style="background:#000791">#000791</i><i style="background:#000">#000000</i></div></div>
-      <div><span class="lab sub">Font · Pretendard</span><div class="ft"><p><span style="font-weight:500">Medium</span><span style="font-weight:600">SemiBold</span><span style="font-weight:700">Bold</span></p><b>가</b></div></div>
+      <div><span class="lab sub">Font · Pretendard</span><div class="ft"><div><b style="font-weight:500">가</b><span>Medium</span></div><div><b style="font-weight:600">가</b><span>SemiBold</span></div><div><b style="font-weight:700">가</b><span>Bold</span></div></div></div>
     </div>
   </section>
   <section class="cs end">
     <div class="rows">
-      <figure class="wide rise"><img src="img/tote.jpg" alt="기후행동 토트백과 앱" loading="lazy"></figure>
-      <figure class="wide rise"><img src="img/last.jpg" alt="거치대에 놓인 기후행동기회소득 앱" loading="lazy"></figure>
+      <figure class="wide rise"><img src="img/hand-blue.png" alt="파란 배경 앞에서 손에 든 기후행동기회소득 앱" loading="lazy"></figure>
+      <figure class="wide rise"><img src="img/flow-collage.png" alt="기후행동기회소득 앱의 홈과 활동, 맞춤 추천 화면 모음" loading="lazy"></figure>
     </div>
   </section>
 
